@@ -437,6 +437,40 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .demo-admin-btn{margin-top:8px;border:1px dashed rgba(245,166,35,.55);background:rgba(245,166,35,.1);color:var(--gold)}
 .demo-admin-btn:hover{background:rgba(245,166,35,.18)}
 
+
+/* ===== v5.1 Mobile Header & Hero Grid Fix ===== */
+@media(max-width:760px){
+  .topbar{padding:8px 10px}
+  .topbar-in{gap:5px;flex-wrap:nowrap}
+  .brand{gap:6px;flex:none;margin-right:0}
+  .brand img{width:28px;height:28px}
+  .brand strong{font-size:17px}
+  #deskHeaderSpacer{display:none!important}
+  .wal-pill{height:34px;flex:1 1 auto;min-width:0;max-width:155px;margin-left:auto}
+  .wal-bal{padding:0 7px;font-size:12px;gap:4px;overflow:hidden;text-overflow:ellipsis}
+  .wal-btn{padding:0 8px;font-size:11px}
+  .icon-btn{width:34px;height:34px;border-radius:8px}
+  .icon-btn svg{width:17px;height:17px}
+  .top-av{width:34px;height:34px;border-radius:8px;flex:none}
+  /* Hide sound & bell icons on narrow phones to stop overlap (still accessible inside menu/drawer) */
+  #soundToggleBtn,#openBellTop{display:none!important}
+  /* Fix 3-card hero layout: 2-column top row, full-width bottom row */
+  .heroes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero{min-height:92px;padding:12px}
+  .hero h2{font-size:16px}
+  .hero p{font-size:11px}
+  .hero.h1{grid-column:1;grid-row:1}
+  .hero.h2{grid-column:2;grid-row:1}
+  .hero.h3{grid-column:1/-1;grid-row:2;min-height:80px}
+}
+@media(max-width:400px){
+  .topbar-in{gap:4px}
+  .brand strong{display:none}
+  .wal-pill{max-width:165px}
+  .heroes{grid-template-columns:1fr}
+  .hero.h1,.hero.h2,.hero.h3{grid-column:1;grid-row:auto;min-height:84px}
+}
+
 </style>
 </head>
 <body>
