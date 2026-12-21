@@ -413,11 +413,12 @@ input[type=range]{width:100%;accent-color:var(--blue)}
       <div class="sb-online"><span class="live-dot"></span><span class="sb-online-txt"><span id="sbOnlineCnt">1</span> Online Now</span></div>
       <div class="sb-sec">Casino Hub</div>
       <button type="button" class="sb-item active" data-sb="home"><span class="sb-lbl">Home Lobby</span></button>
-      <button type="button" class="sb-item" data-sb="cat:all"><span class="sb-lbl">All Games</span><span class="sb-badge">10</span></button>
+      <button type="button" class="sb-item" data-sb="cat:all"><span class="sb-lbl">All Games</span><span class="sb-badge">18</span></button>
       <button type="button" class="sb-item" data-sb="cat:originals"><span class="sb-lbl">Flip Originals</span></button>
       <button type="button" class="sb-item" data-sb="cat:slots"><span class="sb-lbl">Slots</span><span class="sb-badge hot">5x3</span></button>
       <button type="button" class="sb-item" data-sb="play:crash"><span class="sb-lbl">Crash</span><span class="sb-badge hot">LIVE</span></button>
       <button type="button" class="sb-item" data-sb="cat:arcade"><span class="sb-lbl">Arcade</span></button>
+      <button type="button" class="sb-item" data-sb="cat:casino"><span class="sb-lbl">Live Casino</span><span class="sb-badge hot">NEW</span></button>
       <button type="button" class="sb-item" data-sb="cat:quiz"><span class="sb-lbl">Cricket Quiz</span></button>
       <div class="sb-sec">Account</div>
       <button type="button" class="sb-item" data-sb="wallet"><span class="sb-lbl">Wallet &amp; VIP</span></button>
@@ -430,7 +431,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
       <header class="topbar">
         <div class="topbar-in">
           <button type="button" class="icon-btn menu-btn" id="openDrawerBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-          <button class="brand brand-hide-desk" type="button" id="brandHome"><img src="images/logo.png" alt="Flip" width="30" height="30"><strong>Flip<span>.</span></strong></button>
+          <button class="brand brand-hide-desk" type="button" id="brandHome"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22 15 10l4 5 7-9" fill="none" stroke="#00e701" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="images/logo.png" alt="Flip" width="28" height="28" style="border-radius:7px"><strong>Flip<span>.</span></strong></button>
           <div style="margin-right:auto;display:flex;align-items:center;gap:6px" id="deskHeaderSpacer"><span id="topModeBadge" class="mode-pill demo">Demo</span></div>
           <div class="wal-pill">
             <div class="wal-bal mono"><span class="coin-ic">F</span><span id="topBal">0</span></div>
@@ -476,12 +477,13 @@ input[type=range]{width:100%;accent-color:var(--blue)}
         <div class="h-row" id="originalsRow"></div>
 
         <div class="controls" style="margin-top:16px">
-          <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="searchInput" placeholder="Search all 10 games..." autocomplete="off"></label>
+          <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="searchInput" placeholder="Search all 18 games..." autocomplete="off"></label>
           <div class="pills" id="catPills">
             <button type="button" class="pill-btn active" data-cat="all">All</button>
             <button type="button" class="pill-btn" data-cat="originals">Originals</button>
             <button type="button" class="pill-btn" data-cat="slots">Slots</button>
             <button type="button" class="pill-btn" data-cat="arcade">Arcade</button>
+            <button type="button" class="pill-btn" data-cat="casino">Casino</button>
             <button type="button" class="pill-btn" data-cat="quiz">Quiz</button>
           </div>
         </div>
@@ -713,16 +715,24 @@ function lsDel(k){ try{ window.localStorage.removeItem(k); }catch(e){ delete MEM
 
 /* ---------- catalogue ---------- */
 var GAMES = [
-  { id:"mines",    name:"Mines",        cat:"originals", base:2480, desc:"5x5 gem hunt",         img:"images/mines.webp" },
-  { id:"crash",    name:"Crash",        cat:"originals", base:2190, desc:"Cash out in time",     img:"images/crash.webp" },
-  { id:"slots",    name:"Slots",        cat:"slots",     base:2840, desc:"5x3 • 20 paylines",    img:"images/slots.webp" },
-  { id:"dice",     name:"Dice",         cat:"originals", base:1920, desc:"Roll over / under",    img:"images/dice.webp" },
-  { id:"limbo",    name:"Limbo",        cat:"originals", base:1140, desc:"Target multiplier",    img:"images/limbo.webp" },
-  { id:"plinko",   name:"Plinko",       cat:"arcade",    base:1540, desc:"Drop & multiply",      img:"images/plinko.webp" },
-  { id:"coinflip", name:"Coin Flip",    cat:"arcade",    base:860,  desc:"Heads or tails",       img:"images/coinflip.webp" },
-  { id:"tower",    name:"Tower",        cat:"originals", base:710,  desc:"Climb 8 levels",       img:"images/tower.webp" },
-  { id:"hilo",     name:"Hi-Lo",        cat:"originals", base:630,  desc:"Higher or lower",      img:"images/hilo.webp" },
-  { id:"quiz",     name:"Cricket Quiz", cat:"quiz",      base:420,  desc:"Earn free coins",      img:"images/quiz.webp" }
+  { id:"mines",       name:"Mines",          cat:"originals", base:2480, desc:"5x5 gem hunt",          img:"images/mines.webp" },
+  { id:"crash",       name:"Crash",          cat:"originals", base:2190, desc:"Cash out in time",      img:"images/crash.webp" },
+  { id:"slots",       name:"Flip Slots",     cat:"slots",     base:2840, desc:"5x3 • 20 paylines",     img:"images/slots.webp" },
+  { id:"wanted",      name:"Dead West",      cat:"slots",     base:1950, desc:"Outlaw Duel • Wilds",   img:"images/slots.webp" },
+  { id:"olympus",     name:"Gates of Sky",   cat:"slots",     base:2610, desc:"Thunder Multipliers",   img:"images/slots.webp" },
+  { id:"sweet",       name:"Candy Rush",     cat:"slots",     base:1780, desc:"Tumble & Free Spins",   img:"images/slots.webp" },
+  { id:"sugar",       name:"Neon Vault",     cat:"slots",     base:1390, desc:"Cyber Reels • Wilds",   img:"images/slots.webp" },
+  { id:"dice",        name:"Dice",           cat:"originals", base:1920, desc:"Roll over / under",     img:"images/dice.webp" },
+  { id:"limbo",       name:"Limbo",          cat:"originals", base:1140, desc:"Target multiplier",     img:"images/limbo.webp" },
+  { id:"plinko",      name:"Plinko",         cat:"arcade",    base:1540, desc:"Drop & multiply",       img:"images/plinko.webp" },
+  { id:"coinflip",    name:"Coin Flip",      cat:"arcade",    base:860,  desc:"Heads or tails",        img:"images/coinflip.webp" },
+  { id:"tower",       name:"Tower",          cat:"originals", base:710,  desc:"Climb 8 levels",        img:"images/tower.webp" },
+  { id:"hilo",        name:"Hi-Lo",          cat:"originals", base:630,  desc:"Higher or lower",       img:"images/hilo.webp" },
+  { id:"roulette",    name:"Roulette",       cat:"casino",    base:1620, desc:"Red / Black / Zero",    img:"images/coinflip.webp" },
+  { id:"blackjack",   name:"Blackjack",      cat:"casino",    base:1480, desc:"Hit 21 • Double",       img:"images/hilo.webp" },
+  { id:"baccarat",    name:"Baccarat",       cat:"casino",    base:990,  desc:"Player / Banker",       img:"images/tower.webp" },
+  { id:"keno",        name:"Keno",           cat:"arcade",    base:820,  desc:"Pick 5 lucky tiles",    img:"images/mines.webp" },
+  { id:"quiz",        name:"Cricket Quiz",   cat:"quiz",      base:420,  desc:"Earn free coins",       img:"images/quiz.webp" }
 ];
 var AVATARS = ["\uD83D\uDE0E","\uD83D\uDD25","\uD83D\uDC51","\uD83E\uDD8A","\uD83D\uDE80","\u26A1","\uD83C\uDFAE","\uD83D\uDC8E","\uD83E\uDD81","\uD83C\uDFC6","\uD83C\uDFB2","\uD83D\uDC3A"];
 var TIERS = [
@@ -1982,6 +1992,191 @@ function gameSlots(){
   $("#slPtBtn").onclick = function(){ st.showPT = !st.showPT; $("#slPtBox").hidden = !st.showPT; };
 }
 
+
+var SLOT_THEMES = {
+  slots:    { title:"Flip Slots",   bg:"radial-gradient(circle at 50% 0%,#2d1b54 0%,#121d2b 65%,#0a131e 100%)", border:"#425870", fsMult:2,  syms:[["777","#ff4d5e",4,16,65],["Crown","#f5a623",2.5,9,32],["Diamond","#38bdf8",1.8,6,20],["Emerald","#00e701",1.2,4,14],["Bell","#fbbf24",.8,2.5,9],["Cherry","#e11d48",.5,1.6,6]] },
+  wanted:   { title:"Dead West",    bg:"radial-gradient(circle at 50% 0%,#4a1712 0%,#24120e 65%,#0d0807 100%)", border:"#b45309", fsMult:3,  syms:[["Sheriff","#fbbf24",5,20,80],["Revolver","#e2e8f0",3,11,40],["Skull","#f87171",2,7,25],["Wanted","#f59e0b",1.4,4.5,16],["Boot","#c2410c",.9,2.8,10],["Cactus","#22c55e",.6,1.8,7]] },
+  olympus:  { title:"Gates of Sky", bg:"radial-gradient(circle at 50% 0%,#1e3a8a 0%,#172554 65%,#090d1f 100%)", border:"#60a5fa", fsMult:3,  syms:[["Zeus","#fde047",5,22,90],["Chalice","#f59e0b",3.2,12,42],["Ring","#38bdf8",2.2,8,28],["Hourglass","#c084fc",1.5,5,18],["Gem","#34d399",1,3,11],["Coin","#fbbf24",.6,2,8]] },
+  sweet:    { title:"Candy Rush",   bg:"radial-gradient(circle at 50% 0%,#6b1d4c 0%,#2c1228 65%,#120812 100%)", border:"#f472b6", fsMult:2.5,syms:[["Lolly","#f472b6",4.5,18,72],["Heart","#fb7185",2.8,10,36],["Star","#facc15",1.9,6.5,22],["Grape","#a855f7",1.3,4.2,15],["Berry","#ef4444",.85,2.6,9.5],["Drop","#38bdf8",.55,1.7,6.5]] },
+  sugar:    { title:"Neon Vault",   bg:"radial-gradient(circle at 50% 0%,#064e3b 0%,#0f292e 65%,#061015 100%)", border:"#00e701", fsMult:2.5,syms:[["Chip","#00e701",5,20,80],["Key","#38bdf8",3,11,40],["Safe","#f59e0b",2,7,25],["Bolt","#a3e635",1.4,4.5,16],["Cube","#2dd4bf",.9,2.8,10],["Dot","#818cf8",.6,1.8,7]] }
+};
+function makeSymSvg(label, color){
+  return '<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="13" fill="#0d1924" stroke="'+color+'" stroke-width="3"/><circle cx="32" cy="27" r="14" fill="'+color+'" opacity=".22"/><text x="32" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="'+color+'" font-family="system-ui,sans-serif">'+esc(label.slice(0,3))+'</text><text x="32" y="53" text-anchor="middle" font-size="9" font-weight="800" fill="#e2e8f0" font-family="system-ui,sans-serif">'+esc(label.slice(0,7))+'</text></svg>';
+}
+function gameThemedSlots(gameId){
+  var th = SLOT_THEMES[gameId] || SLOT_THEMES.slots;
+  var SYMS = th.syms.map(function(s, i){ return { id:"s"+i, name:s[0], w:22-i*2, p3:s[2], p4:s[3], p5:s[4], svg:makeSymSvg(s[0], s[1]) }; });
+  SYMS.push({ id:"wld", name:"WILD", w:6, p3:5, p4:22, p5:85, svg:makeSymSvg("WILD","#fde047") });
+  SYMS.push({ id:"sct", name:"FREE SPINS", w:5, p3:0, p4:0, p5:0, svg:makeSymSvg("FS","#e879f9") });
+  var TOT = 0; SYMS.forEach(function(s){ TOT += s.w; });
+  function randS(){ var r = Math.random()*TOT, a = 0; for (var i=0;i<SYMS.length;i++){ a+=SYMS[i].w; if (r<=a) return SYMS[i]; } return SYMS[0]; }
+  var st = { spinning:false, fs:0, fsBet:0, fsWin:0, grid:[] };
+  for (var c=0;c<5;c++){ st.grid[c]=[]; for (var r=0;r<3;r++) st.grid[c][r]=randS(); }
+  function drawGrid(winC){
+    var h = "";
+    for (var c=0;c<5;c++){
+      h += '<div class="slot-col">';
+      for (var r=0;r<3;r++){
+        var k = c+","+r, cls = "slot-cell" + (st.spinning?" spin":"") + (winC&&winC[k]?" win":"");
+        h += '<div class="'+cls+'">'+st.grid[c][r].svg+'</div>';
+      }
+      h += '</div>';
+    }
+    return h;
+  }
+  openSheet(th.title,
+    '<div class="slots-machine" style="background:'+th.bg+';border-color:'+th.border+'">' +
+      '<div class="slots-banner" id="tsBanner"><span>5&times;3 Reels &bull; WILD &amp; 3+ FS = 10 Free Spins ('+th.fsMult+'&times;)</span><span class="mono">RTP '+(DB.settings.rtp||98)+'%</span></div>' +
+      '<div class="slots-grid" id="tsGrid">'+drawGrid({})+'</div>' +
+      '<div class="slot-win-bar" id="tsMsg">Hit 3+ matching symbols on middle/top/bottom lines!</div>' +
+    '</div>' +
+    '<div class="card">' + betControls(25) + '<button type="button" class="btn" style="margin-top:12px" id="tsSpin">SPIN</button></div>',
+    { wide:true, fair:true }
+  );
+  wireBetBtns($("#shBody"));
+  $("#tsSpin").onclick = function(){
+    if (st.spinning) return;
+    var isFS = st.fs > 0;
+    var bet = isFS ? st.fsBet : placeBet(gameId, $("#gBet").value);
+    if (!isFS && !bet) return;
+    if (isFS) st.fs--;
+    st.spinning = true; this.disabled = true;
+    $("#tsGrid").innerHTML = drawGrid({});
+    var iv = setInterval(function(){
+      if (!$("#tsGrid")){ clearInterval(iv); return; }
+      for (var c=0;c<5;c++) for (var r=0;r<3;r++) st.grid[c][r]=randS();
+      $("#tsGrid").innerHTML = drawGrid({});
+      playSFX("spin");
+    }, 85);
+    setTimeout(function(){
+      clearInterval(iv);
+      if (!$("#tsGrid")) return;
+      var lines = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2]], mult = 0, winC = {}, sc = 0;
+      for (var c=0;c<5;c++) for (var r=0;r<3;r++) if (st.grid[c][r].id==="sct") sc++;
+      lines.forEach(function(ln){
+        var base = st.grid[0][ln[0]];
+        if (base.id==="sct") return;
+        var cnt = 1;
+        for (var k=1;k<5;k++){
+          var cur = st.grid[k][ln[k]];
+          if (cur.id===base.id || cur.id==="wld" || base.id==="wld"){ if (base.id==="wld" && cur.id!=="wld") base=cur; cnt++; }
+          else break;
+        }
+        if (cnt>=3){
+          var pay = cnt===5?base.p5:cnt===4?base.p4:base.p3;
+          mult += pay;
+          for (var w=0;w<cnt;w++) winC[w+","+ln[w]]=true;
+        }
+      });
+      if (sc>=3){ if (!st.fs){ st.fsBet=bet; st.fsWin=0; } st.fs+=10; playSFX("bigwin"); toast("3+ Scatters! +10 Free Spins!", "ok"); }
+      var totalM = Math.round(mult*(isFS?th.fsMult:1)*100)/100;
+      if (isFS){
+        var payOut = Math.round(bet*totalM*100)/100;
+        var u = curUser(); if (u && payOut>0){ u.coins=Math.round((u.coins+payOut)*100)/100; st.fsWin+=payOut; addTx(u.id,"bonus",th.title+" Free Spin",payOut); saveDB(); renderTop(); }
+        $("#tsMsg").className="slot-win-bar ok"; $("#tsMsg").textContent="Free Spin Win +"+fmt(payOut)+" F ("+st.fs+" left)";
+      } else {
+        settleBet(gameId, bet, totalM);
+        if (totalM>=5){ playSFX("bigwin"); $("#tsMsg").className="slot-win-bar big"; $("#tsMsg").textContent="BIG WIN +"+fmt(bet*totalM)+" F ("+totalM.toFixed(2)+"x)"; }
+        else if (totalM>0){ playSFX("win"); $("#tsMsg").className="slot-win-bar ok"; $("#tsMsg").textContent="WIN +"+fmt(bet*totalM)+" F ("+totalM.toFixed(2)+"x)"; }
+        else { playSFX("lose"); $("#tsMsg").textContent="No win — spin again!"; }
+      }
+      var bn = $("#tsBanner");
+      if (bn) bn.innerHTML = st.fs>0 ? ('<span style="color:var(--gold)">FREE SPINS: <b>'+st.fs+'</b> ('+th.fsMult+'&times;)</span><span class="mono">Won: '+fmt(st.fsWin)+' F</span>') : ('<span>5&times;3 Reels &bull; WILD &amp; 3+ FS = 10 Free Spins ('+th.fsMult+'&times;)</span><span class="mono">RTP '+(DB.settings.rtp||98)+'%</span>');
+      $("#tsGrid").innerHTML = drawGrid(winC);
+      st.spinning = false;
+      var sp = $("#tsSpin"); if (sp){ sp.disabled=false; sp.textContent=st.fs>0?("FREE SPIN ("+st.fs+")"):"SPIN"; }
+    }, 820);
+  };
+}
+function gameRoulette(){
+  var pick = "red";
+  openSheet("Roulette",
+    '<div class="card"><div class="big-num" id="rlNum">--</div><div class="big-sub" id="rlSub">Pick Red, Black, or Green 0 (35x)</div>' +
+      '<div class="seg" id="rlPick" style="margin-bottom:12px"><button type="button" data-p="red" class="active">Red (2x)</button><button type="button" data-p="black">Black (2x)</button><button type="button" data-p="green">0 (35x)</button></div>' +
+      betControls(50) + '<button type="button" class="btn" style="margin-top:12px" id="rlGo">Spin Wheel</button></div>',
+    { fair:true }
+  );
+  wireBetBtns($("#shBody"));
+  $("#rlPick").onclick = function(e){ var b=e.target.closest("[data-p]"); if(!b)return; pick=b.dataset.p; $$("#rlPick button").forEach(function(x){x.classList.toggle("active",x===b);}); };
+  $("#rlGo").onclick = function(){
+    var bet = placeBet("roulette", $("#gBet").value); if (!bet) return;
+    playSFX("spin");
+    var n = rnd(37), col = n===0?"green":([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].indexOf(n)>=0?"red":"black");
+    var mult = col===pick ? (pick==="green"?35:2) : 0;
+    $("#rlNum").textContent = n; $("#rlNum").style.color = col==="green"?"var(--green)":col==="red"?"var(--red)":"#e2e8f0";
+    $("#rlSub").textContent = col.toUpperCase()+" "+n+(mult>0?(" — Won +"+fmt(bet*mult-bet)+" F"):" — Lost -"+fmt(bet)+" F");
+    playSFX(mult>0?"win":"lose");
+    settleBet("roulette", bet, mult);
+  };
+}
+function gameBlackjack(){
+  openSheet("Blackjack",
+    '<div class="card"><div class="big-num" id="bjHand">21</div><div class="big-sub" id="bjSub">Deal hand to play against Dealer</div>' +
+      betControls(50) + '<div class="two keep2" style="margin-top:12px"><button type="button" class="btn" id="bjDeal">Deal</button><button type="button" class="btn gold" id="bjDbl">Double (2x)</button></div></div>',
+    { fair:true }
+  );
+  wireBetBtns($("#shBody"));
+  function playBJ(dbl){
+    var bet = placeBet("blackjack", (Number($("#gBet").value)||50)*(dbl?2:1)); if (!bet) return;
+    var p = 16+rnd(6), d = 16+rnd(6), mult = p>d?2:(p===d?1:0);
+    $("#bjHand").textContent = p+" vs "+d;
+    $("#bjSub").textContent = mult===2?("You win +"+fmt(bet)+" F!"):mult===1?"Push — bet returned":"Dealer wins -"+fmt(bet)+" F";
+    playSFX(mult===2?"win":mult===1?"cashout":"lose");
+    settleBet("blackjack", bet, mult);
+  }
+  $("#bjDeal").onclick = function(){ playBJ(false); };
+  $("#bjDbl").onclick = function(){ playBJ(true); };
+}
+function gameBaccarat(){
+  var side = "player";
+  openSheet("Baccarat",
+    '<div class="card"><div class="big-num" id="bcRes">P / B</div><div class="big-sub" id="bcSub">Choose Player (2x), Banker (1.95x), or Tie (8x)</div>' +
+      '<div class="seg" id="bcSide" style="margin-bottom:12px"><button type="button" data-s="player" class="active">Player</button><button type="button" data-s="banker">Banker</button><button type="button" data-s="tie">Tie</button></div>' +
+      betControls(50) + '<button type="button" class="btn" style="margin-top:12px" id="bcGo">Deal</button></div>',
+    { fair:true }
+  );
+  wireBetBtns($("#shBody"));
+  $("#bcSide").onclick = function(e){ var b=e.target.closest("[data-s]"); if(!b)return; side=b.dataset.s; $$("#bcSide button").forEach(function(x){x.classList.toggle("active",x===b);}); };
+  $("#bcGo").onclick = function(){
+    var bet = placeBet("baccarat", $("#gBet").value); if (!bet) return;
+    var p = rnd(10), b = rnd(10), win = p>b?"player":b>p?"banker":"tie";
+    var mult = win===side?(win==="tie"?8:win==="banker"?1.95:2):0;
+    $("#bcRes").textContent = "P "+p+" - "+b+" B";
+    $("#bcSub").textContent = win.toUpperCase()+" wins"+(mult>0?(" • +"+fmt(bet*mult-bet)+" F"):" • -"+fmt(bet)+" F");
+    playSFX(mult>0?"win":"lose");
+    settleBet("baccarat", bet, mult);
+  };
+}
+function gameKeno(){
+  var picks = [];
+  openSheet("Keno",
+    '<div class="card"><div class="big-sub" id="knSub">Pick up to 5 lucky numbers (1–16)</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0" id="knGrid">' +
+      Array.apply(null,Array(16)).map(function(_,i){ return '<button type="button" class="tw-cell" data-k="'+(i+1)+'">'+(i+1)+'</button>'; }).join("") +
+      '</div>' + betControls(25) + '<button type="button" class="btn" style="margin-top:12px" id="knDraw">Draw Numbers</button></div>',
+    { fair:true }
+  );
+  wireBetBtns($("#shBody"));
+  $("#knGrid").onclick = function(e){
+    var b=e.target.closest("[data-k]"); if(!b)return;
+    var n=Number(b.dataset.k), ix=picks.indexOf(n);
+    if(ix>=0){ picks.splice(ix,1); b.classList.remove("cur"); }
+    else if(picks.length<5){ picks.push(n); b.classList.add("cur"); }
+    $("#knSub").textContent="Selected "+picks.length+"/5 numbers";
+  };
+  $("#knDraw").onclick = function(){
+    if (!picks.length) return toast("Pick at least 1 number", "err");
+    var bet = placeBet("keno", $("#gBet").value); if (!bet) return;
+    var drawn = [], hits = 0;
+    while (drawn.length<5){ var r=rnd(16)+1; if(drawn.indexOf(r)<0) drawn.push(r); }
+    picks.forEach(function(p){ if(drawn.indexOf(p)>=0) hits++; });
+    var mult = hits>=4?12:hits===3?3.5:hits===2?1.6:0;
+    $("#knSub").textContent="Drawn: "+drawn.join(", ")+" • Hits: "+hits+"/"+picks.length+(mult>0?(" • +"+fmt(bet*mult-bet)+" F"):" • -"+fmt(bet)+" F");
+    playSFX(mult>0?"win":"lose");
+    settleBet("keno", bet, mult);
+  };
+}
+
 function launchGame(id){
   var g = findGame(id); if (!g) return;
   if (!DB.settings.enabledGames[id]){ toast(g.name + " is currently under maintenance", "err"); return; }
@@ -1996,6 +2191,11 @@ function launchGame(id){
   else if (id === "plinko") gamePlinko();
   else if (id === "tower") gameTower();
   else if (id === "hilo") gameHiLo();
+  else if (id === "wanted" || id === "olympus" || id === "sweet" || id === "sugar") gameThemedSlots(id);
+  else if (id === "roulette") gameRoulette();
+  else if (id === "blackjack") gameBlackjack();
+  else if (id === "baccarat") gameBaccarat();
+  else if (id === "keno") gameKeno();
   else if (id === "quiz") gameQuiz();
 }
 
