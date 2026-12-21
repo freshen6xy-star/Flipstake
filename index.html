@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f212e">
 <title>Flipstake — Originals, Slots & Crash Hub</title>
+<meta name="description" content="Flipstake - free-to-play Originals, 10 themed Slots, Crash and Live tables with virtual Flip Coins. No real money.">
+<meta property="og:title" content="Flipstake - Originals, Slots &amp; Crash">
+<meta property="og:description" content="Free-to-play casino hub with virtual Flip Coins. Mines, Plinko, Crash, 10 themed slots and more.">
+<meta property="og:type" content="website"><meta property="og:image" content="images/icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="images/icon-192.png">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <style>
 :root{
@@ -537,7 +543,7 @@ body.booting #bootSplash{position:fixed;inset:0;z-index:200;display:flex;flex-di
         </section>
 
         <footer class="footer">
-          <b>Flipstake v6</b> — Free-to-play virtual Flip Coins only.<br>
+          <b>Flipstake</b> — Free-to-play virtual Flip Coins only. No deposits, no withdrawals, no real money. 18+ entertainment.<br>
           <button type="button" id="footerFairBtn" style="color:var(--blue);font-weight:700;text-decoration:underline;margin-top:4px">Provably Fair</button> &bull; <span id="footerStorageTxt"></span>
         </footer>
       </main>
@@ -3458,6 +3464,7 @@ var SLOT_10_CFG = {
   cyber:     { name:"Synth Spin",   tag:"GRID PULSE",     accent:"#a855f7", img:"images/thumb_cyber.svg",     bg:"radial-gradient(circle at 50% 0%,#3b0764,#0c0714)", sfx:"cyber",   syms:[["◉","#a855f7",5,20,82],["KTN","#f472b6",3,11,40],["BOT","#38bdf8",2,7,25],["NEO","#00e701",1.4,4.5,16],["WAV","#c084fc",.9,2.8,10],["X99","#e879f9",.6,1.8,7]] },
   pirate:    { name:"Black Pearl",  tag:"TREASURE DUEL",  accent:"#60a5fa", img:"images/thumb_pirate.svg",    bg:"radial-gradient(circle at 50% 0%,#0c4a6e,#07111a)", sfx:"forge",   syms:[["⚓","#60a5fa",5,22,85],["CMP","#fbbf24",3,11,40],["CNM","#f87171",2,7,25],["CHS","#eab308",1.4,4.5,16],["MAP","#34d399",.9,2.8,10],["RBL","#e2e8f0",.6,1.8,7]] }
 };
+var SLOT_SPEED = 1;
 var SYM_ICONS = {"bolt": "<path d=\"M27 3 10 27h11l-3 18 20-26H27z\"/>", "cup": "<path d=\"M12 8h24v10c0 7-5 12-12 12S12 25 12 18z\"/><path d=\"M20 30h8v7h6v5H14v-5h6z\"/><path d=\"M12 11H6c0 8 3 12 8 13M36 11h6c0 8-3 12-8 13\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"3\"/>", "ring": "<circle cx=\"24\" cy=\"31\" r=\"11\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"5\"/><path d=\"M24 3l7 8-7 8-7-8z\" fill=\"#e0f2fe\"/>", "orb": "<circle cx=\"24\" cy=\"24\" r=\"18\"/><circle cx=\"17\" cy=\"16\" r=\"6\" fill=\"#fff\" fill-opacity=\".5\" stroke=\"none\"/>", "gem": "<path d=\"M14 6h20l9 12-19 26L5 18z\"/><path d=\"M5 18h38M14 6l10 12 10-12M24 18v26\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"1.5\"/>", "emerald": "<path d=\"M15 5h18l10 10v18L33 43H15L5 33V15z\"/><rect x=\"15\" y=\"15\" width=\"18\" height=\"18\" fill=\"#fff\" fill-opacity=\".3\" stroke=\"none\"/>", "crown": "<path d=\"M5 36 8 13l11 12 5-16 5 16 11-12 3 23z\"/><rect x=\"5\" y=\"38\" width=\"38\" height=\"6\" rx=\"2\"/>", "seven": "<text x=\"24\" y=\"39\" text-anchor=\"middle\" font-family=\"Impact,Arial Black,sans-serif\" font-size=\"46\" font-weight=\"900\" stroke-width=\"2\" paint-order=\"stroke\">7</text>", "bell": "<path d=\"M24 5c-8 0-12 6-12 14 0 9-4 12-6 15h36c-2-3-6-6-6-15 0-8-4-14-12-14z\"/><circle cx=\"24\" cy=\"40\" r=\"4\"/>", "cherry": "<circle cx=\"15\" cy=\"34\" r=\"9\"/><circle cx=\"33\" cy=\"36\" r=\"9\"/><path d=\"M15 25C18 14 24 8 31 6M33 27c0-8-2-14-2-21\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"3\"/>", "star": "<path d=\"M24 3l6 14 15 1-12 10 4 15-13-8-13 8 4-15L3 18l15-1z\"/>", "heart": "<path d=\"M24 42C6 29 4 17 12 11c6-4 11 0 12 4 1-4 6-8 12-4 8 6 6 18-12 31z\"/>", "candy": "<path d=\"M4 14l12 10L4 34zM44 14 32 24l12 10z\"/><circle cx=\"24\" cy=\"24\" r=\"12\"/><path d=\"M16 17c5 3 9 3 16 13\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".7\" stroke-width=\"3\"/>", "lolly": "<rect x=\"22\" y=\"27\" width=\"4\" height=\"19\" rx=\"2\" fill=\"#e5e7eb\"/><circle cx=\"24\" cy=\"18\" r=\"15\"/><path d=\"M24 18c0-3 4-3 4 0s-6 5-8 0 0-9 7-8 11 7 6 14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/>", "grape": "<circle cx=\"16\" cy=\"18\" r=\"7\"/><circle cx=\"30\" cy=\"18\" r=\"7\"/><circle cx=\"23\" cy=\"28\" r=\"7\"/><circle cx=\"13\" cy=\"32\" r=\"6\"/><circle cx=\"33\" cy=\"32\" r=\"6\"/><circle cx=\"23\" cy=\"40\" r=\"5\"/><path d=\"M24 12c0-5 3-7 8-8\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"3\"/>", "berry": "<path d=\"M24 44C10 34 6 22 10 16c5-5 10-2 14-1 4-1 9-4 14 1 4 6 0 18-14 28z\"/><path d=\"M15 12c4-4 14-4 18 0-4 2-14 2-18 0z\" fill=\"#4ade80\"/><g fill=\"#fff\" fill-opacity=\".7\" stroke=\"none\"><circle cx=\"18\" cy=\"24\" r=\"1.5\"/><circle cx=\"29\" cy=\"25\" r=\"1.5\"/><circle cx=\"23\" cy=\"32\" r=\"1.5\"/><circle cx=\"16\" cy=\"31\" r=\"1.5\"/><circle cx=\"31\" cy=\"33\" r=\"1.5\"/></g>", "drop": "<path d=\"M24 4C14 18 9 24 9 31a15 15 0 0 0 30 0c0-7-5-13-15-27z\"/>", "key": "<circle cx=\"15\" cy=\"17\" r=\"10\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"6\"/><path d=\"M22 24 42 44M34 36l5-5M38 40l5-5\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"5\" stroke-linecap=\"round\"/>", "safe": "<rect x=\"6\" y=\"6\" width=\"36\" height=\"36\" rx=\"5\"/><circle cx=\"24\" cy=\"24\" r=\"10\" fill=\"#0b1220\"/><path d=\"M24 24l6-6\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"24\" cy=\"24\" r=\"2\" fill=\"#fff\"/>", "vault": "<circle cx=\"24\" cy=\"24\" r=\"20\"/><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"#0b1220\"/><path d=\"M24 14v20M14 24h20M17 17l14 14M31 17 17 31\" stroke=\"@\" stroke-width=\"2.5\"/><circle cx=\"24\" cy=\"24\" r=\"3\" fill=\"@\"/>", "arc": "<circle cx=\"24\" cy=\"24\" r=\"19\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"4\"/><circle cx=\"24\" cy=\"24\" r=\"11\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"4\"/><circle cx=\"24\" cy=\"24\" r=\"4\"/>", "hex": "<path d=\"M24 4l17 10v20L24 44 7 34V14z\"/><path d=\"M24 14l8 5v10l-8 5-8-5V19z\" fill=\"#fff\" fill-opacity=\".35\" stroke=\"none\"/>", "hammer": "<rect x=\"20\" y=\"14\" width=\"8\" height=\"31\" rx=\"2\" fill=\"#a16207\"/><rect x=\"6\" y=\"5\" width=\"36\" height=\"14\" rx=\"3\"/>", "shield": "<path d=\"M24 4l16 6v13c0 10-7 17-16 21C15 40 8 33 8 23V10z\"/><path d=\"M24 6v37M10 22h28\" stroke=\"#000\" stroke-opacity=\".3\" stroke-width=\"2\"/>", "helmet": "<path d=\"M8 32C8 16 15 7 24 7s16 9 16 25v5H8z\"/><rect x=\"20\" y=\"22\" width=\"8\" height=\"16\" fill=\"#0b1220\" fill-opacity=\".75\" stroke=\"none\"/>", "axe": "<rect x=\"22\" y=\"5\" width=\"4\" height=\"40\" rx=\"2\" fill=\"#92400e\"/><path d=\"M26 8c13 0 17 8 17 14-6-2-11-1-17 4z\"/>", "flame": "<path d=\"M24 3c3 9 12 13 12 25a12 12 0 0 1-24 0c0-6 3-9 5-12 1 4 3 5 4 5 0-8-1-12 3-18z\"/><path d=\"M24 24c2 4 5 6 5 10a5 5 0 0 1-10 0c0-3 3-5 5-10z\" fill=\"#fde047\" stroke=\"none\"/>", "ingot": "<path d=\"M3 38 11 14h26l8 24z\"/><path d=\"M11 14l4 9h18l4-9\" fill=\"#fff\" fill-opacity=\".35\" stroke=\"none\"/>", "dragon": "<path d=\"M8 42c-6-12 4-15 11-15s13-6 7-14\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M26 13c-2-7 6-10 12-6l5-2-2 6c1 4-2 8-8 8z\"/><circle cx=\"36\" cy=\"11\" r=\"2\" fill=\"#fff\" stroke=\"none\"/><path d=\"M12 30l-6-4M18 27l-3-6\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "lantern": "<rect x=\"20\" y=\"3\" width=\"8\" height=\"6\" fill=\"#facc15\"/><ellipse cx=\"24\" cy=\"25\" rx=\"16\" ry=\"16\"/><path d=\"M24 9v32M13 12c5 8 5 22 0 26M35 12c-5 8-5 22 0 26\" fill=\"none\" stroke=\"#000\" stroke-opacity=\".3\"/><path d=\"M19 41h10l-1 6h-8z\" fill=\"#facc15\"/>", "yinyang": "<circle cx=\"24\" cy=\"24\" r=\"19\"/><path d=\"M24 5a19 19 0 0 1 0 38 9.5 9.5 0 0 1 0-19 9.5 9.5 0 0 0 0-19z\" fill=\"#0b1220\"/><circle cx=\"24\" cy=\"14.5\" r=\"3\" fill=\"#0b1220\"/><circle cx=\"24\" cy=\"33.5\" r=\"3\"/>", "scroll": "<rect x=\"8\" y=\"9\" width=\"32\" height=\"30\" rx=\"3\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"5\" width=\"38\" height=\"8\" rx=\"4\"/><rect x=\"5\" y=\"35\" width=\"38\" height=\"8\" rx=\"4\"/><path d=\"M14 20h20M14 26h20M14 32h12\" stroke=\"#92400e\" stroke-width=\"2\"/>", "jade": "<circle cx=\"24\" cy=\"24\" r=\"19\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"#0b1220\"/><circle cx=\"16\" cy=\"15\" r=\"4\" fill=\"#fff\" fill-opacity=\".4\" stroke=\"none\"/>", "t888": "<text x=\"24\" y=\"36\" text-anchor=\"middle\" font-family=\"Impact,Arial Black,sans-serif\" font-size=\"30\" font-weight=\"900\" stroke-width=\"2\" paint-order=\"stroke\">888</text>", "t10x": "<text x=\"24\" y=\"36\" text-anchor=\"middle\" font-family=\"Impact,Arial Black,sans-serif\" font-size=\"30\" font-weight=\"900\" stroke-width=\"2\" paint-order=\"stroke\">10X</text>", "tx99": "<text x=\"24\" y=\"36\" text-anchor=\"middle\" font-family=\"Impact,Arial Black,sans-serif\" font-size=\"28\" font-weight=\"900\" stroke-width=\"2\" paint-order=\"stroke\">X99</text>", "ankh": "<ellipse cx=\"24\" cy=\"14\" rx=\"9\" ry=\"10\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"5\"/><path d=\"M24 24v21M12 30h24\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"5\" stroke-linecap=\"round\"/>", "eye": "<path d=\"M3 24C10 11 38 11 45 24 38 37 10 37 3 24z\"/><circle cx=\"24\" cy=\"24\" r=\"8\" fill=\"#0b1220\"/><circle cx=\"24\" cy=\"24\" r=\"3.5\"/><path d=\"M24 33v9\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"3\"/>", "scarab": "<ellipse cx=\"24\" cy=\"28\" rx=\"13\" ry=\"15\"/><circle cx=\"24\" cy=\"10\" r=\"6\"/><path d=\"M24 14v28M11 22H3M11 30H3M37 22h8M37 30h8M13 40l-7 5M35 40l7 5\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>", "pyramid": "<path d=\"M24 5 44 41H4z\"/><path d=\"M24 5v36M4 41l20-10 20 10\" fill=\"none\" stroke=\"#000\" stroke-opacity=\".35\" stroke-width=\"2\"/>", "mask": "<path d=\"M10 5h28l-2 21c-1 8-6 16-12 18-6-2-11-10-12-18z\"/><path d=\"M12 14h24M14 21h20\" stroke=\"#1e40af\" stroke-width=\"3\"/><path d=\"M16 26l5 1M32 26l-5 1\" stroke=\"#0b1220\" stroke-width=\"3\"/>", "cyorb": "<circle cx=\"24\" cy=\"24\" r=\"18\"/><circle cx=\"24\" cy=\"24\" r=\"9\" fill=\"#0b1220\"/><circle cx=\"24\" cy=\"24\" r=\"4\"/><ellipse cx=\"24\" cy=\"24\" rx=\"22\" ry=\"7\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"2\" transform=\"rotate(-25 24 24)\"/>", "katana": "<path d=\"M5 43 39 7l3 3L8 46z\"/><rect x=\"31\" y=\"9\" width=\"12\" height=\"4\" rx=\"2\" transform=\"rotate(45 37 11)\" fill=\"#fde047\"/>", "robot": "<rect x=\"8\" y=\"14\" width=\"32\" height=\"26\" rx=\"7\"/><rect x=\"13\" y=\"21\" width=\"22\" height=\"10\" rx=\"4\" fill=\"#0b1220\"/><circle cx=\"19\" cy=\"26\" r=\"2.5\" fill=\"#22d3ee\" stroke=\"none\"/><circle cx=\"29\" cy=\"26\" r=\"2.5\" fill=\"#22d3ee\" stroke=\"none\"/><path d=\"M24 14V6\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"5\" r=\"3\"/>", "neo": "<path d=\"M24 3 44 24 24 45 4 24z\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"4\"/><path d=\"M24 12 36 24 24 36 12 24z\"/>", "wave": "<path d=\"M3 26c5-16 10-16 15 0s10 16 15 0 10-12 12-4\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"6\" stroke-linecap=\"round\"/>", "anchor": "<circle cx=\"24\" cy=\"9\" r=\"5\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"4\"/><path d=\"M24 14v29M14 22h20M7 30c1 9 9 13 17 13s16-4 17-13\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"4\" stroke-linecap=\"round\"/>", "compass": "<circle cx=\"24\" cy=\"24\" r=\"19\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"4\"/><path d=\"M24 8l6 16-6 16-6-16z\" fill=\"#fff\"/><path d=\"M24 8l6 16H18z\"/>", "cannon": "<path d=\"M6 30 34 14l6 10L12 40z\"/><circle cx=\"14\" cy=\"36\" r=\"9\" fill=\"#0b1220\" stroke=\"@\" stroke-width=\"3\"/><circle cx=\"14\" cy=\"36\" r=\"2\" fill=\"@\"/>", "chest": "<rect x=\"5\" y=\"19\" width=\"38\" height=\"23\" rx=\"3\"/><path d=\"M5 19c0-9 8-14 19-14s19 5 19 14z\"/><rect x=\"20\" y=\"23\" width=\"8\" height=\"10\" rx=\"1\" fill=\"#fde047\" stroke=\"none\"/><path d=\"M14 19v23M34 19v23\" stroke=\"#000\" stroke-opacity=\".3\" stroke-width=\"2\"/>", "map": "<rect x=\"6\" y=\"8\" width=\"36\" height=\"32\" rx=\"3\" fill=\"#fef3c7\"/><path d=\"M14 16l20 16M34 16 14 32\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M8 38c8-4 16 4 32 0\" fill=\"none\" stroke=\"@\" stroke-opacity=\"1\" stroke-width=\"3\"/>", "bottle": "<path d=\"M20 3h8v10l5 8v21a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V21l5-8z\"/><rect x=\"17\" y=\"26\" width=\"14\" height=\"10\" fill=\"#fef3c7\" stroke=\"none\"/>", "sheriff": "<path d=\"M24 2l5 12 13-4-5 12 8 8-13 1-3 12-5-9-5 9-3-12-13-1 8-8-5-12 13 4z\"/><circle cx=\"24\" cy=\"24\" r=\"8\" fill=\"#fef3c7\"/><path d=\"M24 19l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z\" fill=\"#92400e\" stroke=\"none\"/>", "revolver": "<path d=\"M3 16h30v7H20v6l-6 13H8l4-13v-6H3z\"/><rect x=\"30\" y=\"12\" width=\"14\" height=\"14\" rx=\"3\"/><circle cx=\"37\" cy=\"19\" r=\"3\" fill=\"#0b1220\" stroke=\"none\"/>", "skull": "<path d=\"M24 4c-10 0-16 7-16 16 0 6 3 9 6 11v9h20v-9c3-2 6-5 6-11 0-9-6-16-16-16z\"/><circle cx=\"17\" cy=\"21\" r=\"5\" fill=\"#0b1220\" stroke=\"none\"/><circle cx=\"31\" cy=\"21\" r=\"5\" fill=\"#0b1220\" stroke=\"none\"/><path d=\"M24 27l-3 6h6zM19 40v-5M24 40v-4M29 40v-5\" stroke=\"#0b1220\" stroke-width=\"2\"/>", "bag": "<path d=\"M17 4h14l-4 8c9 5 14 12 14 20 0 8-7 13-17 13S7 40 7 32c0-8 5-15 14-20z\"/><text x=\"24\" y=\"38\" text-anchor=\"middle\" font-family=\"Impact,Arial Black,sans-serif\" font-size=\"24\" font-weight=\"900\" fill=\"#14532d\" stroke=\"none\">$</text>", "hat": "<path d=\"M2 32c8 3 12-2 12-12 0-6 4-12 10-12s10 6 10 12c0 10 4 15 12 12-4 8-16 10-22 10S6 40 2 32z\"/><path d=\"M14 24c6 3 14 3 20 0\" fill=\"none\" stroke=\"#000\" stroke-opacity=\".35\" stroke-width=\"3\"/>", "ace": "<rect x=\"8\" y=\"3\" width=\"32\" height=\"42\" rx=\"5\" fill=\"#fef3c7\"/><text x=\"14\" y=\"18\" font-family=\"Impact,Arial Black,sans-serif\" font-size=\"14\" font-weight=\"900\" fill=\"#b91c1c\" stroke=\"none\">A</text><path d=\"M24 14c-8 8-11 12-8 17 2 3 6 2 8-1-1 6-2 9-4 11h8c-2-2-3-5-4-11 2 3 6 4 8 1 3-5 0-9-8-17z\" fill=\"#111827\" stroke=\"none\" transform=\"translate(0 2) scale(.95) translate(1 1)\"/>"};
 var SYM_MAP = {"slots": ["seven", "crown", "gem", "emerald", "bell", "cherry"], "wanted": ["sheriff", "revolver", "skull", "bag", "hat", "ace"], "olympus": ["bolt", "cup", "ring", "orb", "emerald", "crown"], "sweet": ["candy", "heart", "star", "grape", "berry", "lolly"], "sugar": ["gem", "key", "safe", "vault", "arc", "hex"], "waylander": ["hammer", "shield", "helmet", "axe", "flame", "ingot"], "dragon": ["dragon", "lantern", "yinyang", "scroll", "jade", "t888"], "pharaoh": ["ankh", "scarab", "pyramid", "mask", "eye", "t10x"], "cyber": ["cyorb", "katana", "robot", "neo", "wave", "tx99"], "pirate": ["anchor", "compass", "cannon", "chest", "map", "bottle"]};
 function symSvg(name, c){
@@ -3540,7 +3547,7 @@ function gameSlot10(gameId){
         requestAnimationFrame(function(){
           requestAnimationFrame(function(){
             strip.className = "reel-strip";
-            strip.style.transitionDuration = (460 + ci*150) + "ms";
+            strip.style.transitionDuration = Math.round((460 + ci*150)*SLOT_SPEED) + "ms";
             strip.style.transform = "translateY(-"+(14*72)+"px)";
           });
         });
@@ -3573,7 +3580,7 @@ function gameSlot10(gameId){
             st.spinning = false;
             var btn = $("#s10Spin"); if (btn){ btn.disabled=false; btn.textContent=st.fs>0?("FREE SPIN ("+st.fs+")"):"SPIN"; }
           }
-        }, 560 + ci*150);
+        }, Math.round((560 + ci*150)*SLOT_SPEED) + 20);
       })(col);
     }
   };
@@ -3800,6 +3807,105 @@ launchGame = function(id){
   document.addEventListener("click", function(e){
     if (e.target.closest("#s10FunPlay,#s10Spin,#tsSpin")) setTimeout(function(){ mountFx(curSlot); }, 60);
   }, true);
+})();
+
+/* ===== Pro layer 2: autospin, turbo, big-win overlay, sound menu, PWA ===== */
+(function(){
+  var css = document.createElement("style");
+  css.textContent = [
+  ".s10-tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}",
+  ".s10-tools button{flex:1 1 auto;min-width:64px;padding:9px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);color:#fff;font-weight:800;font-size:12px}",
+  ".s10-tools button.on{background:rgba(0,231,1,.16);border-color:var(--green);color:var(--green)}",
+  "#bigWin{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(circle,rgba(0,0,0,.55),rgba(0,0,0,.88));animation:bwIn .25s ease-out}",
+  "#bigWin .bw{text-align:center;pointer-events:none}",
+  "#bigWin h2{margin:0;font:900 56px/1 Impact,Arial Black,sans-serif;letter-spacing:2px;color:#fde047;text-shadow:0 0 28px #f59e0b,0 5px 0 #92400e;animation:bwPulse .6s ease-in-out infinite alternate}",
+  "#bigWin .amt{margin-top:14px;font:900 38px system-ui;color:#fff;text-shadow:0 0 14px #00e701}",
+  "#bigWin .mx{margin-top:4px;color:#b1bad3;font-weight:800}",
+  "#bigWin i{position:absolute;top:-30px;font-style:normal;animation:bwFall linear forwards}",
+  "@keyframes bwIn{from{opacity:0}to{opacity:1}}",
+  "@keyframes bwPulse{to{transform:scale(1.08)}}",
+  "@keyframes bwFall{to{transform:translateY(110vh) rotate(540deg)}}"
+  ].join("\n");
+  document.head.appendChild(css);
+
+  /* ---- big win overlay ---- */
+  function showBigWin(){
+    var el = document.getElementById("s10Msg"); if (!el) return;
+    var t = el.textContent || "", m = t.match(/\+([\d.,]+) F \(([\d.]+)x\)/); if (!m) return;
+    var x = parseFloat(m[2]), title = x >= 50 ? "MEGA WIN" : x >= 20 ? "SUPER WIN" : "BIG WIN";
+    var old = document.getElementById("bigWin"); if (old) old.remove();
+    var o = document.createElement("div"); o.id = "bigWin";
+    var conf = ""; for (var i=0;i<36;i++) conf += '<i style="left:'+Math.round(Math.random()*100)+'%;font-size:'+(18+Math.round(Math.random()*18))+'px;animation-duration:'+(1.6+Math.random()*1.6).toFixed(1)+'s;animation-delay:'+(Math.random()*.8).toFixed(1)+'s">'+(i%3?"\uD83E\uDE99":"\u2728")+'</i>';
+    o.innerHTML = conf + '<div class="bw"><h2>'+title+'</h2><div class="amt">+<span id="bwAmt">0</span> F</div><div class="mx">'+x.toFixed(2)+'x multiplier</div></div>';
+    document.body.appendChild(o);
+    var target = parseFloat(m[1].replace(/,/g,"")), t0 = performance.now();
+    (function step(n){ var k = Math.min(1,(n-t0)/1300), a = document.getElementById("bwAmt"); if (!a) return; a.textContent = fmt(target*k); if (k<1) requestAnimationFrame(step); })(t0);
+    var close = function(){ if (o.parentNode) o.remove(); };
+    o.onclick = close; setTimeout(close, autoLeft>0 ? 1400 : 2800);
+  }
+  var _pg2 = playGameSFX;
+  playGameSFX = function(id, kind){ _pg2(id, kind); if (kind === "bigwin") setTimeout(showBigWin, 80); };
+
+  /* ---- autospin / turbo / spacebar ---- */
+  var autoLeft = 0, autoTimer = null, turbo = false;
+  function spinBtn(){ return document.getElementById("s10Spin"); }
+  function setAuto(n){
+    autoLeft = n; renderTools();
+    clearInterval(autoTimer);
+    if (n === 0) return;
+    autoTimer = setInterval(function(){
+      var b = spinBtn();
+      if (!b){ autoLeft = 0; clearInterval(autoTimer); return; }
+      if (autoLeft <= 0){ clearInterval(autoTimer); renderTools(); return; }
+      if (b.disabled) return;
+      if (document.getElementById("bigWin")) return;
+      b.click();
+      setTimeout(function(){
+        var bb = spinBtn();
+        if (bb && !bb.disabled && autoLeft > 0){ autoLeft = 0; clearInterval(autoTimer); renderTools(); return; } /* bet refused -> stop */
+        if (autoLeft !== 1e9) autoLeft--; renderTools();
+      }, 120);
+    }, 350);
+  }
+  function renderTools(){
+    var box = document.getElementById("s10Tools"); if (!box) return;
+    var lbl = autoLeft === 0 ? "Auto" : (autoLeft === 1e9 ? "Auto \u221E" : "Stop (" + autoLeft + ")");
+    box.innerHTML = '<button type="button" data-a="auto" class="'+(autoLeft?"on":"")+'">'+lbl+'</button>' +
+      '<button type="button" data-a="turbo" class="'+(turbo?"on":"")+'">\u26A1 Turbo</button>' +
+      '<button type="button" data-a="sound" class="'+(sfxOn?"on":"")+'">'+(sfxOn?"\uD83D\uDD0A Sound":"\uD83D\uDD07 Muted")+'</button>';
+  }
+  function mountTools(){
+    var b = spinBtn(); if (!b || document.getElementById("s10Tools")) return;
+    var d = document.createElement("div"); d.id = "s10Tools"; d.className = "s10-tools";
+    b.insertAdjacentElement("afterend", d); renderTools();
+  }
+  new MutationObserver(function(){ mountTools(); if (!spinBtn()){ autoLeft = 0; clearInterval(autoTimer); } }).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("#s10Tools button"); if (!t) return;
+    var a = t.dataset.a;
+    if (a === "auto"){ if (autoLeft) setAuto(0); else setAuto(25); }
+    if (a === "turbo"){ turbo = !turbo; SLOT_SPEED = turbo ? 0.45 : 1; renderTools(); }
+    if (a === "sound"){ var sb = document.getElementById("soundToggleBtn"); if (sb) sb.click(); renderTools(); }
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.code === "Space" && spinBtn() && !/INPUT|TEXTAREA/.test((e.target||{}).tagName||"")){ e.preventDefault(); var b = spinBtn(); if (b && !b.disabled) b.click(); }
+  });
+  document.addEventListener("visibilitychange", function(){ if (document.hidden && autoLeft){ setAuto(0); } });
+
+  /* ---- sound entry in profile menu ---- */
+  var pm = document.getElementById("profMenu");
+  if (pm && !document.getElementById("pmSound")){
+    var bt = document.createElement("button"); bt.type = "button"; bt.className = "pm-item"; bt.id = "pmSound";
+    var upd = function(){ bt.textContent = sfxOn ? "Sound: ON" : "Sound: OFF"; }; upd();
+    bt.onclick = function(){ var sb = document.getElementById("soundToggleBtn"); if (sb) sb.click(); upd(); };
+    pm.insertBefore(bt, pm.querySelector(".pm-item.danger"));
+    new MutationObserver(upd).observe(pm,{attributes:true});
+  }
+
+  /* ---- service worker (installable PWA) ---- */
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+  }
 })();
 
 })();
