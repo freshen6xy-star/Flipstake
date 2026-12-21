@@ -1,0 +1,3399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f212e">
+<meta name="description" content="Flip — Stake-style free-to-play gaming hub with 10 games including Slots & Crash, email login, live users & Admin panel.">
+<title>Flip — Originals, Slots & Crash Gaming Hub</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<style>
+:root{
+  --bg:#0f212e;--bg-deep:#0b1720;--surface:#1a2c38;--surface2:#213743;--surface3:#2f4553;
+  --line:#2b414f;--fg:#fff;--muted:#b1bad3;--dim:#7c8da6;
+  --green:#00e701;--green-hov:#1fff20;--green-ink:#022104;
+  --blue:#1475e1;--blue-hov:#2888f4;--gold:#f5a623;--gold-ink:#241400;--red:#ff4d5e;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.4;min-height:100%;overflow-x:hidden}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+button:disabled{opacity:.45;cursor:not-allowed}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.mono{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg-deep)}
+::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:99px}
+
+/* Auth Screen */
+#authScreen{
+  position:fixed;inset:0;z-index:100;min-height:100vh;min-height:100dvh;
+  background:radial-gradient(circle at 50% 0%,#1a3a52 0%,var(--bg) 56%,var(--bg-deep) 100%);
+  overflow-y:auto;display:flex;align-items:center;justify-content:center;
+  padding:20px 16px calc(32px + env(safe-area-inset-bottom,0px));
+}
+.auth-box{
+  width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:24px 20px;box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+.auth-brand img{width:40px;height:40px;border-radius:10px}
+.auth-brand h1{margin:0;font-size:32px;font-weight:900;letter-spacing:-.8px}
+.auth-brand h1 span{color:var(--blue)}
+.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 18px}
+.auth-tabs{display:flex;background:var(--bg-deep);border-radius:10px;padding:4px;gap:4px;margin-bottom:16px}
+.auth-tabs button{flex:1;padding:10px 6px;border-radius:8px;font-weight:700;font-size:13px;color:var(--muted);white-space:nowrap}
+.auth-tabs button.active{background:var(--surface2);color:#fff}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px;letter-spacing:.02em}
+.field input,.field textarea,.field select{
+  width:100%;background:var(--bg-deep);border:1px solid var(--line);border-radius:9px;
+  padding:11px 13px;color:#fff;outline:none;font-size:14px;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
+.field textarea{resize:vertical;min-height:66px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:54px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 8px;color:var(--muted);font-size:12px;font-weight:700}
+.pw-meter{height:5px;border-radius:4px;background:var(--bg-deep);overflow:hidden;margin-top:6px}
+.pw-meter i{display:block;height:100%;width:0;transition:width .2s}
+.av-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.av-pick{aspect-ratio:1;border-radius:11px;background:var(--surface2);border:2px solid transparent;display:grid;place-items:center;font-size:21px}
+.av-pick.active{border-color:var(--green)}
+.auth-err,.auth-ok{border-radius:9px;padding:10px 12px;font-size:13px;margin-bottom:12px;font-weight:600}
+.auth-err{background:rgba(255,77,94,.14);border:1px solid rgba(255,77,94,.45);color:#ff9aa4}
+.auth-ok{background:rgba(0,231,1,.12);border:1px solid rgba(0,231,1,.45);color:#7eff80}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:12px 16px;border-radius:9px;font-weight:800;font-size:14px;
+  background:var(--green);color:var(--green-ink);
+}
+.btn:hover:not(:disabled){background:var(--green-hov)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.blue:hover:not(:disabled){background:var(--blue-hov)}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.sec{background:var(--surface3);color:#fff}
+.btn.sec:hover:not(:disabled){background:#3c5667}
+.btn.sm{padding:8px 12px;font-size:12px;width:auto;border-radius:7px}
+.btn.outline{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.btn.outline:hover:not(:disabled){border-color:#5b7487;color:#fff}
+.auth-div{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:11px;font-weight:700;margin:16px 0 12px;letter-spacing:.05em}
+.auth-div::before,.auth-div::after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-foot{text-align:center;color:var(--dim);font-size:11px;margin:14px 0 0;line-height:1.45}
+
+/* Topbar (solid translucent for fast mobile scroll) */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(15,33,46,.97);border-bottom:1px solid var(--line);padding:10px 14px}
+.topbar-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;margin-right:auto;text-align:left}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand strong{font-size:21px;font-weight:900;letter-spacing:-.5px}
+.brand strong span{color:var(--blue)}
+.wal-pill{display:flex;align-items:center;background:var(--bg-deep);border:1px solid var(--line);border-radius:9px;overflow:hidden;height:38px}
+.wal-bal{display:flex;align-items:center;gap:6px;padding:0 11px;font-weight:800;font-size:13px;white-space:nowrap}
+.coin-ic{
+  display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 35% 30%,#ffe28a,var(--gold) 65%,#b96b00);
+  color:var(--gold-ink);font-size:10px;font-weight:900;
+}
+.wal-btn{background:var(--blue);color:#fff;font-weight:800;font-size:12px;height:100%;padding:0 12px;display:flex;align-items:center}
+.wal-btn:hover{background:var(--blue-hov)}
+.icon-btn{
+  position:relative;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);color:var(--muted);flex:none;
+}
+.icon-btn:hover{background:var(--surface2);color:#fff}
+.icon-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn.crown{color:var(--gold);border-color:rgba(245,166,35,.4);background:rgba(245,166,35,.12)}
+.badge-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--surface)}
+.top-av{width:38px;height:38px;border-radius:9px;border:2px solid var(--line);background:var(--surface2);display:grid;place-items:center;font-size:18px;overflow:hidden;flex:none}
+.top-av img{width:100%;height:100%;object-fit:cover}
+
+.wrap{max-width:1100px;margin:0 auto;padding:14px 14px 28px}
+.ann-bar{display:flex;align-items:flex-start;gap:10px;border-radius:12px;padding:11px 13px;margin-bottom:14px;border:1px solid rgba(20,117,225,.45);background:rgba(20,117,225,.14)}
+.ann-bar.promo{border-color:rgba(245,166,35,.5);background:rgba(245,166,35,.14)}
+.ann-bar.warning{border-color:rgba(255,77,94,.5);background:rgba(255,77,94,.14)}
+.ann-bar .ann-txt{flex:1;font-size:13px}
+.ann-bar .ann-txt b{display:block;font-size:14px;margin-bottom:2px}
+.ann-bar button{color:var(--muted);padding:2px 6px;font-size:16px;line-height:1}
+
+.heroes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.hero{
+  position:relative;overflow:hidden;border-radius:14px;padding:15px 15px 13px;text-align:left;
+  border:1px solid rgba(255,255,255,.12);min-height:108px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.hero.h1{background:linear-gradient(135deg,#0f4c81 0%,#1475e1 55%,#092b4a 100%)}
+.hero.h2{background:linear-gradient(135deg,#7a3d00 0%,#d97706 55%,#3d1d02 100%)}
+.hero h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-.3px}
+.hero p{margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.86)}
+.hero .h-cnt{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:700;color:#fff}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.hero .h-orb{position:absolute;right:-24px;bottom:-30px;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.26),transparent 70%)}
+
+.vip-strip{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.vip-badge{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;background:rgba(245,166,35,.18);color:var(--gold);border:1px solid rgba(245,166,35,.4);white-space:nowrap}
+.vip-mid{flex:1;min-width:0}
+.vip-mid .vt{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
+.bar{height:7px;border-radius:99px;background:var(--bg-deep);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .3s}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search-box{flex:1;min-width:200px;display:flex;align-items:center;gap:9px;background:var(--bg-deep);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:42px}
+.search-box svg{width:17px;height:17px;stroke:var(--dim);fill:none;stroke-width:2.2;flex:none}
+.search-box input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:14px;color:#fff}
+.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill-btn{padding:9px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.pill-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px}
+.sec-head h3{margin:0;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
+.games-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.games-grid{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media(max-width:480px){.games-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.game-card{display:flex;flex-direction:column;text-align:left;position:relative}
+.poster-wrap{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface2);transition:transform .14s,border-color .14s;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.game-card:hover .poster-wrap{transform:translateY(-3px);border-color:rgba(255,255,255,.32)}
+.poster-wrap img{width:100%;height:100%;object-fit:cover}
+.maint-ov{position:absolute;inset:0;background:rgba(11,23,32,.84);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.game-meta{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:6px;padding:0 2px}
+.game-meta .gn{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-meta .gp{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;white-space:nowrap}
+
+.tabs{display:flex;background:var(--bg-deep);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;padding:9px 10px;border-radius:7px;font-weight:700;font-size:13px;color:var(--muted);white-space:nowrap}
+.tabs.scroll button{flex:none;padding:9px 13px}
+.tabs button.active{background:var(--surface2);color:#fff}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px}
+.card+.card{margin-top:12px}
+.table-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.tbl th{text-align:left;color:var(--dim);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.tbl td{padding:9px 8px;border-bottom:1px solid rgba(43,65,79,.45);vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:0}
+.pos{color:var(--green)!important;font-weight:700}
+.neg{color:var(--red)!important;font-weight:700}
+.tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.tag.green{background:rgba(0,231,1,.14);color:var(--green)}
+.tag.red{background:rgba(255,77,94,.16);color:#ff8490}
+.tag.gold{background:rgba(245,166,35,.18);color:var(--gold)}
+.tag.blue{background:rgba(20,117,225,.2);color:#75b7ff}
+.tag.gray{background:var(--surface3);color:var(--muted)}
+.note{font-size:12px;color:var(--dim);margin:8px 0 0;line-height:1.45}
+.empty{padding:22px 10px;text-align:center;color:var(--dim);font-size:13px}
+
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(15,33,46,.98);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.bnav-in{max-width:560px;margin:0 auto;display:flex;justify-content:space-around}
+.bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 12px;border-radius:10px;color:var(--muted);font-size:11px;font-weight:700;min-width:56px}
+.bnav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav button.active{color:#fff;background:var(--surface2)}
+.bnav button.adm{color:var(--gold)}
+
+.sheet{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding:0 12px calc(32px + env(safe-area-inset-bottom,0px))}
+.sheet-in{max-width:720px;margin:0 auto}
+.sheet-in.wide{max-width:1020px}
+.sh-head{position:sticky;top:0;z-index:10;background:rgba(15,33,46,.98);display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.sh-head h2{margin:0 auto 0 0;font-size:19px;font-weight:900;display:flex;align-items:center;gap:8px}
+.lbl{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.inp-row{display:flex;align-items:center;background:var(--bg-deep);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.inp-row input{flex:1;min-width:0;background:none;border:0;outline:0;padding:11px 12px;font-weight:700;font-size:15px}
+.inp-row button{padding:11px 13px;border-left:1px solid var(--line);font-weight:800;font-size:12px;color:var(--muted)}
+.inp-row button:hover{background:var(--surface2);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:13px}
+.kpi b{display:block;font-size:21px;font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums}
+.seg{display:flex;background:var(--bg-deep);border:1px solid var(--line);border-radius:9px;padding:3px;gap:3px}
+.seg button{flex:1;padding:9px 6px;border-radius:7px;font-weight:700;font-size:12px;color:var(--muted)}
+.seg button.active{background:var(--surface3);color:#fff}
+
+.mines-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:410px;margin:12px auto 0}
+.m-cell{aspect-ratio:1;border-radius:10px;background:var(--surface3);border-bottom:4px solid #1b2a34;display:grid;place-items:center}
+.m-cell:hover:not(:disabled){background:#3a5568}
+.m-cell.gem{background:#0b3f2b;border-bottom-color:#052116}
+.m-cell.mine{background:#5c1824;border-bottom-color:#360a12}
+.m-cell.dim{opacity:.48}
+.m-cell svg{width:58%;height:58%}
+
+.big-num{font-size:46px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;padding:16px 0 6px;line-height:1}
+.big-sub{text-align:center;font-size:13px;font-weight:700;color:var(--muted);min-height:20px;margin-bottom:10px}
+.dice-track{position:relative;height:14px;border-radius:99px;background:var(--red);margin:24px 0 10px}
+.dice-winz{position:absolute;top:0;bottom:0;background:var(--green);border-radius:99px}
+.dice-mk{position:absolute;top:-11px;width:6px;height:36px;background:#fff;border-radius:3px;transform:translateX(-3px);transition:left .35s ease}
+input[type=range]{width:100%;accent-color:var(--blue)}
+
+.coin3d-wrap{display:flex;justify-content:center;padding:20px 0 12px;perspective:900px}
+.coin3d{
+  width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:900;
+  background:radial-gradient(circle at 32% 28%,#fff0a8,var(--gold) 58%,#9e5900);
+  color:var(--gold-ink);border:5px solid #ffe48f;box-shadow:0 10px 24px rgba(0,0,0,.45);
+}
+.coin3d.tails{background:radial-gradient(circle at 32% 28%,#d8ecff,#3a9dff 58%,#0d458a);color:#fff;border-color:#98ceff}
+.coin3d.spin{animation:coinSpin .8s ease-in-out}
+@keyframes coinSpin{0%{transform:rotateY(0) scale(1)}50%{transform:rotateY(720deg) scale(1.14)}100%{transform:rotateY(1440deg) scale(1)}}
+
+.plinko-wrap{display:flex;justify-content:center;background:var(--bg-deep);border:1px solid var(--line);border-radius:12px;padding:8px;overflow:hidden}
+#plinkoCv{max-width:100%;height:auto;display:block}
+
+.tower-board{display:flex;flex-direction:column-reverse;gap:7px;max-width:420px;margin:12px auto 0}
+.tw-row{display:grid;gap:7px;align-items:center}
+.tw-cell{height:42px;border-radius:8px;background:var(--surface3);border-bottom:3px solid #1b2a34;display:grid;place-items:center;font-size:15px;font-weight:800}
+.tw-cell.cur{background:#2d516e;border-color:#183349;box-shadow:0 0 0 1px rgba(20,117,225,.65)}
+.tw-cell.safe{background:#0b4a30;border-bottom-color:#052718;color:var(--green)}
+.tw-cell.boom{background:#661826;border-bottom-color:#3a0c14;color:#ff8490}
+.tw-cell.dim{opacity:.5}
+
+.hilo-stage{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 0}
+.play-card{width:116px;height:162px;border-radius:14px;background:#f8fafc;color:#111827;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;box-shadow:0 10px 24px rgba(0,0,0,.45);border:2px solid #cbd5e1}
+.play-card.red{color:#dc2626}
+.play-card .rk{font-size:28px;font-weight:900;line-height:1}
+.play-card .st{font-size:44px;text-align:center;line-height:1}
+.play-card .rk-b{font-size:18px;font-weight:900;align-self:flex-end;transform:rotate(180deg)}
+
+.quiz-opt{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);margin-top:8px;font-weight:600}
+.quiz-opt:hover:not(:disabled){background:var(--surface3)}
+.quiz-opt.ok{background:#0c4d30;border-color:var(--green);color:#fff}
+.quiz-opt.bad{background:#5d1824;border-color:var(--red);color:#fff}
+
+.prof-hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#1d3545,#132531);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.prof-av{width:70px;height:70px;border-radius:16px;background:var(--surface3);border:3px solid var(--blue);display:grid;place-items:center;font-size:32px;overflow:hidden;flex:none}
+.prof-av img{width:100%;height:100%;object-fit:cover}
+.prof-info{flex:1;min-width:160px}
+.prof-info h3{margin:0;font-size:20px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prof-info .handle{font-size:13px;color:var(--muted)}
+.prof-info .bio{font-size:13px;color:#d6e0f0;margin-top:5px}
+
+.adm-user{background:var(--bg-deep);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:10px}
+.adm-user-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.adm-user-top .uav{width:38px;height:38px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;font-size:18px;overflow:hidden;flex:none}
+.adm-user-top .uav img{width:100%;height:100%;object-fit:cover}
+.adm-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.adm-money{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.adm-money input{width:116px;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-size:13px;font-weight:700}
+
+.rc-box{background:var(--bg-deep);border:1px dashed var(--gold);border-radius:10px;padding:12px;text-align:center;margin:10px 0}
+.rc-box b{display:block;font-size:20px;letter-spacing:.08em;color:var(--gold);font-family:ui-monospace,monospace}
+
+.tgl{position:relative;display:inline-block;width:44px;height:24px;flex:none}
+.tgl input{opacity:0;width:0;height:0}
+.tgl span{position:absolute;inset:0;background:var(--surface3);border-radius:99px;cursor:pointer;transition:.18s}
+.tgl span::before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.18s}
+.tgl input:checked+span{background:var(--green)}
+.tgl input:checked+span::before{transform:translateX(20px)}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:120;background:#fff;color:#0f212e;padding:10px 18px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:0 10px 26px rgba(0,0,0,.5);max-width:calc(100% - 28px);text-align:center}
+.toast.err{background:var(--red);color:#fff}
+.toast.ok{background:var(--green);color:var(--green-ink)}
+
+.footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:12px;line-height:1.5}
+.notif-item{padding:12px;border-bottom:1px solid var(--line)}
+.notif-item:last-child{border-bottom:0}
+.notif-item b{display:block;font-size:14px;margin-bottom:2px}
+.notif-item p{margin:0;color:var(--muted);font-size:13px}
+.notif-item small{color:var(--dim);font-size:11px}
+
+@media(max-width:480px){
+  .heroes{gap:8px}.hero{padding:13px;min-height:96px}.hero h2{font-size:17px}
+  .two,.three{grid-template-columns:1fr}.two.keep2{grid-template-columns:1fr 1fr}
+  .brand strong{font-size:18px}.wal-btn{padding:0 9px}
+}
+
+/* ===== Flip v4: Stake-style Sidebar, Drawer, Slots, Crash & Live ===== */
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+.live-dot{animation:pulseDot 1.8s ease-in-out infinite}
+@keyframes sheetIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.sheet:not([hidden]) .sheet-in{animation:sheetIn .18s ease-out}
+
+.mode-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.mode-pill.cloud{background:rgba(0,231,1,.14);color:var(--green);border:1px solid rgba(0,231,1,.35)}
+.mode-pill.demo{background:rgba(245,166,35,.14);color:var(--gold);border:1px solid rgba(245,166,35,.35)}
+
+/* Layout shell with collapsible desktop sidebar */
+.app-layout{display:flex;min-height:100vh;min-height:100dvh}
+.sidebar{
+  width:224px;flex:none;background:var(--bg-deep);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:12px 10px 24px;z-index:42;
+  display:flex;flex-direction:column;gap:4px;transition:width .18s ease,transform .22s ease;
+}
+.sidebar.collapsed{width:64px;padding:12px 8px}
+.sidebar.collapsed .sb-lbl,.sidebar.collapsed .sb-sec,.sidebar.collapsed .sb-badge,.sidebar.collapsed .sb-brand-txt,.sidebar.collapsed .sb-online-txt{display:none}
+.sidebar.collapsed .sb-item{justify-content:center;padding:10px}
+.sb-head{display:flex;align-items:center;gap:8px;padding:4px 6px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.sb-head .sb-toggle{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--muted);flex:none}
+.sb-head .sb-toggle:hover{color:#fff;background:var(--surface2)}
+.sb-brand-txt{font-size:19px;font-weight:900;letter-spacing:-.4px;white-space:nowrap}
+.sb-brand-txt span{color:var(--blue)}
+.sb-online{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin:0 2px 8px;font-size:12px;font-weight:700;color:var(--muted)}
+.sb-sec{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);padding:10px 10px 4px}
+.sb-item{
+  display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border-radius:9px;
+  font-size:13px;font-weight:700;color:var(--muted);text-align:left;transition:background .12s,color .12s;
+}
+.sb-item:hover{background:var(--surface);color:#fff}
+.sb-item.active{background:var(--surface2);color:#fff}
+.sb-item.adm{color:var(--gold)}
+.sb-item svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sb-lbl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-badge{background:rgba(0,231,1,.14);color:var(--green);font-size:10px;font-weight:900;padding:2px 6px;border-radius:999px}
+.sb-badge.hot{background:rgba(245,166,35,.18);color:var(--gold)}
+.main-col{flex:1;min-width:0;display:flex;flex-direction:column}
+.sb-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:48;opacity:0;pointer-events:none;transition:opacity .2s}
+.sb-backdrop.open{opacity:1;pointer-events:auto}
+.menu-btn{display:none}
+@media(min-width:960px){
+  body{padding-bottom:24px}
+  .bnav{display:none!important}
+  .wrap,.topbar-in{max-width:1240px}
+}
+@media(max-width:959px){
+  .menu-btn{display:grid!important}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;height:100dvh;transform:translateX(-105%);z-index:52;width:258px!important;box-shadow:10px 0 36px rgba(0,0,0,.55)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar.collapsed .sb-lbl,.sidebar.collapsed .sb-sec,.sidebar.collapsed .sb-badge,.sidebar.collapsed .sb-brand-txt,.sidebar.collapsed .sb-online-txt{display:initial}
+}
+
+.topbar-in .brand-hide-desk{display:flex}
+@media(min-width:960px){.topbar-in .brand-hide-desk{display:none}}
+
+/* Heroes upgraded 3-card strip on desktop */
+.heroes{grid-template-columns:repeat(3,1fr)}
+.hero.h3{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#2e1065 100%)}
+@media(max-width:760px){.heroes{grid-template-columns:1fr 1fr}.hero.h3{grid-column:1/-1;min-height:86px}}
+
+/* Crash game */
+.crash-stage{position:relative;background:var(--bg-deep);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
+#crashCv{display:block;width:100%;height:auto}
+.crash-hud{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:12px}
+.crash-mult{font-size:52px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 4px 24px rgba(0,0,0,.65);color:#fff}
+.crash-mult.fly{color:var(--green)}
+.crash-mult.boom{color:var(--red)}
+.crash-sub{font-size:13px;font-weight:800;margin-top:6px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.crash-hist{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px}
+.crash-hist::-webkit-scrollbar{display:none}
+.ch-pill{padding:4px 9px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--surface2);color:var(--muted)}
+.ch-pill.mid{background:rgba(0,231,1,.14);color:var(--green)}
+.ch-pill.high{background:rgba(245,166,35,.18);color:var(--gold)}
+.ch-pill.low{background:rgba(255,77,94,.16);color:#ff8490}
+
+/* Slots 5x3 game */
+.slots-machine{
+  background:radial-gradient(circle at 50% 0%,#2b1d4d 0%,#121d2b 62%,#0b1420 100%);
+  border:2px solid #3c4f63;border-radius:16px;padding:12px;margin-bottom:10px;
+  box-shadow:inset 0 0 28px rgba(0,0,0,.55);
+}
+.slots-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:rgba(11,23,32,.78);border:1px solid var(--line);border-radius:10px;padding:7px 11px;margin-bottom:10px;font-size:12px;font-weight:800;
+}
+.slots-banner.fs{border-color:var(--gold);background:rgba(245,166,35,.16);color:var(--gold)}
+.slots-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.slot-col{display:flex;flex-direction:column;gap:6px;background:rgba(8,14,22,.72);padding:5px;border-radius:10px;border:1px solid #243849}
+.slot-cell{
+  aspect-ratio:1/0.86;border-radius:9px;background:linear-gradient(180deg,#1c3040 0%,#142330 100%);
+  border:1px solid #294053;display:grid;place-items:center;position:relative;overflow:hidden;
+  transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+}
+.slot-cell svg{width:70%;height:70%;display:block}
+.slot-cell.spin{animation:reelPulse .14s linear infinite;opacity:.72}
+@keyframes reelPulse{0%{transform:translateY(-3px);filter:blur(.8px)}50%{transform:translateY(3px);filter:blur(1px)}100%{transform:translateY(-3px);filter:blur(.8px)}}
+.slot-cell.win{
+  border-color:var(--green);background:linear-gradient(180deg,#0f4a31 0%,#0b2f22 100%);
+  box-shadow:0 0 0 1px var(--green),0 0 14px rgba(0,231,1,.42);transform:scale(1.03);z-index:2;
+}
+.slot-cell.scatter-hit{
+  border-color:var(--gold);background:linear-gradient(180deg,#4d3308 0%,#2b1b05 100%);
+  box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(245,166,35,.48);
+}
+.slot-win-bar{min-height:24px;text-align:center;font-size:13px;font-weight:800;margin-top:8px;color:var(--muted)}
+.slot-win-bar.big{color:var(--gold);font-size:15px}
+.slot-win-bar.ok{color:var(--green)}
+.paytable-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.pt-item{display:flex;align-items:center;gap:8px;background:var(--bg-deep);border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:11px}
+.pt-item svg{width:28px;height:28px;flex:none}
+.slots-ctrl-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:10px;align-items:center}
+@media(max-width:480px){
+  .slots-grid{gap:4px}.slot-col{gap:4px;padding:3px}
+  .crash-mult{font-size:40px}
+  .slots-ctrl-row{grid-template-columns:1fr 1fr}
+  .slots-ctrl-row .spin-main{grid-column:1/-1}
+}
+
+/* Live Users card inside Admin */
+.live-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg-deep);border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:8px}
+.live-row .uav{width:36px;height:36px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;font-size:18px;overflow:hidden;flex:none}
+.live-row .uav img{width:100%;height:100%;object-fit:cover}
+.live-game-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(20,117,225,.18);color:#8ec5ff;border:1px solid rgba(20,117,225,.38);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800}
+
+/* Fair modal code boxes */
+.fair-hash{background:var(--bg-deep);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;word-break:break-all;color:#cbd5e1}
+.sh-fair-btn{padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap}
+.sh-fair-btn:hover{color:#fff;background:var(--surface2)}
+.demo-admin-btn{margin-top:8px;border:1px dashed rgba(245,166,35,.55);background:rgba(245,166,35,.1);color:var(--gold)}
+.demo-admin-btn:hover{background:rgba(245,166,35,.18)}
+
+</style>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="authScreen">
+  <div class="auth-box">
+    <div class="auth-brand">
+      <img src="images/logo.png" alt="Flip Logo" width="40" height="40">
+      <h1>Flip<span>.</span></h1>
+    </div>
+    <p class="auth-sub">Originals, Slots &amp; Crash &bull; Virtual Flip Coins <span id="authModeBadge" class="mode-pill demo" style="margin-left:4px">Local Demo</span></p>
+
+    <div class="auth-tabs" id="authTabs">
+      <button type="button" data-at="login" class="active">Sign In</button>
+      <button type="button" data-at="signup">Sign Up</button>
+      <button type="button" data-at="reset">Recover</button>
+    </div>
+
+    <div id="authMsg"></div>
+
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="lEmail">Email address</label>
+        <input id="lEmail" type="email" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="lPass">Password</label>
+        <div class="pw-wrap">
+          <input id="lPass" type="password" placeholder="Enter your password" required autocomplete="current-password">
+          <button type="button" class="pw-eye" data-eye="lPass">Show</button>
+        </div>
+      </div>
+      <button type="submit" class="btn" id="loginBtn">Sign In to Flip</button>
+    </form>
+
+    <form id="signupForm" hidden autocomplete="off">
+      <div class="field">
+        <label for="sName">Display name</label>
+        <input id="sName" type="text" maxlength="24" placeholder="e.g. Kabir Sharma" required>
+      </div>
+      <div class="field">
+        <label for="sUser">Username</label>
+        <input id="sUser" type="text" maxlength="16" placeholder="e.g. kabir_99" required>
+      </div>
+      <div class="field">
+        <label for="sEmail">Email address</label>
+        <input id="sEmail" type="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="sPass">Password (min 6 chars)</label>
+        <div class="pw-wrap">
+          <input id="sPass" type="password" minlength="6" placeholder="Create strong password" required>
+          <button type="button" class="pw-eye" data-eye="sPass">Show</button>
+        </div>
+        <div class="pw-meter"><i id="pwBar"></i></div>
+      </div>
+      <div class="field">
+        <label>Pick your avatar</label>
+        <div class="av-grid" id="signupAvGrid"></div>
+      </div>
+      <button type="submit" class="btn">Create Free Account (+1,000 F)</button>
+    </form>
+
+    <form id="resetForm" hidden autocomplete="off">
+      <div class="field">
+        <label for="rEmail">Registered email</label>
+        <input id="rEmail" type="email" placeholder="you@example.com" required>
+      </div>
+      <div id="localResetFields">
+        <div class="field">
+          <label for="rCode">Recovery code</label>
+          <input id="rCode" type="text" maxlength="16" placeholder="e.g. RC-XXXX1234" style="text-transform:uppercase">
+        </div>
+        <div class="field">
+          <label for="rPass">New password (min 6 chars)</label>
+          <div class="pw-wrap">
+            <input id="rPass" type="password" minlength="6" placeholder="Enter new password">
+            <button type="button" class="pw-eye" data-eye="rPass">Show</button>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn blue" id="resetBtn">Reset Password</button>
+      <p class="note" id="resetNote" style="text-align:center">Enter the Recovery Code given when your account was created.</p>
+    </form>
+
+    <div class="auth-div" id="authDiv">OR</div>
+    <button type="button" class="btn sec" id="guestBtn">Play Instantly as Guest</button>
+    <button type="button" class="btn demo-admin-btn" id="demoAdminBtn">Demo Mode: Open Admin Preview</button>
+
+    <p class="auth-foot" id="authFoot">
+      Free-to-play entertainment only. Flip Coins have zero real-money value — no deposits or withdrawals.
+    </p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appShell" hidden>
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+  <div class="app-layout">
+    <!-- Collapsible Stake-style Sidebar (Desktop + Mobile Slide Drawer) -->
+    <aside class="sidebar" id="sidebar" aria-label="Main Menu">
+      <div class="sb-head">
+        <button type="button" class="sb-toggle" id="sbCollapseBtn" aria-label="Toggle sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="sb-brand-txt">Flip<span>.</span></span>
+      </div>
+      <div class="sb-online" title="Live connected players">
+        <span class="live-dot"></span>
+        <span class="sb-online-txt"><span id="sbOnlineCnt">1</span> Online Now</span>
+      </div>
+      <div class="sb-sec">Casino Hub</div>
+      <button type="button" class="sb-item active" data-sb="home">
+        <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4zM10 20v-6h4v6"/></svg><span class="sb-lbl">Home Lobby</span>
+      </button>
+      <button type="button" class="sb-item" data-sb="cat:all">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="sb-lbl">All Games</span><span class="sb-badge">10</span>
+      </button>
+      <button type="button" class="sb-item" data-sb="cat:originals">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg><span class="sb-lbl">Flip Originals</span>
+      </button>
+      <button type="button" class="sb-item" data-sb="cat:slots">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 6v12M15 6v12M6.5 12h.01M12 12h.01M17.5 12h.01"/></svg><span class="sb-lbl">Slots</span><span class="sb-badge hot">NEW</span>
+      </button>
+      <button type="button" class="sb-item" data-sb="play:crash">
+        <svg viewBox="0 0 24 24"><path d="M4 18l6-6 4 4 6-8M14 8h6v6"/></svg><span class="sb-lbl">Crash</span><span class="sb-badge hot">NEW</span>
+      </button>
+      <button type="button" class="sb-item" data-sb="cat:arcade">
+        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5M16 11.5h.01M18 14h.01"/></svg><span class="sb-lbl">Arcade</span>
+      </button>
+      <button type="button" class="sb-item" data-sb="cat:quiz">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.9.4-1 1-1 1.7M12 17h.01"/></svg><span class="sb-lbl">Free Coins Quiz</span>
+      </button>
+      <div class="sb-sec">Account</div>
+      <button type="button" class="sb-item" data-sb="wallet">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M7 6V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1"/></svg><span class="sb-lbl">Wallet &amp; VIP</span>
+      </button>
+      <button type="button" class="sb-item" data-sb="profile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span class="sb-lbl">My Profile</span>
+      </button>
+      <button type="button" class="sb-item" data-sb="fair">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 8.2-7 9-4-.8-7-4.5-7-9V7l7-4z"/><path d="m9 12 2 2 4-4"/></svg><span class="sb-lbl">Provably Fair</span>
+      </button>
+      <button type="button" class="sb-item adm" id="sbAdminBtn" data-sb="admin" hidden>
+        <svg viewBox="0 0 24 24"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4zM4 21h16"/></svg><span class="sb-lbl">Admin &amp; Live Users</span>
+      </button>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-in">
+          <button type="button" class="icon-btn menu-btn" id="openDrawerBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <button class="brand brand-hide-desk" type="button" id="brandHome" aria-label="Flip Home">
+            <img src="images/logo.png" alt="Flip" width="32" height="32">
+            <strong>Flip<span>.</span></strong>
+          </button>
+          <div style="margin-right:auto;display:flex;align-items:center;gap:8px" id="deskHeaderSpacer">
+            <span id="topModeBadge" class="mode-pill demo">Demo</span>
+          </div>
+          <div class="wal-pill">
+            <div class="wal-bal mono"><span class="coin-ic">F</span><span id="topBal">0</span></div>
+            <button type="button" class="wal-btn" id="openWalletTop">Wallet</button>
+          </div>
+          <button type="button" class="icon-btn" id="soundToggleBtn" aria-label="Toggle sound" title="Sound SFX">
+            <svg id="soundIc" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
+          </button>
+          <button type="button" class="icon-btn crown" id="openAdminTop" hidden aria-label="Admin Panel" title="Admin &amp; Live Users">
+            <svg viewBox="0 0 24 24"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4zM4 21h16"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="openBellTop" aria-label="Notifications">
+            <svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg>
+            <span class="badge-dot" id="bellDot" hidden></span>
+          </button>
+          <button type="button" class="top-av" id="openProfileTop" aria-label="Profile"></button>
+        </div>
+      </header>
+
+      <main class="wrap">
+        <div id="annBox"></div>
+
+        <div class="heroes">
+          <button type="button" class="hero h1" data-play="mines">
+            <div>
+              <h2>Flip Originals</h2>
+              <p>Mines, Crash, Dice, Limbo &amp; Plinko</p>
+            </div>
+            <div class="h-cnt"><span class="live-dot"></span><span id="cntOriginals">0</span> playing</div>
+            <div class="h-orb"></div>
+          </button>
+          <button type="button" class="hero h3" data-play="slots">
+            <div>
+              <h2>5&times;3 Slots</h2>
+              <p>20 paylines, Wilds &amp; Free Spins</p>
+            </div>
+            <div class="h-cnt"><span class="live-dot"></span><span id="cntSlots">0</span> spinning</div>
+            <div class="h-orb"></div>
+          </button>
+          <button type="button" class="hero h2" data-play="quiz">
+            <div>
+              <h2>Cricket Quiz</h2>
+              <p>Answer right &amp; earn free Flip Coins</p>
+            </div>
+            <div class="h-cnt"><span class="live-dot"></span><span id="cntQuiz">0</span> answering</div>
+            <div class="h-orb"></div>
+          </button>
+        </div>
+
+        <button type="button" class="vip-strip" id="vipStripBtn">
+          <span class="vip-badge" id="vipStripTier">Bronze</span>
+          <div class="vip-mid">
+            <div class="vt"><span id="vipStripName">Player</span><span class="mono" id="vipStripPct">0%</span></div>
+            <div class="bar"><i id="vipStripBar" style="width:0%"></i></div>
+          </div>
+          <span style="color:var(--muted);font-size:18px">&rsaquo;</span>
+        </button>
+
+        <div class="controls">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="searchInput" placeholder="Search games..." autocomplete="off">
+          </label>
+          <div class="pills" id="catPills">
+            <button type="button" class="pill-btn active" data-cat="all">All Games</button>
+            <button type="button" class="pill-btn" data-cat="originals">Originals</button>
+            <button type="button" class="pill-btn" data-cat="slots">Slots</button>
+            <button type="button" class="pill-btn" data-cat="arcade">Arcade</button>
+            <button type="button" class="pill-btn" data-cat="quiz">Quiz</button>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h3><span style="color:var(--blue)">&#9679;</span> Flip Games</h3>
+          <span style="font-size:12px;color:var(--dim)" id="gameCountLbl">10 games</span>
+        </div>
+        <div class="games-grid" id="gamesGrid"></div>
+
+        <section id="feedSection" style="margin-top:24px">
+          <div class="tabs" id="feedTabs">
+            <button type="button" data-ft="all" class="active">All Plays</button>
+            <button type="button" data-ft="mine">My Plays</button>
+            <button type="button" data-ft="top">Top Wins</button>
+          </div>
+          <div class="card" style="padding:6px 12px">
+            <div class="table-wrap" id="feedTable"></div>
+          </div>
+          <p class="note" id="feedNote">Real player bets appear live when Firebase is connected; sample entries fill empty rows in preview. All balances use free virtual Flip Coins only — zero real money.</p>
+        </section>
+
+        <footer class="footer">
+          <b>Flip v4</b> — Free-to-Play Gaming Hub. Flip Coins have no cash value and cannot be bought, sold, or withdrawn.<br>
+          <button type="button" id="footerFairBtn" style="color:var(--blue);font-weight:700;text-decoration:underline;margin-top:4px">Provably Fair &amp; Seed Viewer</button>
+          &bull; <span id="footerStorageTxt">Local preview storage</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bnav" aria-label="Bottom Navigation">
+    <div class="bnav-in">
+      <button type="button" data-bn="home" class="active">
+        <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4zM10 20v-6h4v6"/></svg>Home
+      </button>
+      <button type="button" data-bn="games">
+        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5M16 11.5h.01M18 14h.01"/></svg>Games
+      </button>
+      <button type="button" data-bn="wallet">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M7 6V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1"/></svg>Wallet
+      </button>
+      <button type="button" data-bn="profile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Profile
+      </button>
+      <button type="button" data-bn="admin" class="adm" id="bnAdmin" hidden>
+        <svg viewBox="0 0 24 24"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4zM4 21h16"/></svg>Admin
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div class="sheet" id="sheet" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+
+/* =====================================================================
+   FIREBASE CLOUD CONFIG — PRE-CONFIGURED FOR FLIPSTAKE (flipstake-67b0b)
+   Admin Email: freshen6xy@gmail.com (lowercase match)
+   ===================================================================== */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBsei0BeE0pJ6tzSem51-YuzNfham6ODpk",
+  authDomain: "flipstake-67b0b.firebaseapp.com",
+  databaseURL: "https://flipstake-67b0b-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "flipstake-67b0b",
+  storageBucket: "flipstake-67b0b.firebasestorage.app",
+  messagingSenderId: "366144791773",
+  appId: "1:366144791773:web:d82c4816d116d597b96734",
+  measurementId: "G-2FCQFHVXJY"
+};
+var ADMIN_EMAIL = "freshen6xy@gmail.com";
+
+function isCloudConfigured(){
+  return !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey.indexOf("PASTE_") !== 0 && FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.databaseURL.indexOf("PASTE_") !== 0);
+}
+var CLOUD = false, fbApp = null, fbAuth = null, fbDB = null, fbSecApp = null;
+var fbPresenceMap = {}, fbOnlineCount = 0, fbCurGame = "Lobby", fbHbTimer = null;
+var fbUnsubs = [];
+
+/* ---------- Web Audio SFX (zero external audio files) ---------- */
+var audioCtx = null, sfxOn = true;
+try{ sfxOn = window.localStorage.getItem("flip_sfx_v4") !== "0"; }catch(e){}
+function ensureAudio(){
+  if (!sfxOn) return null;
+  try{
+    if (!audioCtx){ var AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }catch(e){ return null; }
+}
+function tone(freq, dur, type, vol, endFreq){
+  var ctx = ensureAudio(); if (!ctx) return;
+  try{
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, ctx.currentTime);
+    if (endFreq) o.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), ctx.currentTime + dur);
+    g.gain.setValueAtTime(vol || 0.08, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + dur + 0.01);
+  }catch(e){}
+}
+function playSFX(kind){
+  if (!sfxOn) return;
+  if (kind === "click") tone(520, 0.04, "triangle", 0.05, 680);
+  else if (kind === "gem"){ tone(660, 0.1, "sine", 0.09, 980); setTimeout(function(){ tone(1120, 0.11, "triangle", 0.07); }, 45); }
+  else if (kind === "bomb"){ tone(180, 0.28, "sawtooth", 0.11, 42); }
+  else if (kind === "spin"){ tone(340, 0.045, "square", 0.025, 260); }
+  else if (kind === "stop"){ tone(240, 0.06, "triangle", 0.05, 160); }
+  else if (kind === "win"){ tone(523, 0.11, "triangle", 0.08); setTimeout(function(){ tone(659, 0.12, "triangle", 0.08); }, 65); setTimeout(function(){ tone(784, 0.18, "triangle", 0.09); }, 130); }
+  else if (kind === "bigwin"){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){ tone(f, 0.2, "triangle", 0.09); }, i*75); }); }
+  else if (kind === "lose"){ tone(280, 0.16, "sawtooth", 0.06, 150); }
+  else if (kind === "crash"){ tone(210, 0.36, "sawtooth", 0.12, 38); }
+  else if (kind === "cashout"){ tone(620, 0.1, "sine", 0.09, 960); setTimeout(function(){ tone(980, 0.18, "triangle", 0.09); }, 60); }
+}
+
+/* ---------- Provably Fair Seed State ---------- */
+var PF = {
+  clientSeed: "flip-" + Math.random().toString(36).slice(2, 10),
+  serverSeed: "srv-" + Math.random().toString(36).slice(2, 18) + Date.now().toString(36),
+  nonce: 0
+};
+try{
+  var savedPF = window.localStorage.getItem("flip_pf_v4");
+  if (savedPF){ var pfp = JSON.parse(savedPF); if (pfp && pfp.clientSeed && pfp.serverSeed) PF = pfp; }
+}catch(e){}
+function savePF(){ try{ window.localStorage.setItem("flip_pf_v4", JSON.stringify(PF)); }catch(e){} }
+function bumpNonce(){ PF.nonce++; savePF(); }
+function timeAgo(ts){
+  var s = Math.max(0, Math.floor((Date.now() - (ts || 0)) / 1000));
+  if (s < 10) return "Just now";
+  if (s < 60) return s + "s ago";
+  if (s < 3600) return Math.floor(s / 60) + "m ago";
+  return Math.floor(s / 3600) + "h ago";
+}
+function deviceLabel(){
+  return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "") ? "Mobile" : "Desktop";
+}
+
+
+/* ---------- compact FIPS 180-4 SHA-256 ---------- */
+var K256=[
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+];
+function utf8Bytes(str){
+  var out=[], i=0, c;
+  for (; i<str.length; i++){
+    c = str.charCodeAt(i);
+    if (c < 0x80) out.push(c);
+    else if (c < 0x800) out.push(0xc0|(c>>6), 0x80|(c&0x3f));
+    else if (c>=0xd800 && c<=0xdbff && i+1<str.length){
+      var c2 = str.charCodeAt(++i);
+      var cp = 0x10000 + ((c&0x3ff)<<10) + (c2&0x3ff);
+      out.push(0xf0|(cp>>18), 0x80|((cp>>12)&0x3f), 0x80|((cp>>6)&0x3f), 0x80|(cp&0x3f));
+    } else out.push(0xe0|(c>>12), 0x80|((c>>6)&0x3f), 0x80|(c&0x3f));
+  }
+  return out;
+}
+function rotr(v,n){ return (v>>>n) | (v<<(32-n)); }
+function sha256(str){
+  var data = utf8Bytes(String(str));
+  var bitLen = data.length * 8;
+  data.push(0x80);
+  while ((data.length % 64) !== 56) data.push(0);
+  var hi = Math.floor(bitLen / 4294967296), lo = bitLen >>> 0;
+  data.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+  var h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  var w = new Array(64);
+  for (var off=0; off<data.length; off+=64){
+    for (var i=0; i<16; i++) w[i]=(data[off+i*4]<<24)|(data[off+i*4+1]<<16)|(data[off+i*4+2]<<8)|data[off+i*4+3];
+    for (i=16; i<64; i++){
+      var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+      var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+    }
+    var a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,hh=h7;
+    for (i=0; i<64; i++){
+      var S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+      var ch=(e&f)^((~e)&g);
+      var t1=(hh+S1+ch+K256[i]+w[i])|0;
+      var S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+      var maj=(a&b)^(a&c)^(b&c);
+      var t2=(S0+maj)|0;
+      hh=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    h0=(h0+a)|0; h1=(h1+b)|0; h2=(h2+c)|0; h3=(h3+d)|0;
+    h4=(h4+e)|0; h5=(h5+f)|0; h6=(h6+g)|0; h7=(h7+hh)|0;
+  }
+  return [h0,h1,h2,h3,h4,h5,h6,h7].map(function(x){ return ("00000000"+(x>>>0).toString(16)).slice(-8); }).join("");
+}
+var SALT = "flip_sha256_v3_9f2a8c::";
+function hashSecret(v){ return sha256(SALT + String(v)); }
+
+/* ---------- helpers ---------- */
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function rnd(n){ return Math.floor(Math.random() * n); }
+function fmt(n){ return (Number(n) || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 }); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function safePhoto(p){
+  return typeof p === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p) ? p : "";
+}
+function uid(prefix){ return (prefix || "id") + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7); }
+function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || "").trim()); }
+function genCode(prefix, len){
+  var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", out = prefix || "RC-";
+  for (var i = 0; i < (len || 8); i++) out += chars.charAt(rnd(chars.length));
+  return out;
+}
+function genTempPass(){
+  var chars = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789@#!", out = "";
+  for (var i = 0; i < 10; i++) out += chars.charAt(rnd(chars.length));
+  return out;
+}
+function fmtDate(ts){
+  try{ return new Date(ts).toLocaleString("en-IN", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" }); }
+  catch(e){ return ""; }
+}
+function fmtDay(ts){
+  try{ return new Date(ts).toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" }); }
+  catch(e){ return ""; }
+}
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+/* ---------- safe storage ---------- */
+var STORE_KEY = "flip_hub_db_v4";
+var MEM = {};
+function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return MEM.hasOwnProperty(k) ? MEM[k] : null; } }
+function lsSet(k, v){ try{ window.localStorage.setItem(k, v); }catch(e){ MEM[k] = v; } }
+function lsDel(k){ try{ window.localStorage.removeItem(k); }catch(e){ delete MEM[k]; } }
+
+/* ---------- catalogue ---------- */
+var GAMES = [
+  { id:"mines",    name:"Mines",        cat:"originals", base:2480, desc:"5x5 gem hunt",         img:"images/mines.webp" },
+  { id:"crash",    name:"Crash",        cat:"originals", base:2190, desc:"Cash out in time",     img:"images/crash.webp" },
+  { id:"slots",    name:"Slots",        cat:"slots",     base:2840, desc:"5x3 • 20 paylines",    img:"images/slots.webp" },
+  { id:"dice",     name:"Dice",         cat:"originals", base:1920, desc:"Roll over / under",    img:"images/dice.webp" },
+  { id:"limbo",    name:"Limbo",        cat:"originals", base:1140, desc:"Target multiplier",    img:"images/limbo.webp" },
+  { id:"plinko",   name:"Plinko",       cat:"arcade",    base:1540, desc:"Drop & multiply",      img:"images/plinko.webp" },
+  { id:"coinflip", name:"Coin Flip",    cat:"arcade",    base:860,  desc:"Heads or tails",       img:"images/coinflip.webp" },
+  { id:"tower",    name:"Tower",        cat:"originals", base:710,  desc:"Climb 8 levels",       img:"images/tower.webp" },
+  { id:"hilo",     name:"Hi-Lo",        cat:"originals", base:630,  desc:"Higher or lower",      img:"images/hilo.webp" },
+  { id:"quiz",     name:"Cricket Quiz", cat:"quiz",      base:420,  desc:"Earn free coins",      img:"images/quiz.webp" }
+];
+var AVATARS = ["\uD83D\uDE0E","\uD83D\uDD25","\uD83D\uDC51","\uD83E\uDD8A","\uD83D\uDE80","\u26A1","\uD83C\uDFAE","\uD83D\uDC8E","\uD83E\uDD81","\uD83C\uDFC6","\uD83C\uDFB2","\uD83D\uDC3A"];
+var TIERS = [
+  { name:"Bronze", xp:0, reward:0 },
+  { name:"Silver", xp:5000, reward:250 },
+  { name:"Gold", xp:25000, reward:1000 },
+  { name:"Platinum", xp:100000, reward:5000 },
+  { name:"Diamond", xp:500000, reward:15000 }
+];
+var QUIZ_COOLDOWN_MS = 6 * 3600 * 1000;
+
+function defaultDB(){
+  var now = Date.now(), gMap = {};
+  GAMES.forEach(function(g){ gMap[g.id] = true; });
+  return {
+    session: null,
+    users: [
+      {
+        id:"u_owner", name:"Flip Owner", username:"flip_owner", email:"owner@flip.app",
+        pass:"f559381450282e5bc0a99f5f588dac1290d27170a0b9fc7349fd023c441ad13f", recHash:"c8474e644ece04e81fb10d1190e91dbf2baad2ec3a94be109101998f9caf0056",
+        role:"admin", banned:false,
+        avatar:"\uD83D\uDC51", photo:"", bio:"Site Administrator.",
+        coins:100000, vault:50000, xp:30000, wins:0, losses:0, wagered:0, profit:0, best:0, streak:0,
+        bonusAt:0, quizAt:0, claimedTiers:["Bronze"], joinedAt:now, readAnn:null, refCode:"FLIP-OWNR"
+      }
+    ],
+    bets: [],
+    txs: [
+      { id:uid("tx"), userId:"u_owner", type:"bonus", label:"Starting reserve", amt:100000, ts:now }
+    ],
+    announcements: [
+      { id:"ann_welcome", title:"Welcome to Flip!", msg:"Enjoy 10 free-to-play games including Slots & Crash with virtual Flip Coins. Claim 500 daily coins inside Wallet!", type:"info", ts:now }
+    ],
+    settings: { minBet:1, maxBet:10000, rtp:98, forceNext:"fair", enabledGames:gMap }
+  };
+}
+
+var DB = null;
+function loadDB(){
+  /* Clear insecure legacy DB keys that had exposed default credentials */
+  /* keep v3 fallback clean */ lsDel("flip_hub_db_v2"); lsDel("flip_hub_db_v1"); lsDel("khelghar.v1");
+  var raw = lsGet(STORE_KEY);
+  if (raw){
+    try{
+      var p = JSON.parse(raw);
+      if (p && Array.isArray(p.users) && p.settings){
+        DB = p;
+        if (!Array.isArray(DB.bets)) DB.bets = [];
+        if (!Array.isArray(DB.txs)) DB.txs = [];
+        if (!Array.isArray(DB.announcements)) DB.announcements = [];
+        if (!DB.settings.enabledGames) DB.settings.enabledGames = {};
+        GAMES.forEach(function(g){
+          if (typeof DB.settings.enabledGames[g.id] !== "boolean") DB.settings.enabledGames[g.id] = true;
+        });
+        return;
+      }
+    }catch(e){}
+  }
+  DB = defaultDB();
+  saveDB();
+}
+var _syncTimer = null;
+function saveDB(){
+  try{ lsSet(STORE_KEY, JSON.stringify(DB)); }catch(e){}
+  if (CLOUD && fbDB && fbAuth && fbAuth.currentUser){
+    clearTimeout(_syncTimer);
+    _syncTimer = setTimeout(function(){
+      var u = curUser(); if (!u || u.id !== fbAuth.currentUser.uid) return;
+      fbDB.ref("users/" + u.id).set(cleanUserObj(u)).catch(function(){});
+    }, 180);
+  }
+}
+function cleanUserObj(u){
+  var c = {};
+  ["id","name","username","email","role","banned","avatar","photo","bio","coins","vault","xp","wins","losses","wagered","profit","best","streak","bonusAt","quizAt","claimedTiers","joinedAt","readAnn","refCode"].forEach(function(k){
+    c[k] = u[k] !== undefined ? u[k] : (k==="coins"||k==="vault"||k==="xp"||k==="wins"||k==="losses"||k==="wagered"||k==="profit"||k==="best"||k==="streak"||k==="bonusAt"||k==="quizAt" ? 0 : "");
+  });
+  if (!Array.isArray(c.claimedTiers)) c.claimedTiers = ["Bronze"];
+  if (typeof c.banned !== "boolean") c.banned = false;
+  if (c.role !== "admin") c.role = "user";
+  return c;
+}
+function cloudPushTx(userId, tx){
+  if (CLOUD && fbDB && userId) fbDB.ref("txs/" + userId + "/" + tx.id).set(tx).catch(function(){});
+}
+function cloudPushBet(b){
+  if (CLOUD && fbDB && b && b.id) fbDB.ref("bets/" + b.id).set(b).catch(function(){});
+}
+function cloudPushUser(u){
+  if (CLOUD && fbDB && u && u.id) fbDB.ref("users/" + u.id).set(cleanUserObj(u)).catch(function(){});
+}
+function cloudUpdateSettings(){
+  if (CLOUD && fbDB) fbDB.ref("settings").set(DB.settings).catch(function(){});
+}
+function setPresenceGame(label){
+  fbCurGame = label || "Lobby";
+  if (CLOUD && fbDB && fbAuth && fbAuth.currentUser){
+    fbDB.ref("presence/" + fbAuth.currentUser.uid).update({ currentGame: fbCurGame, lastSeen: Date.now(), online: true }).catch(function(){});
+  }
+}
+function updateOnlineBadge(){
+  var cnt = CLOUD ? Math.max(1, Object.keys(fbPresenceMap).length) : (curUser() ? 1 : 0);
+  var el = $("#sbOnlineCnt"); if (el) el.textContent = fmt(cnt);
+}
+function clearCloudListeners(){
+  fbUnsubs.forEach(function(fn){ try{ fn(); }catch(e){} });
+  fbUnsubs = [];
+  if (fbHbTimer){ clearInterval(fbHbTimer); fbHbTimer = null; }
+}
+function startCloudSession(fbUser){
+  clearCloudListeners();
+  var uidStr = fbUser.uid;
+  var myEmail = String(fbUser.email || "").toLowerCase();
+  var isOwnerEmail = ADMIN_EMAIL && ADMIN_EMAIL.indexOf("@") > 0 && myEmail === ADMIN_EMAIL.toLowerCase();
+  var isAdminLive = isOwnerEmail;
+
+  function bootRole(userObj){
+    var uRef = fbDB.ref("users/" + uidStr);
+    function attachStreams(adm){
+      isAdminLive = adm;
+      var sRef = fbDB.ref("settings");
+      var sCb = sRef.on("value", function(sn){
+        var v = sn.val();
+        if (v && typeof v === "object"){
+          DB.settings.minBet = Number(v.minBet) || 1;
+          DB.settings.maxBet = Number(v.maxBet) || 10000;
+          DB.settings.rtp = Number(v.rtp) || 98;
+          DB.settings.forceNext = v.forceNext || "fair";
+          if (!DB.settings.enabledGames) DB.settings.enabledGames = {};
+          GAMES.forEach(function(g){
+            DB.settings.enabledGames[g.id] = (v.enabledGames && typeof v.enabledGames[g.id] === "boolean") ? v.enabledGames[g.id] : true;
+          });
+          if (appBooted){ renderGames(); }
+        } else if (adm){
+          cloudUpdateSettings();
+        }
+      });
+      fbUnsubs.push(function(){ sRef.off("value", sCb); });
+
+      var aRef = fbDB.ref("announcements");
+      var aCb = aRef.on("value", function(sn){
+        var obj = sn.val() || {}, arr = [];
+        Object.keys(obj).forEach(function(k){ if (obj[k]) arr.push(obj[k]); });
+        arr.sort(function(x, y){ return (y.ts || 0) - (x.ts || 0); });
+        DB.announcements = arr;
+        if (appBooted){ renderAnnouncement(); renderTop(); }
+      });
+      fbUnsubs.push(function(){ aRef.off("value", aCb); });
+
+      var bRef = fbDB.ref("bets").orderByChild("ts").limitToLast(100);
+      var bCb = bRef.on("value", function(sn){
+        var arr = [];
+        sn.forEach(function(ch){ var v = ch.val(); if (v) arr.push(v); });
+        arr.sort(function(x, y){ return (y.ts || 0) - (x.ts || 0); });
+        DB.bets = arr;
+        if (appBooted && $("#sheet").hidden) renderFeed();
+      });
+      fbUnsubs.push(function(){ bRef.off("value", bCb); });
+
+      var pRef = fbDB.ref("presence");
+      var pCb = pRef.on("value", function(sn){
+        fbPresenceMap = sn.val() || {};
+        updateOnlineBadge();
+        if (appBooted && $("#admLiveBody")) renderLiveRefresh();
+      });
+      fbUnsubs.push(function(){ pRef.off("value", pCb); });
+
+      // Connected presence node with auto-remove on disconnect
+      var connRef = fbDB.ref(".info/connected");
+      var myPRef = fbDB.ref("presence/" + uidStr);
+      var cCb = connRef.on("value", function(sn){
+        if (sn.val() === true){
+          myPRef.onDisconnect().remove();
+          var cu = curUser() || userObj;
+          myPRef.set({
+            uid: uidStr,
+            name: cu.name || "Player",
+            username: cu.username || "player",
+            avatar: cu.avatar || "\uD83D\uDE0E",
+            currentGame: fbCurGame || "Lobby",
+            device: deviceLabel(),
+            online: true,
+            joinedAt: cu.joinedAt || Date.now(),
+            lastSeen: Date.now()
+          }).catch(function(){});
+        }
+      });
+      fbUnsubs.push(function(){ connRef.off("value", cCb); myPRef.remove().catch(function(){}); });
+      fbHbTimer = setInterval(function(){
+        if (fbAuth && fbAuth.currentUser){
+          myPRef.update({ lastSeen: Date.now(), currentGame: fbCurGame || "Lobby", online: true }).catch(function(){});
+        }
+      }, 25000);
+
+      // Own tx stream
+      var txRef = fbDB.ref("txs/" + uidStr).limitToLast(60);
+      var txCb = txRef.on("value", function(sn){
+        var others = DB.txs.filter(function(x){ return x.userId !== uidStr; });
+        var mine = [];
+        sn.forEach(function(ch){ var v = ch.val(); if (v) mine.push(v); });
+        mine.sort(function(x, y){ return (y.ts || 0) - (x.ts || 0); });
+        DB.txs = mine.concat(others);
+      });
+      fbUnsubs.push(function(){ txRef.off("value", txCb); });
+
+      // Watch self user doc
+      var selfCb = uRef.on("value", function(sn){
+        var v = sn.val(); if (!v) return;
+        if (v.banned){ handleBanned(); return; }
+        var idx = -1;
+        for (var i = 0; i < DB.users.length; i++) if (DB.users[i].id === uidStr){ idx = i; break; }
+        if (idx >= 0) DB.users[idx] = v; else DB.users.push(v);
+        if (appBooted) renderTop();
+      });
+      fbUnsubs.push(function(){ uRef.off("value", selfCb); });
+
+      // Admin reads ALL users live!
+      if (adm){
+        var allURef = fbDB.ref("users");
+        var allCb = allURef.on("value", function(sn){
+          var obj = sn.val() || {}, arr = [];
+          Object.keys(obj).forEach(function(k){ if (obj[k]) arr.push(obj[k]); });
+          DB.users = arr;
+          if (appBooted){ renderTop(); }
+        });
+        fbUnsubs.push(function(){ allURef.off("value", allCb); });
+      }
+    }
+
+    var idx = -1;
+    for (var i = 0; i < DB.users.length; i++) if (DB.users[i].id === uidStr){ idx = i; break; }
+    if (idx >= 0) DB.users[idx] = userObj; else DB.users.push(userObj);
+    DB.session = uidStr;
+    try{ lsSet(STORE_KEY, JSON.stringify(DB)); }catch(e){}
+    attachStreams(userObj.role === "admin" || isOwnerEmail);
+    enterApp();
+  }
+
+  // First read user profile from Firebase; create if missing
+  fbDB.ref("users/" + uidStr).once("value").then(function(sn){
+    var existing = sn.val();
+    if (existing){
+      if (isOwnerEmail && existing.role !== "admin"){
+        existing.role = "admin";
+        fbDB.ref("admins/" + uidStr).set(true).catch(function(){});
+        fbDB.ref("users/" + uidStr + "/role").set("admin").catch(function(){});
+      }
+      if (existing.banned){
+        fbAuth.signOut().catch(function(){});
+        showAuth("Your account has been suspended by an administrator.");
+        return;
+      }
+      bootRole(existing);
+    } else {
+      var pend = window._pendingSignup || {};
+      window._pendingSignup = null;
+      var baseUn = (pend.username || myEmail.split("@")[0] || "player").toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 14) || "player";
+      var wantAdm = isOwnerEmail;
+      var proceedCreate = function(makeAdm){
+        var nu = {
+          id: uidStr, name: pend.name || baseUn, username: baseUn, email: myEmail,
+          role: makeAdm ? "admin" : "user", banned: false,
+          avatar: pend.avatar || AVATARS[0], photo: "", bio: makeAdm ? "Site Administrator." : "Player on Flip!",
+          coins: makeAdm ? 100000 : 1000, vault: 0, xp: 0, wins: 0, losses: 0, wagered: 0, profit: 0, best: 0, streak: 0,
+          bonusAt: 0, quizAt: 0, claimedTiers: ["Bronze"], joinedAt: Date.now(), readAnn: null,
+          refCode: "FLIP-" + baseUn.slice(0, 4).toUpperCase() + (10 + rnd(90))
+        };
+        fbDB.ref("users/" + uidStr).set(nu).then(function(){
+          if (makeAdm){
+            fbDB.ref("meta/ownerUid").set(uidStr).catch(function(){});
+            fbDB.ref("admins/" + uidStr).set(true).catch(function(){});
+          }
+          var tx = { id: uid("tx"), userId: uidStr, type: "bonus", label: "Welcome signup bonus", amt: nu.coins, ts: Date.now() };
+          cloudPushTx(uidStr, tx);
+          bootRole(nu);
+        }).catch(function(err){
+          showAuth("Database rule blocked signup: " + (err.message || err));
+        });
+      };
+      if (wantAdm){
+        proceedCreate(true);
+      } else if (!ADMIN_EMAIL || ADMIN_EMAIL === "placeholder"){
+        fbDB.ref("meta/ownerUid").once("value").then(function(os){
+          proceedCreate(!os.exists());
+        }).catch(function(){ proceedCreate(false); });
+      } else {
+        proceedCreate(false);
+      }
+    }
+  }).catch(function(err){
+    showAuth("Could not connect to Firebase DB: " + (err.message || err));
+  });
+}
+var renderLiveRefresh = function(){};
+
+function curUser(){
+  if (!DB.session) return null;
+  for (var i = 0; i < DB.users.length; i++) if (DB.users[i].id === DB.session) return DB.users[i];
+  return null;
+}
+function findUser(id){
+  for (var i = 0; i < DB.users.length; i++) if (DB.users[i].id === id) return DB.users[i];
+  return null;
+}
+function findGame(id){
+  for (var i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i];
+  return null;
+}
+function getTier(xp){
+  var idx = 0;
+  for (var i = 0; i < TIERS.length; i++) if (xp >= TIERS[i].xp) idx = i;
+  var cur = TIERS[idx], nxt = TIERS[idx + 1];
+  var pct = nxt ? Math.min(100, Math.max(0, ((xp - cur.xp) / (nxt.xp - cur.xp)) * 100)) : 100;
+  return { name:cur.name, next:nxt ? nxt.name : "Max", pct:pct, need:nxt ? nxt.xp - xp : 0, idx:idx };
+}
+function avatarHTML(u){
+  var p = safePhoto(u.photo);
+  if (p) return '<img src="' + p + '" alt="avatar">';
+  return esc(u.avatar || "\uD83D\uDE0E");
+}
+function liveCount(g){
+  if (!DB.settings.enabledGames[g.id]) return 0;
+  return Math.max(8, Math.round(g.base * (0.9 + Math.random() * 0.2)));
+}
+
+/* ---------- toast ---------- */
+var toastT = null;
+function toast(msg, kind){
+  var el = $("#toast");
+  el.textContent = msg;
+  el.className = "toast" + (kind ? " " + kind : "");
+  el.hidden = false;
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ el.hidden = true; }, 2600);
+}
+
+/* ---------- auth rate limiter ---------- */
+var authFail = { login:0, loginUntil:0, reset:0, resetUntil:0 };
+function checkLock(kind){
+  var rem = Math.ceil((authFail[kind + "Until"] - Date.now()) / 1000);
+  return rem > 0 ? rem : 0;
+}
+function recordFail(kind){
+  authFail[kind]++;
+  if (authFail[kind] >= 5){
+    authFail[kind] = 0;
+    authFail[kind + "Until"] = Date.now() + 30000;
+    return 30;
+  }
+  return 0;
+}
+
+/* ---------- forced outcome helper ---------- */
+function consumeForce(){
+  var f = DB.settings.forceNext || "fair";
+  if (f === "win" || f === "loss"){ DB.settings.forceNext = "fair"; saveDB(); return f; }
+  return "fair";
+}
+
+/* ---------- ledger & bets ---------- */
+function addTx(userId, type, label, amt){
+  var tx = { id:uid("tx"), userId:userId, type:type, label:label, amt:Math.round((Number(amt)||0)*100)/100, ts:Date.now() };
+  DB.txs.unshift(tx);
+  if (DB.txs.length > 300) DB.txs.length = 300;
+  cloudPushTx(userId, tx);
+}
+function placeBet(gameId, rawBet){
+  var u = curUser();
+  if (!u){ toast("Please sign in first", "err"); return 0; }
+  if (u.banned){ handleBanned(); return 0; }
+  if (!DB.settings.enabledGames[gameId]){ toast("This game is under maintenance", "err"); return 0; }
+  var bet = Math.floor(Number(rawBet));
+  var minB = Number(DB.settings.minBet) || 1;
+  var maxB = Number(DB.settings.maxBet) || 10000;
+  if (!(bet >= minB)){ toast("Minimum bet is " + fmt(minB) + " coins", "err"); return 0; }
+  if (bet > maxB){ toast("Maximum bet is " + fmt(maxB) + " coins", "err"); return 0; }
+  if (bet > u.coins){ toast("Not enough coins — claim bonus in Wallet", "err"); return 0; }
+  u.coins = Math.round((u.coins - bet) * 100) / 100;
+  u.xp += bet;
+  u.wagered += bet;
+  saveDB();
+  renderTop();
+  return bet;
+}
+function refundUnplayedBet(bet){
+  var u = curUser(); if (!u || !bet) return;
+  u.coins = Math.round((u.coins + bet) * 100) / 100;
+  u.xp = Math.max(0, u.xp - bet);
+  u.wagered = Math.max(0, u.wagered - bet);
+  saveDB();
+  renderTop();
+}
+function settleBet(gameId, bet, mult){
+  var u = curUser(); if (!u) return;
+  var payout = Math.round(bet * mult * 100) / 100;
+  var profit = Math.round((payout - bet) * 100) / 100;
+  u.coins = Math.round((u.coins + payout) * 100) / 100;
+  u.profit = Math.round((u.profit + profit) * 100) / 100;
+  var won = profit > 0;
+  if (won){ u.wins++; u.streak = u.streak > 0 ? u.streak + 1 : 1; if (profit > u.best) u.best = profit; }
+  else { u.losses++; u.streak = u.streak < 0 ? u.streak - 1 : -1; }
+  var g = findGame(gameId);
+  bumpNonce();
+  var betRec = {
+    id:uid("b"), userId:u.id, username:u.username, gameId:gameId, gameName:g ? g.name : gameId,
+    bet:bet, mult:Math.round(mult * 100) / 100, payout:payout, profit:profit,
+    status:won ? "won" : "lost", ts:Date.now()
+  };
+  DB.bets.unshift(betRec);
+  cloudPushBet(betRec);
+  if (DB.bets.length > 400) DB.bets.length = 400;
+  addTx(u.id, "play", (g ? g.name : gameId) + " (" + mult.toFixed(2) + "x)", profit);
+  saveDB();
+  renderTop();
+  renderFeed();
+}
+function handleBanned(){
+  if (CLOUD && fbAuth){ clearCloudListeners(); fbAuth.signOut().catch(function(){}); }
+  DB.session = null; try{ lsSet(STORE_KEY, JSON.stringify(DB)); }catch(e){}
+  closeSheet();
+  showAuth("Your account has been suspended by an administrator.");
+}
+
+/* ---------- auth UI ---------- */
+var signupAv = AVATARS[0];
+function renderSignupAvs(){
+  $("#signupAvGrid").innerHTML = AVATARS.map(function(a){
+    return '<button type="button" class="av-pick' + (a === signupAv ? ' active' : '') + '" data-av="' + esc(a) + '">' + a + '</button>';
+  }).join("");
+}
+$("#signupAvGrid").onclick = function(e){
+  var b = e.target.closest("[data-av]"); if (!b) return;
+  signupAv = b.dataset.av; renderSignupAvs();
+};
+function setAuthTab(tab){
+  $$("#authTabs button").forEach(function(b){ b.classList.toggle("active", b.dataset.at === tab); });
+  $("#loginForm").hidden = tab !== "login";
+  $("#signupForm").hidden = tab !== "signup";
+  $("#resetForm").hidden = tab !== "reset";
+  $("#authMsg").innerHTML = "";
+}
+$("#authTabs").onclick = function(e){
+  var b = e.target.closest("[data-at]"); if (b) setAuthTab(b.dataset.at);
+};
+$$("[data-eye]").forEach(function(btn){
+  btn.onclick = function(){
+    var inp = $("#" + btn.dataset.eye); if (!inp) return;
+    if (inp.type === "password"){ inp.type = "text"; btn.textContent = "Hide"; }
+    else { inp.type = "password"; btn.textContent = "Show"; }
+  };
+});
+$("#sPass").oninput = function(){
+  var v = this.value || "", score = 0;
+  if (v.length >= 6) score += 30;
+  if (v.length >= 9) score += 20;
+  if (/[A-Z]/.test(v)) score += 15;
+  if (/[0-9]/.test(v)) score += 20;
+  if (/[^a-zA-Z0-9]/.test(v)) score += 15;
+  var bar = $("#pwBar");
+  bar.style.width = Math.min(100, score) + "%";
+  bar.style.background = score < 40 ? "#ff4d5e" : score < 70 ? "#f5a623" : "#00e701";
+};
+function authNote(msg, ok){
+  $("#authMsg").innerHTML = '<div class="' + (ok ? "auth-ok" : "auth-err") + '">' + esc(msg) + '</div>';
+}
+
+$("#loginForm").onsubmit = function(e){
+  e.preventDefault();
+  var lock = checkLock("login");
+  if (lock) return authNote("Too many attempts. Try again in " + lock + "s.");
+  var email = $("#lEmail").value.trim().toLowerCase();
+  var pass = $("#lPass").value;
+  if (!validEmail(email)) return authNote("Enter a valid email address.");
+  if (CLOUD && fbAuth){
+    $("#loginBtn").disabled = true; $("#loginBtn").textContent = "Signing in...";
+    fbAuth.signInWithEmailAndPassword(email, pass).then(function(){
+      $("#lPass").value = "";
+      $("#loginBtn").disabled = false; $("#loginBtn").textContent = "Sign In to Flip";
+    }).catch(function(err){
+      $("#loginBtn").disabled = false; $("#loginBtn").textContent = "Sign In to Flip";
+      recordFail("login");
+      authNote(err.message || "Incorrect email or password.");
+    });
+    return;
+  }
+  var u = null;
+  for (var i = 0; i < DB.users.length; i++){
+    if (DB.users[i].email.toLowerCase() === email){ u = DB.users[i]; break; }
+  }
+  if (!u || u.pass !== hashSecret(pass)){
+    var sec = recordFail("login");
+    return authNote(sec ? "Too many wrong attempts. Locked for " + sec + "s." : "Incorrect email or password.");
+  }
+  if (u.banned) return authNote("This account has been suspended.");
+  authFail.login = 0;
+  DB.session = u.id; saveDB();
+  $("#lPass").value = "";
+  enterApp();
+  toast("Welcome back, " + u.name + "!", "ok");
+};
+
+$("#signupForm").onsubmit = function(e){
+  e.preventDefault();
+  var name = $("#sName").value.trim();
+  var uname = $("#sUser").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+  var email = $("#sEmail").value.trim().toLowerCase();
+  var pass = $("#sPass").value;
+  if (name.length < 2) return authNote("Display name must be at least 2 characters.");
+  if (uname.length < 3) return authNote("Username must be at least 3 letters/numbers.");
+  if (uname === "admin" || uname === "flip_owner" || uname === "administrator") return authNote("This username is reserved.");
+  if (!validEmail(email)) return authNote("Enter a valid email address.");
+  if (pass.length < 6) return authNote("Password must be at least 6 characters.");
+  if (CLOUD && fbAuth){
+    window._pendingSignup = { name:name, username:uname, avatar:signupAv };
+    fbAuth.createUserWithEmailAndPassword(email, pass).then(function(){
+      $("#sPass").value = "";
+      toast("Account created! +1,000 F", "ok");
+    }).catch(function(err){
+      window._pendingSignup = null;
+      authNote(err.message || "Could not create account.");
+    });
+    return;
+  }
+  for (var i = 0; i < DB.users.length; i++){
+    if (DB.users[i].email.toLowerCase() === email) return authNote("An account with this email already exists.");
+    if (DB.users[i].username.toLowerCase() === uname) return authNote("Username is already taken.");
+  }
+  var recCode = genCode("RC-", 8);
+  var nu = {
+    id:uid("u"), name:name, username:uname, email:email,
+    pass:hashSecret(pass), recHash:hashSecret(recCode.toUpperCase()),
+    role:(ADMIN_EMAIL && ADMIN_EMAIL !== "placeholder" && email === ADMIN_EMAIL.toLowerCase() ? "admin" : "user"), banned:false, avatar:signupAv, photo:"", bio:"New player on Flip!",
+    coins:1000, vault:0, xp:0, wins:0, losses:0, wagered:0, profit:0, best:0, streak:0,
+    bonusAt:0, quizAt:0, claimedTiers:["Bronze"], joinedAt:Date.now(), readAnn:null,
+    refCode:"FLIP-" + uname.slice(0,4).toUpperCase() + (10 + rnd(90))
+  };
+  DB.users.push(nu);
+  addTx(nu.id, "bonus", "Welcome signup bonus", 1000);
+  DB.session = nu.id; saveDB();
+  $("#sPass").value = "";
+  enterApp();
+  showRecoveryOnce(recCode);
+};
+
+function showRecoveryOnce(code){
+  openSheet("Save Your Recovery Code",
+    '<div class="card">' +
+      '<p style="margin:0 0 8px">Welcome! +1,000 Flip Coins added. Save this <b>private Recovery Code</b> — you need it if you ever forget your password.</p>' +
+      '<div class="rc-box"><span class="lbl" style="margin-bottom:4px">Recovery Code</span><b id="rcShow">' + esc(code) + '</b></div>' +
+      '<button type="button" class="btn gold" id="copyRc">Copy Recovery Code</button>' +
+      '<button type="button" class="btn sec" style="margin-top:8px" id="doneRc">I Saved It — Start Playing</button>' +
+    '</div>'
+  );
+  $("#copyRc").onclick = function(){
+    try{ navigator.clipboard.writeText(code).then(function(){ toast("Recovery code copied!", "ok"); }, function(){ toast("Note down: " + code); }); }
+    catch(e){ toast("Note down: " + code); }
+  };
+  $("#doneRc").onclick = closeSheet;
+}
+
+$("#resetForm").onsubmit = function(e){
+  e.preventDefault();
+  var lock = checkLock("reset");
+  if (lock) return authNote("Too many attempts. Try again in " + lock + "s.");
+  var email = $("#rEmail").value.trim().toLowerCase();
+  var code = $("#rCode").value.trim().toUpperCase();
+  var pass = $("#rPass").value;
+  if (!validEmail(email)) return authNote("Enter a valid email address.");
+  if (CLOUD && fbAuth){
+    fbAuth.sendPasswordResetEmail(email).then(function(){
+      authNote("Password reset link sent to " + email + "!", true);
+    }).catch(function(err){
+      authNote(err.message || "Could not send reset email.");
+    });
+    return;
+  }
+  if (!code) return authNote("Enter your Recovery Code.");
+  if (pass.length < 6) return authNote("New password must be at least 6 characters.");
+  var u = null;
+  for (var i = 0; i < DB.users.length; i++){
+    if (DB.users[i].email.toLowerCase() === email){ u = DB.users[i]; break; }
+  }
+  if (!u || !u.recHash || u.recHash !== hashSecret(code)){
+    var sec = recordFail("reset");
+    return authNote(sec ? "Too many wrong attempts. Locked for " + sec + "s." : "Invalid email or recovery code.");
+  }
+  authFail.reset = 0;
+  u.pass = hashSecret(pass);
+  saveDB();
+  setAuthTab("login");
+  $("#lEmail").value = email;
+  authNote("Password reset! Please sign in.", true);
+};
+
+if ($("#demoAdminBtn")) $("#demoAdminBtn").onclick = function(){
+  if (CLOUD) return;
+  var adm = findUser("u_owner");
+  if (!adm){ adm = DB.users.filter(function(x){ return x.role === "admin"; })[0]; }
+  if (!adm) return toast("No local admin found", "err");
+  DB.session = adm.id; saveDB();
+  enterApp();
+  toast("Local Admin Preview ready! Configure Firebase for live users.", "ok");
+};
+$("#guestBtn").onclick = function(){
+  if (CLOUD) return authNote("Sign up free with Email (+1,000 F) so your coins & live status sync across devices.");
+  var g = null;
+  for (var i = 0; i < DB.users.length; i++){
+    if (DB.users[i].username === "guest_player"){ g = DB.users[i]; break; }
+  }
+  if (!g){
+    g = {
+      id:"u_guest", name:"Guest Player", username:"guest_player", email:"guest@flip.local",
+      pass:hashSecret(uid("gp")), recHash:"", role:"user", banned:false,
+      avatar:"\uD83C\uDFAE", photo:"", bio:"Playing Flip as a guest.",
+      coins:1000, vault:0, xp:0, wins:0, losses:0, wagered:0, profit:0, best:0, streak:0,
+      bonusAt:0, quizAt:0, claimedTiers:["Bronze"], joinedAt:Date.now(), readAnn:null, refCode:"FLIP-GUST"
+    };
+    DB.users.push(g);
+    addTx(g.id, "bonus", "Guest starter bonus", 1000);
+  }
+  if (g.banned) return authNote("Guest account is currently suspended.");
+  DB.session = g.id; saveDB();
+  enterApp();
+  toast("Welcome, Guest!", "ok");
+};
+
+function syncModeBadges(){
+  var cls = CLOUD ? "mode-pill cloud" : "mode-pill demo";
+  var txt = CLOUD ? "Live Cloud" : "Local Demo";
+  var ab = $("#authModeBadge"); if (ab){ ab.className = cls; ab.textContent = txt; }
+  var tb = $("#topModeBadge"); if (tb){ tb.className = cls; tb.textContent = CLOUD ? "Live" : "Demo"; }
+  var fs = $("#footerStorageTxt"); if (fs) fs.textContent = CLOUD ? "Synced live via Firebase" : "Local preview storage (add Firebase config for live users)";
+  var da = $("#demoAdminBtn"); if (da) da.hidden = CLOUD;
+  var lr = $("#localResetFields"); if (lr) lr.hidden = CLOUD;
+  var rn = $("#resetNote"); if (rn) rn.textContent = CLOUD ? "We will email you a password reset link via Firebase Auth." : "Enter the Recovery Code given when your account was created.";
+  var fn = $("#feedNote"); if (fn) fn.textContent = CLOUD ? "Live plays sync across online players via Firebase. All coins are free virtual Flip Coins — zero real money." : "Local Demo: other entries are simulated for preview. Connect Firebase for live multi-phone bets & users.";
+}
+function showAuth(errMsg){
+  $("#authScreen").hidden = false;
+  $("#appShell").hidden = true;
+  syncModeBadges();
+  renderSignupAvs();
+  if (errMsg) authNote(errMsg, false);
+}
+var appBooted = false;
+function enterApp(){
+  var u = curUser();
+  if (!u || u.banned){ showAuth(u && u.banned ? "Account suspended." : ""); return; }
+  $("#authScreen").hidden = true;
+  $("#appShell").hidden = false;
+  renderTop();
+  renderAnnouncement();
+  renderGames();
+  renderFeed();
+  tickLiveCounts();
+  appBooted = true;
+}
+
+/* ---------- top bar & announcements ---------- */
+var activeCat = "all", lastAvatarSig = "";
+function renderTop(){
+  var u = curUser(); if (!u) return;
+  $("#topBal").textContent = fmt(u.coins);
+  var sb = $("#shBal"); if (sb) sb.textContent = fmt(u.coins);
+  var avSig = (u.photo ? "P:" + u.photo.length : "E:" + (u.avatar || ""));
+  if (avSig !== lastAvatarSig){
+    lastAvatarSig = avSig;
+    $("#openProfileTop").innerHTML = avatarHTML(u);
+  }
+  var isAdm = u.role === "admin";
+  $("#openAdminTop").hidden = !isAdm;
+  $("#bnAdmin").hidden = !isAdm;
+  if ($("#sbAdminBtn")) $("#sbAdminBtn").hidden = !isAdm;
+  syncModeBadges();
+  updateOnlineBadge();
+
+  var t = getTier(u.xp);
+  $("#vipStripTier").textContent = t.name;
+  $("#vipStripName").textContent = u.name;
+  $("#vipStripPct").textContent = t.pct.toFixed(1) + "%";
+  $("#vipStripBar").style.width = t.pct + "%";
+  var latest = DB.announcements[0];
+  $("#bellDot").hidden = !(latest && u.readAnn !== latest.id);
+}
+
+var dismissedAnn = null;
+function renderAnnouncement(){
+  var latest = DB.announcements[0], box = $("#annBox");
+  if (!latest || dismissedAnn === latest.id){ box.innerHTML = ""; return; }
+  var cls = latest.type === "promo" ? "promo" : latest.type === "warning" ? "warning" : "";
+  box.innerHTML = '<div class="ann-bar ' + cls + '"><div class="ann-txt"><b>' + esc(latest.title) + '</b>' + esc(latest.msg) + '</div><button type="button" id="dismissAnn" aria-label="Dismiss">&times;</button></div>';
+  $("#dismissAnn").onclick = function(){ dismissedAnn = latest.id; box.innerHTML = ""; };
+}
+
+/* ---------- games grid (lazy external WebP posters!) ---------- */
+function renderGames(){
+  var q = ($("#searchInput").value || "").trim().toLowerCase();
+  var list = GAMES.filter(function(g){
+    if (activeCat !== "all" && g.cat !== activeCat) return false;
+    if (q && g.name.toLowerCase().indexOf(q) < 0 && g.desc.toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  $("#gameCountLbl").textContent = list.length + (list.length === 1 ? " game" : " games");
+  if (!list.length){
+    $("#gamesGrid").innerHTML = '<div class="empty" style="grid-column:1/-1">No games match your search.</div>';
+    return;
+  }
+  $("#gamesGrid").innerHTML = list.map(function(g){
+    var en = DB.settings.enabledGames[g.id];
+    return '<button type="button" class="game-card" data-play="' + g.id + '">' +
+      '<div class="poster-wrap">' +
+        '<img src="' + g.img + '" alt="' + esc(g.name) + '" width="300" height="400" loading="lazy" decoding="async">' +
+        (en ? '' : '<div class="maint-ov">Maintenance</div>') +
+      '</div>' +
+      '<div class="game-meta">' +
+        '<span class="gn">' + esc(g.name) + '</span>' +
+        '<span class="gp">' + (en ? '<span class="live-dot"></span>' + fmt(liveCount(g)) : '<span style="color:var(--red)">Off</span>') + '</span>' +
+      '</div></button>';
+  }).join("");
+}
+function tickLiveCounts(){
+  var orig = 0;
+  GAMES.forEach(function(g){ if (g.cat === "originals") orig += liveCount(g); });
+  $("#cntOriginals").textContent = fmt(orig);
+  var sl = findGame("slots"); if ($("#cntSlots") && sl) $("#cntSlots").textContent = fmt(liveCount(sl));
+  $("#cntQuiz").textContent = fmt(liveCount(findGame("quiz")));
+  updateOnlineBadge();
+}
+
+/* ---------- simulated feed ---------- */
+var SIM_NAMES = ["aarav_k","riya77","kabir_9","ananya.r","rohit_c","sneha22","arjun_d","tara.m","dev_bhai","ishaan07","pooja_k","nikhil_s","zoya.a","vikram_m"];
+var SIM_FEED = [];
+function makeSim(){
+  var pool = GAMES.filter(function(g){ return g.id !== "quiz"; });
+  var g = pool[rnd(pool.length)];
+  var bet = [10,25,50,100,250,500][rnd(6)];
+  var won = Math.random() < 0.45;
+  var mult = won ? Math.round((1.15 + Math.random() * Math.random() * 12) * 100) / 100 : 0;
+  return { gameName:g.name, username:SIM_NAMES[rnd(SIM_NAMES.length)], bet:bet, mult:mult, profit:won ? Math.round((bet*mult - bet)*100)/100 : -bet };
+}
+for (var si = 0; si < 12; si++) SIM_FEED.push(makeSim());
+var feedTab = "all";
+function renderFeed(){
+  $$("#feedTabs button").forEach(function(b){ b.classList.toggle("active", b.dataset.ft === feedTab); });
+  var u = curUser(), rows = [];
+  if (feedTab === "mine") rows = u ? DB.bets.filter(function(b){ return b.userId === u.id; }).slice(0, 15) : [];
+  else if (feedTab === "top"){
+    rows = DB.bets.filter(function(b){ return b.profit > 0; }).concat(SIM_FEED.filter(function(x){ return x.profit > 0; }))
+      .sort(function(a,b){ return b.profit - a.profit; }).slice(0, 10);
+  } else rows = DB.bets.slice(0, 4).concat(SIM_FEED).slice(0, 10);
+  if (!rows.length){ $("#feedTable").innerHTML = '<div class="empty">Play any game and your bets will appear here!</div>'; return; }
+  $("#feedTable").innerHTML =
+    '<table class="tbl"><thead><tr><th>Game</th><th>Player</th><th>Mult</th><th style="text-align:right">Payout</th></tr></thead><tbody>' +
+    rows.map(function(r){
+      var cls = r.profit >= 0 ? "pos" : "neg";
+      return '<tr><td><b>' + esc(r.gameName) + '</b></td><td style="color:var(--muted)">' + esc(r.username) +
+        '</td><td class="mono">' + (r.mult ? r.mult.toFixed(2) + "x" : "0.00x") +
+        '</td><td style="text-align:right" class="mono ' + cls + '">' + (r.profit >= 0 ? "+" : "") + fmt(r.profit) + ' F</td></tr>';
+    }).join("") + '</tbody></table>';
+}
+setInterval(function(){
+  if (!appBooted || document.hidden || $("#appShell").hidden) return;
+  SIM_FEED.unshift(makeSim());
+  if (SIM_FEED.length > 35) SIM_FEED.length = 35;
+  if (feedTab !== "mine" && $("#sheet").hidden) renderFeed();
+  if ($("#sheet").hidden) tickLiveCounts();
+}, 6000);
+
+/* ---------- sheet modal ---------- */
+var sheetCloseCb = null;
+function openSheet(title, html, opts){
+  opts = opts || {};
+  var s = $("#sheet"), u = curUser();
+  s.innerHTML =
+    '<div class="sheet-in' + (opts.wide ? " wide" : "") + '">' +
+      '<div class="sh-head">' +
+        '<button type="button" class="icon-btn" id="shBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>' +
+        '<h2>' + title + '</h2>' +
+        (opts.fair ? '<button type="button" class="sh-fair-btn" id="shFairBtn">Fair</button>' : '') +
+        (u ? '<div class="wal-pill"><div class="wal-bal mono"><span class="coin-ic">F</span><span id="shBal">' + fmt(u.coins) + '</span></div></div>' : '') +
+      '</div><div id="shBody">' + html + '</div></div>';
+  s.hidden = false; s.scrollTop = 0; document.body.style.overflow = "hidden";
+  sheetCloseCb = opts.onClose || null;
+  $("#shBack").onclick = function(){ playSFX("click"); closeSheet(); };
+  if ($("#shFairBtn")) $("#shFairBtn").onclick = function(){ playSFX("click"); sheetFair(); };
+}
+function closeSheet(){
+  var s = $("#sheet");
+  if (sheetCloseCb){ try{ sheetCloseCb(); }catch(e){} sheetCloseCb = null; }
+  s.hidden = true; s.innerHTML = ""; document.body.style.overflow = "";
+  setPresenceGame("Lobby");
+  if (appBooted){ renderTop(); renderGames(); renderFeed(); }
+}
+
+function betControls(def){
+  var minB = DB.settings.minBet || 1, maxB = DB.settings.maxBet || 10000;
+  return '<span class="lbl">Bet amount (Min ' + fmt(minB) + ' / Max ' + fmt(maxB) + ')</span>' +
+    '<div class="inp-row"><input id="gBet" type="number" inputmode="numeric" min="' + minB + '" max="' + maxB + '" value="' + Math.max(minB, Math.min(maxB, def)) + '">' +
+    '<button type="button" data-bm="half">&frac12;</button><button type="button" data-bm="dbl">2&times;</button><button type="button" data-bm="max">Max</button></div>';
+}
+function wireBetBtns(root){
+  $$("[data-bm]", root).forEach(function(b){
+    b.onclick = function(){
+      var u = curUser(); if (!u) return;
+      var i = $("#gBet"), v = Number(i.value) || 0;
+      var minB = DB.settings.minBet || 1, maxB = Math.min(DB.settings.maxBet || 10000, Math.floor(u.coins));
+      if (b.dataset.bm === "half") i.value = Math.max(minB, Math.floor(v / 2));
+      else if (b.dataset.bm === "dbl") i.value = Math.max(minB, Math.min(maxB, Math.floor(v * 2)));
+      else i.value = Math.max(minB, maxB);
+      if (typeof i.oninput === "function") i.oninput();
+    };
+  });
+}
+
+/* ---------- GAMES ---------- */
+var GEM_SVG = '<svg viewBox="0 0 24 24" fill="#00e701" stroke="#063010" stroke-width="1.2"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-2 6 5 12M15 3l2 6-5 12" fill="none"/></svg>';
+var BOMB_SVG = '<svg viewBox="0 0 24 24" fill="#ff4d5e" stroke="#420912" stroke-width="1.2"><circle cx="12" cy="13" r="6"/><path d="M12 7V4M16 8l2-2M8 8 6 6M19 13h3M2 13h3" fill="none"/></svg>';
+
+
+/* ---------- PROVABLY FAIR SHEET ---------- */
+function sheetFair(){
+  var prev = fbCurGame;
+  openSheet("Provably Fair",
+    '<div class="card">' +
+      '<p class="note" style="margin:0 0 12px">Every Flip round increments your Nonce and pairs with your Client Seed and hashed Server Seed so outcomes can be audited.</p>' +
+      '<div class="field"><label>Active Client Seed</label><div class="inp-row"><input id="pfClient" value="' + esc(PF.clientSeed) + '"><button type="button" id="pfSave">Update</button></div></div>' +
+      '<div class="field"><label>Active Server Seed (SHA-256 Hash)</label><div class="fair-hash">' + esc(sha256(PF.serverSeed)) + '</div></div>' +
+      '<div class="two keep2"><div class="kpi"><span class="lbl">Nonce (Rounds)</span><b>' + fmt(PF.nonce) + '</b></div><div class="kpi"><span class="lbl">Current RTP</span><b style="color:var(--green)">' + (DB.settings.rtp || 98) + '%</b></div></div>' +
+      '<button type="button" class="btn blue" id="pfRotate" style="margin-top:12px">Rotate &amp; Reveal Server Seed</button>' +
+      '<div id="pfReveal" style="margin-top:10px"></div>' +
+    '</div>'
+  );
+  setPresenceGame(prev);
+  $("#pfSave").onclick = function(){
+    var v = $("#pfClient").value.trim(); if (!v) return toast("Enter client seed", "err");
+    PF.clientSeed = v.slice(0, 48); savePF(); toast("Client seed updated!", "ok");
+  };
+  $("#pfRotate").onclick = function(){
+    var oldSrv = PF.serverSeed;
+    PF.serverSeed = "srv-" + Math.random().toString(36).slice(2, 18) + Date.now().toString(36);
+    PF.nonce = 0; savePF();
+    $("#pfReveal").innerHTML = '<div class="card" style="background:var(--bg-deep)"><span class="lbl">Previous Server Seed (Revealed)</span><div class="fair-hash">' + esc(oldSrv) + '</div></div>';
+    toast("New server seed generated!", "ok");
+  };
+}
+
+/* ---------- NEW GAME: CRASH (Stake-style Canvas Rocket) ---------- */
+function gameCrash(){
+  var st = { phase:"idle", bet:0, target:2.0, crashAt:2.0, mult:1.0, startTs:0, raf:0, cashed:false, hist:[1.42,3.18,1.08,11.6,2.45,1.87,4.22] };
+
+  function pickCrash(){
+    var force = consumeForce();
+    var rtp = Math.max(85, Math.min(99, Number(DB.settings.rtp) || 98)) / 100;
+    if (force === "win") return Math.max(2.6, (Number($("#crAuto").value) || 2.0) + 0.55);
+    if (force === "loss") return 1.00 + Math.random() * 0.04;
+    var r = Math.random();
+    if (r < (1 - rtp)) return 1.00;
+    var raw = rtp / Math.max(0.008, (1 - r));
+    return Math.min(100, Math.max(1.01, Math.floor(raw * 100) / 100));
+  }
+
+  function renderHist(){
+    var h = $("#crHist"); if (!h) return;
+    h.innerHTML = st.hist.slice(0, 12).map(function(v){
+      var cls = v >= 10 ? "high" : v >= 2 ? "mid" : "low";
+      return '<span class="ch-pill ' + cls + '">' + v.toFixed(2) + 'x</span>';
+    }).join("");
+  }
+
+  function drawCanvas(curMult, crashed){
+    var cv = $("#crashCv"); if (!cv) return;
+    var ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#0b1720"; ctx.fillRect(0, 0, W, H);
+
+    // Subtle Stake grid
+    ctx.strokeStyle = "rgba(43,65,79,.45)"; ctx.lineWidth = 1;
+    var padL = 44, padB = 34, padR = 24, padT = 22;
+    var gw = W - padL - padR, gh = H - padT - padB;
+    for (var i = 0; i <= 5; i++){
+      var gy = padT + gh * (i / 5);
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke();
+    }
+    for (var j = 0; j <= 6; j++){
+      var gx = padL + gw * (j / 6);
+      ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, H - padB); ctx.stroke();
+    }
+
+    var maxM = Math.max(2.2, curMult * 1.18);
+    var maxT = Math.max(5.5, Math.log(maxM) / 0.145);
+    var curT = Math.max(0, Math.log(Math.max(1, curMult)) / 0.145);
+
+    // Y axis labels
+    ctx.fillStyle = "#7c8da6"; ctx.font = "bold 11px system-ui,sans-serif"; ctx.textAlign = "right";
+    for (var yi = 0; yi <= 4; yi++){
+      var mVal = 1 + (maxM - 1) * (yi / 4);
+      var yy = H - padB - gh * (yi / 4);
+      ctx.fillText(mVal.toFixed(1) + "x", padL - 6, yy + 4);
+    }
+
+    // Curve
+    var steps = 60, pts = [];
+    for (var s = 0; s <= steps; s++){
+      var t = curT * (s / steps);
+      var m = Math.exp(0.145 * t);
+      var x = padL + (t / maxT) * gw;
+      var y = H - padB - ((m - 1) / (maxM - 1)) * gh;
+      pts.push({ x:x, y:y });
+    }
+    if (pts.length > 1){
+      var grad = ctx.createLinearGradient(0, padT, 0, H - padB);
+      if (crashed){ grad.addColorStop(0, "rgba(255,77,94,.32)"); grad.addColorStop(1, "rgba(255,77,94,.02)"); }
+      else { grad.addColorStop(0, "rgba(0,231,1,.30)"); grad.addColorStop(1, "rgba(0,231,1,.02)"); }
+      ctx.beginPath(); ctx.moveTo(pts[0].x, H - padB);
+      pts.forEach(function(p){ ctx.lineTo(p.x, p.y); });
+      ctx.lineTo(pts[pts.length - 1].x, H - padB); ctx.closePath();
+      ctx.fillStyle = grad; ctx.fill();
+
+      ctx.beginPath(); pts.forEach(function(p, idx){ if (!idx) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+      ctx.strokeStyle = crashed ? "#ff4d5e" : "#00e701"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.stroke();
+
+      var tip = pts[pts.length - 1];
+      ctx.beginPath(); ctx.arc(tip.x, tip.y, crashed ? 8 : 6, 0, Math.PI * 2);
+      ctx.fillStyle = crashed ? "#ff4d5e" : "#ffffff"; ctx.fill();
+      if (!crashed){
+        ctx.beginPath(); ctx.arc(tip.x, tip.y, 12, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0,231,1,.26)"; ctx.fill();
+      }
+    }
+  }
+
+  function finishCrash(crashed, multFinal){
+    cancelAnimationFrame(st.raf);
+    st.phase = "idle";
+    st.hist.unshift(st.crashAt); if (st.hist.length > 14) st.hist.length = 14;
+    renderHist();
+    var mEl = $("#crMult"), sEl = $("#crSub"), btn = $("#crBtn");
+    if (mEl){
+      mEl.textContent = st.crashAt.toFixed(2) + "x";
+      mEl.className = "crash-mult " + (st.cashed ? "fly" : "boom");
+    }
+    if (sEl){
+      sEl.textContent = st.cashed ? ("Cashed out @ " + multFinal.toFixed(2) + "x (+" + fmt(st.bet * multFinal - st.bet) + " F)") : "Crashed! Better luck next flight";
+      sEl.style.color = st.cashed ? "var(--green)" : "var(--red)";
+    }
+    if (btn){ btn.className = "btn"; btn.textContent = "Launch Rocket"; btn.disabled = false; }
+    if (!st.cashed){
+      playSFX("crash");
+      settleBet("crash", st.bet, 0);
+    }
+    drawCanvas(st.crashAt, !st.cashed);
+  }
+
+  function cashOut(){
+    if (st.phase !== "fly" || st.cashed) return;
+    st.cashed = true;
+    var winM = Math.max(1.01, Math.floor(st.mult * 100) / 100);
+    playSFX("cashout");
+    settleBet("crash", st.bet, winM);
+    toast("Cashed out @ " + winM.toFixed(2) + "x! +" + fmt(st.bet * winM) + " F", "ok");
+    var btn = $("#crBtn"), sEl = $("#crSub");
+    if (btn){ btn.className = "btn sec"; btn.disabled = true; btn.textContent = "Cashed Out @ " + winM.toFixed(2) + "x"; }
+    if (sEl){ sEl.textContent = "Winner! Watching rocket until crash..."; sEl.style.color = "var(--green)"; }
+  }
+
+  function loop(){
+    if (st.phase !== "fly") return;
+    var elapsed = (performance.now() - st.startTs) / 1000;
+    st.mult = Math.exp(0.145 * elapsed);
+    var mEl = $("#crMult"), btn = $("#crBtn");
+    if (!st.cashed && st.target >= 1.01 && st.mult >= st.target && st.crashAt >= st.target){
+      st.mult = st.target; cashOut();
+    }
+    if (st.mult >= st.crashAt){
+      st.mult = st.crashAt;
+      finishCrash(true, st.cashed ? st.mult : 0);
+      return;
+    }
+    if (mEl){ mEl.textContent = st.mult.toFixed(2) + "x"; mEl.className = "crash-mult fly"; }
+    if (btn && !st.cashed) btn.textContent = "Cash Out " + fmt(st.bet * st.mult) + " F (" + st.mult.toFixed(2) + "x)";
+    drawCanvas(st.mult, false);
+    st.raf = requestAnimationFrame(loop);
+  }
+
+  openSheet("Crash",
+    '<div class="crash-hist" id="crHist"></div>' +
+    '<div class="crash-stage">' +
+      '<canvas id="crashCv" width="660" height="300"></canvas>' +
+      '<div class="crash-hud"><div class="crash-mult" id="crMult">1.00x</div><div class="crash-sub" id="crSub">Place bet &amp; launch rocket</div></div>' +
+    '</div>' +
+    '<div class="card">' +
+      betControls(50) +
+      '<div class="field" style="margin-top:10px"><label for="crAuto">Auto Cashout Multiplier (0 = Manual)</label><input id="crAuto" type="number" step="0.1" min="0" max="100" value="2.00"></div>' +
+      '<button type="button" class="btn" id="crBtn">Launch Rocket</button>' +
+      '<p class="note">Rocket multiplier climbs exponentially — hit <b>Cash Out</b> before it crashes! Virtual Flip Coins only.</p>' +
+    '</div>',
+    { wide:true, fair:true, onClose:function(){
+      cancelAnimationFrame(st.raf);
+      if (st.phase === "fly" && !st.cashed){ settleBet("crash", st.bet, 0); st.phase = "idle"; }
+    }}
+  );
+  wireBetBtns($("#shBody"));
+  renderHist(); drawCanvas(1.0, false);
+
+  $("#crBtn").onclick = function(){
+    if (st.phase === "fly"){ cashOut(); return; }
+    var b = placeBet("crash", $("#gBet").value); if (!b) return;
+    playSFX("click");
+    st.bet = b; st.cashed = false; st.target = Math.max(0, Number($("#crAuto").value) || 0);
+    st.crashAt = pickCrash(); st.mult = 1.0; st.phase = "fly"; st.startTs = performance.now();
+    $("#crSub").textContent = "Flying... tap Cash Out anytime!"; $("#crSub").style.color = "var(--muted)";
+    this.className = "btn gold";
+    loop();
+  };
+}
+
+/* ---------- NEW GAME: 5x3 SLOTS (20 Paylines, Wilds, Scatter Free Spins) ---------- */
+function gameSlots(){
+  var SYMS = [
+    { id:"sev", name:"777",     w:5,  p3:4.0,  p4:16.0, p5:65.0,  svg:'<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="12" fill="#3a0d19" stroke="#ff4d5e" stroke-width="3"/><text x="32" y="45" text-anchor="middle" font-size="38" font-weight="900" fill="#ff4d5e" font-family="system-ui,sans-serif">7</text></svg>' },
+    { id:"crn", name:"Crown",   w:8,  p3:2.5,  p4:9.0,  p5:32.0,  svg:'<svg viewBox="0 0 64 64"><path d="M10 46h44l-4-24-11 10-7-16-7 16-11-10z" fill="#f5a623" stroke="#fff3c4" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="46" width="44" height="8" rx="3" fill="#d97706"/></svg>' },
+    { id:"dia", name:"Diamond", w:11, p3:1.8,  p4:6.0,  p5:20.0,  svg:'<svg viewBox="0 0 64 64"><path d="M18 12h28l12 16-26 26L6 28z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 28h52M24 12l-6 16 14 26M40 12l6 16-14 26" fill="none" stroke="#0284c7" stroke-width="2"/></svg>' },
+    { id:"gem", name:"Emerald", w:14, p3:1.2,  p4:4.0,  p5:14.0,  svg:'<svg viewBox="0 0 64 64"><polygon points="32,8 52,22 52,42 32,56 12,42 12,22" fill="#00e701" stroke="#bbf7d0" stroke-width="2.5"/><polygon points="32,16 44,25 44,39 32,48 20,39 20,25" fill="#15803d"/></svg>' },
+    { id:"bel", name:"Bell",    w:18, p3:0.8,  p4:2.5,  p5:9.0,   svg:'<svg viewBox="0 0 64 64"><path d="M32 10a15 15 0 0 0-15 15v12l-6 7h42l-6-7V25A15 15 0 0 0 32 10z" fill="#fbbf24" stroke="#fef3c7" stroke-width="2.5"/><circle cx="32" cy="50" r="6" fill="#d97706"/></svg>' },
+    { id:"chr", name:"Cherry",  w:24, p3:0.5,  p4:1.6,  p5:6.0,   svg:'<svg viewBox="0 0 64 64"><path d="M22 38C22 22 34 14 38 10M42 40C42 26 40 16 38 10" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round"/><circle cx="21" cy="44" r="11" fill="#e11d48" stroke="#fecdd3" stroke-width="2"/><circle cx="43" cy="45" r="10" fill="#be123c" stroke="#fecdd3" stroke-width="2"/></svg>' },
+    { id:"wld", name:"WILD",    w:6,  p3:5.0,  p4:20.0, p5:80.0,  svg:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="13" fill="#452b05" stroke="#f5a623" stroke-width="3.5"/><polygon points="32,11 37,24 51,25 40,34 44,48 32,40 20,48 24,34 13,25 27,24" fill="#fde047"/><text x="32" y="57" text-anchor="middle" font-size="10" font-weight="900" fill="#fde047" font-family="system-ui,sans-serif">WILD</text></svg>' },
+    { id:"sct", name:"SCATTER", w:5,  p3:0,    p4:0,    p5:0,     svg:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="#4c1d95" stroke="#e879f9" stroke-width="3.5"/><circle cx="32" cy="32" r="15" fill="#a855f7"/><text x="32" y="36" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">FS</text></svg>' }
+  ];
+  var TOTAL_W = 0; SYMS.forEach(function(s){ TOTAL_W += s.w; });
+  var PAYLINES = [
+    [1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],
+    [0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,1,1,0],
+    [2,1,1,1,2],[1,0,1,2,1],[1,2,1,0,1],[0,1,0,1,0],[2,1,2,1,2],
+    [0,0,1,0,0],[2,2,1,2,2],[0,2,0,2,0],[2,0,2,0,2],[1,1,0,1,1]
+  ];
+  function symById(id){ for (var i = 0; i < SYMS.length; i++) if (SYMS[i].id === id) return SYMS[i]; return SYMS[0]; }
+  function randSym(){
+    var r = Math.random() * TOTAL_W, acc = 0;
+    for (var i = 0; i < SYMS.length; i++){ acc += SYMS[i].w; if (r <= acc) return SYMS[i]; }
+    return SYMS[5];
+  }
+
+  var st = {
+    spinning:false, turbo:false, autoLeft:0, autoInf:false,
+    freeSpins:0, fsBet:0, fsWin:0, showPT:false, grid:[]
+  };
+  for (var c = 0; c < 5; c++){ st.grid[c] = []; for (var r = 0; r < 3; r++) st.grid[c][r] = randSym(); }
+
+  function evalGrid(g){
+    var wins = [], winCells = {}, scatCells = [], mult = 0, sCount = 0;
+    for (var c = 0; c < 5; c++){
+      for (var r = 0; r < 3; r++){
+        if (g[c][r].id === "sct"){ sCount++; scatCells.push(c + "," + r); }
+      }
+    }
+    var rtpScale = (Math.max(85, Math.min(99, Number(DB.settings.rtp) || 98)) / 96);
+    PAYLINES.forEach(function(line, li){
+      var base = null;
+      for (var k = 0; k < 5; k++){
+        var sy = g[k][line[k]].id;
+        if (sy === "sct") break;
+        if (sy !== "wld"){ base = sy; break; }
+      }
+      if (!base) base = "wld";
+      var cnt = 0;
+      for (var k2 = 0; k2 < 5; k2++){
+        var s2 = g[k2][line[k2]].id;
+        if (s2 === base || s2 === "wld") cnt++; else break;
+      }
+      if (cnt >= 3){
+        var def = symById(base);
+        var pay = (cnt === 5 ? def.p5 : cnt === 4 ? def.p4 : def.p3) * rtpScale;
+        if (pay > 0){
+          mult += pay;
+          wins.push("L" + (li + 1) + ": " + cnt + "x " + def.name + " (" + pay.toFixed(2) + "x)");
+          for (var w = 0; w < cnt; w++) winCells[w + "," + line[w]] = true;
+        }
+      }
+    });
+    return { mult: Math.round(mult * 100) / 100, wins: wins, winCells: winCells, sCount: sCount, scatCells: scatCells };
+  }
+
+  function buildGridHTML(winCells, scatCells, spinningCol){
+    var out = "";
+    for (var c = 0; c < 5; c++){
+      out += '<div class="slot-col">';
+      for (var r = 0; r < 3; r++){
+        var key = c + "," + r, cls = "slot-cell";
+        if (spinningCol >= 0 && c >= spinningCol) cls += " spin";
+        else {
+          if (winCells && winCells[key]) cls += " win";
+          if (scatCells && scatCells.indexOf(key) >= 0) cls += " scatter-hit";
+        }
+        out += '<div class="' + cls + '">' + st.grid[c][r].svg + '</div>';
+      }
+      out += '</div>';
+    }
+    return out;
+  }
+
+  function updateBanner(){
+    var bn = $("#slBanner"); if (!bn) return;
+    if (st.freeSpins > 0){
+      bn.className = "slots-banner fs";
+      bn.innerHTML = '<span>&#9733; FREE SPINS: <b>' + st.freeSpins + ' LEFT</b> (2&times; MULT)</span><span class="mono">Bonus Win: ' + fmt(st.fsWin) + ' F</span>';
+    } else {
+      bn.className = "slots-banner";
+      bn.innerHTML = '<span>20 PAYLINES &bull; WILD &bull; 3+ FS = 10 FREE SPINS</span><span class="mono">RTP ' + (DB.settings.rtp || 98) + '%</span>';
+    }
+  }
+
+  function doSpin(){
+    if (st.spinning) return;
+    var isFS = st.freeSpins > 0;
+    var bet = isFS ? st.fsBet : placeBet("slots", $("#gBet").value);
+    if (!isFS && !bet){ st.autoLeft = 0; st.autoInf = false; syncSpinBtns(); return; }
+    if (isFS) st.freeSpins--;
+    st.spinning = true; syncSpinBtns(); updateBanner();
+    $("#slMsg").className = "slot-win-bar"; $("#slMsg").textContent = isFS ? "Free Spin (2x multiplier)..." : "Spinning reels...";
+
+    var targetGrid = [];
+    var force = isFS ? "fair" : consumeForce();
+    var attempts = 0;
+    do {
+      targetGrid = [];
+      for (var c = 0; c < 5; c++){ targetGrid[c] = []; for (var r = 0; r < 3; r++) targetGrid[c][r] = randSym(); }
+      var testRes = evalGrid(targetGrid);
+      attempts++;
+      if (force === "win" && testRes.mult > 0) break;
+      if (force === "loss" && testRes.mult === 0 && testRes.sCount < 3) break;
+      if (force === "fair") break;
+    } while (attempts < 40);
+
+    var spinIv = setInterval(function(){
+      if (!$("#slGrid")){ clearInterval(spinIv); return; }
+      for (var c = 0; c < 5; c++) for (var r = 0; r < 3; r++) st.grid[c][r] = randSym();
+      $("#slGrid").innerHTML = buildGridHTML({}, [], 0);
+      playSFX("spin");
+    }, st.turbo ? 65 : 90);
+
+    var stopDelay = st.turbo ? 160 : 500;
+    var colStep = st.turbo ? 55 : 130;
+    for (var col = 0; col < 5; col++){
+      (function(ci){
+        setTimeout(function(){
+          if (!$("#slGrid")) return;
+          for (var rr = 0; rr < 3; rr++) st.grid[ci][rr] = targetGrid[ci][rr];
+          playSFX("stop");
+          if (ci === 4){
+            clearInterval(spinIv);
+            var res = evalGrid(st.grid);
+            var fsMult = isFS ? 2 : 1;
+            var totalM = Math.round(res.mult * fsMult * 100) / 100;
+            $("#slGrid").innerHTML = buildGridHTML(res.winCells, res.sCount >= 3 ? res.scatCells : [], -1);
+
+            if (res.sCount >= 3){
+              var bonusSpins = 10;
+              if (st.freeSpins === 0 && !isFS){ st.fsBet = bet; st.fsWin = 0; }
+              st.freeSpins += bonusSpins;
+              playSFX("bigwin");
+              toast("3+ Scatters! +" + bonusSpins + " FREE SPINS (2x)!", "ok");
+            }
+
+            if (isFS){
+              var spinPayout = Math.round(bet * totalM * 100) / 100;
+              if (spinPayout > 0){
+                var u = curUser(); if (u){ u.coins = Math.round((u.coins + spinPayout) * 100) / 100; st.fsWin += spinPayout; addTx(u.id, "bonus", "Slots Free Spin Win", spinPayout); saveDB(); renderTop(); }
+                playSFX(totalM >= 5 ? "bigwin" : "win");
+                $("#slMsg").className = "slot-win-bar " + (totalM >= 5 ? "big" : "ok");
+                $("#slMsg").textContent = "FREE SPIN WIN +" + fmt(spinPayout) + " F (" + totalM.toFixed(2) + "x)! " + (res.wins[0] || "");
+              } else {
+                $("#slMsg").textContent = "No hit on this free spin — " + st.freeSpins + " left";
+              }
+              if (st.freeSpins === 0){
+                var totWin = st.fsWin;
+                if (totWin > 0) toast("Free Spins ended! Total won: +" + fmt(totWin) + " F", "ok");
+                st.fsWin = 0;
+              }
+            } else {
+              settleBet("slots", bet, totalM);
+              if (totalM >= 5){ playSFX("bigwin"); $("#slMsg").className = "slot-win-bar big"; $("#slMsg").textContent = "BIG WIN +" + fmt(bet * totalM) + " F (" + totalM.toFixed(2) + "x)! " + res.wins.slice(0, 2).join(" • "); }
+              else if (totalM > 0){ playSFX("win"); $("#slMsg").className = "slot-win-bar ok"; $("#slMsg").textContent = "WIN +" + fmt(bet * totalM) + " F (" + totalM.toFixed(2) + "x) • " + res.wins[0]; }
+              else { playSFX("lose"); $("#slMsg").textContent = "No win — spin again!"; }
+            }
+            st.spinning = false;
+            updateBanner();
+            syncSpinBtns();
+
+            var keepAuto = (st.freeSpins > 0) || st.autoInf || (st.autoLeft > 0);
+            if (keepAuto && $("#slGrid")){
+              if (!st.freeSpins && !st.autoInf && st.autoLeft > 0) st.autoLeft--;
+              setTimeout(function(){ if ($("#slGrid") && !st.spinning && (st.freeSpins > 0 || st.autoInf || st.autoLeft > 0)) doSpin(); }, st.turbo ? 240 : 620);
+            }
+          } else {
+            $("#slGrid").innerHTML = buildGridHTML({}, [], ci + 1);
+          }
+        }, stopDelay + ci * colStep);
+      })(col);
+    }
+  }
+
+  function syncSpinBtns(){
+    var sp = $("#slSpinBtn"), ab = $("#slAutoBtn"), tb = $("#slTurboBtn");
+    if (sp){
+      sp.disabled = st.spinning;
+      sp.textContent = st.freeSpins > 0 ? ("FREE SPIN (" + st.freeSpins + ")") : (st.spinning ? "Spinning..." : "SPIN");
+      sp.className = st.freeSpins > 0 ? "btn gold spin-main" : "btn spin-main";
+    }
+    if (ab){
+      var on = st.autoInf || st.autoLeft > 0;
+      ab.textContent = on ? ("Stop Auto" + (st.autoInf ? "" : " (" + st.autoLeft + ")")) : "Auto";
+      ab.className = on ? "btn red sm" : "btn sec sm";
+    }
+    if (tb){
+      tb.className = st.turbo ? "btn blue sm" : "btn outline sm";
+      tb.textContent = st.turbo ? "Turbo: ON" : "Turbo";
+    }
+  }
+
+  var ptHTML = '<div class="paytable-grid">' + SYMS.map(function(s){
+    var info = s.id === "sct" ? "3+ = 10 Free Spins (2&times;)" : ("3: " + s.p3 + "x &bull; 4: " + s.p4 + "x &bull; 5: " + s.p5 + "x");
+    return '<div class="pt-item">' + s.svg + '<div><b>' + s.name + '</b><div style="color:var(--muted)">' + info + '</div></div></div>';
+  }).join("") + '</div>';
+
+  openSheet("Slots 5×3",
+    '<div class="slots-machine">' +
+      '<div class="slots-banner" id="slBanner"></div>' +
+      '<div class="slots-grid" id="slGrid">' + buildGridHTML({}, [], -1) + '</div>' +
+      '<div class="slot-win-bar" id="slMsg">Match 3–5 symbols left to right across 20 paylines!</div>' +
+    '</div>' +
+    '<div class="card">' +
+      betControls(25) +
+      '<div class="slots-ctrl-row">' +
+        '<button type="button" class="btn spin-main" id="slSpinBtn">SPIN</button>' +
+        '<button type="button" class="btn outline sm" id="slTurboBtn">Turbo</button>' +
+        '<button type="button" class="btn sec sm" id="slAutoBtn">Auto</button>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap">' +
+        '<select id="slAutoCnt" style="background:var(--bg-deep);border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:12px;font-weight:700">' +
+          '<option value="10">Auto: 10 Spins</option><option value="25">Auto: 25 Spins</option><option value="50">Auto: 50 Spins</option><option value="inf">Auto: Until Stop</option>' +
+        '</select>' +
+        '<button type="button" class="btn outline sm" id="slPtBtn">Paytable</button>' +
+      '</div>' +
+      '<div id="slPtBox" hidden>' + ptHTML + '</div>' +
+    '</div>',
+    { wide:true, fair:true, onClose:function(){ st.autoLeft = 0; st.autoInf = false; } }
+  );
+  wireBetBtns($("#shBody")); updateBanner(); syncSpinBtns();
+  $("#slSpinBtn").onclick = doSpin;
+  $("#slTurboBtn").onclick = function(){ st.turbo = !st.turbo; playSFX("click"); syncSpinBtns(); };
+  $("#slAutoBtn").onclick = function(){
+    if (st.autoInf || st.autoLeft > 0){ st.autoInf = false; st.autoLeft = 0; syncSpinBtns(); return; }
+    var v = $("#slAutoCnt").value;
+    if (v === "inf") st.autoInf = true; else st.autoLeft = Number(v) || 10;
+    syncSpinBtns(); if (!st.spinning) doSpin();
+  };
+  $("#slPtBtn").onclick = function(){ st.showPT = !st.showPT; $("#slPtBox").hidden = !st.showPT; };
+}
+
+function launchGame(id){
+  var g = findGame(id); if (!g) return;
+  if (!DB.settings.enabledGames[id]){ toast(g.name + " is currently under maintenance", "err"); return; }
+  playSFX("click");
+  setPresenceGame("Playing " + g.name);
+  if (id === "mines") gameMines();
+  else if (id === "crash") gameCrash();
+  else if (id === "slots") gameSlots();
+  else if (id === "dice") gameDice();
+  else if (id === "limbo") gameLimbo();
+  else if (id === "coinflip") gameCoinFlip();
+  else if (id === "plinko") gamePlinko();
+  else if (id === "tower") gameTower();
+  else if (id === "hilo") gameHiLo();
+  else if (id === "quiz") gameQuiz();
+}
+
+function gameMines(){
+  var st = { on:false, bet:0, m:3, mines:[], open:[] };
+  function mult(k, m){
+    var x = (DB.settings.rtp || 98) / 100;
+    for (var i = 0; i < k; i++) x *= (25 - i) / (25 - m - i);
+    return x;
+  }
+  openSheet("Mines",
+    '<div class="card">' + betControls(50) +
+      '<span class="lbl" style="margin-top:12px">Mines count</span>' +
+      '<div class="seg" id="mCnt">' + [1,3,5,10,15,20].map(function(n){ return '<button type="button" data-m="' + n + '" class="' + (n===3?"active":"") + '">' + n + '</button>'; }).join("") + '</div>' +
+      '<button type="button" class="btn" style="margin-top:14px" id="mGo">Bet</button></div>' +
+    '<div class="card"><div class="two keep2"><div><span class="lbl">Next gem</span><b class="mono" id="mNext">-</b></div>' +
+      '<div style="text-align:right"><span class="lbl">Cashout value</span><b class="mono pos" id="mCur">-</b></div></div>' +
+      '<div class="mines-grid" id="mGrid"></div></div>',
+    { onClose:function(){ if (st.on){ settleBet("mines", st.bet, 0); st.on = false; toast("Round closed — bet forfeited"); } } }
+  );
+  wireBetBtns($("#shBody"));
+  function draw(){
+    var over = !st.on && st.mines.length > 0;
+    $("#mGrid").innerHTML = Array.apply(null, Array(25)).map(function(_, i){
+      var isO = st.open.indexOf(i) > -1, isM = st.mines.indexOf(i) > -1;
+      var cls = "m-cell" + (isO ? " gem" : "") + (over && isM ? " mine" : "") + (over && !isO && !isM ? " dim" : "");
+      return '<button type="button" class="' + cls + '" data-i="' + i + '" ' + (st.on && !isO ? "" : "disabled") + '>' + (isO ? GEM_SVG : (over && isM ? BOMB_SVG : (over ? GEM_SVG : ""))) + '</button>';
+    }).join("");
+    var k = st.open.length;
+    $("#mNext").textContent = st.on ? mult(k + 1, st.m).toFixed(2) + "x" : "-";
+    $("#mCur").textContent = (st.on && k) ? fmt(st.bet * mult(k, st.m)) + " F" : "-";
+    var go = $("#mGo");
+    go.textContent = st.on ? (k ? "Cashout " + fmt(st.bet * mult(k, st.m)) + " F" : "Pick a tile") : "Bet";
+    go.className = "btn" + (st.on ? " gold" : "");
+    go.disabled = st.on && !k;
+    $("#gBet").disabled = st.on;
+  }
+  $("#mCnt").onclick = function(e){
+    if (st.on) return;
+    var b = e.target.closest("[data-m]"); if (!b) return;
+    st.m = Number(b.dataset.m);
+    $$("#mCnt button").forEach(function(x){ x.classList.toggle("active", x === b); });
+  };
+  $("#mGo").onclick = function(){
+    if (!st.on){
+      var b = placeBet("mines", $("#gBet").value); if (!b) return;
+      st.bet = b; st.on = true; st.open = []; st.mines = [];
+      while (st.mines.length < st.m){ var r = rnd(25); if (st.mines.indexOf(r) < 0) st.mines.push(r); }
+      draw();
+    } else if (st.open.length){
+      var mm = mult(st.open.length, st.m); st.on = false;
+      settleBet("mines", st.bet, mm); toast("Cashed out +" + fmt(st.bet * mm - st.bet) + " F!", "ok"); draw();
+    }
+  };
+  $("#mGrid").onclick = function(e){
+    var c = e.target.closest("[data-i]"); if (!c || !st.on) return;
+    var idx = Number(c.dataset.i);
+    if (st.open.length === 0){
+      var force = consumeForce();
+      if (force === "win" && st.mines.indexOf(idx) > -1){
+        for (var q = 0; q < 25; q++) if (st.mines.indexOf(q) < 0 && q !== idx){ st.mines[st.mines.indexOf(idx)] = q; break; }
+      } else if (force === "loss" && st.mines.indexOf(idx) < 0){ st.mines[0] = idx; }
+    }
+    if (st.mines.indexOf(idx) > -1){
+      st.on = false; settleBet("mines", st.bet, 0); toast("Boom! Hit a mine (-" + fmt(st.bet) + " F)", "err"); draw();
+    } else {
+      st.open.push(idx);
+      if (st.open.length >= 25 - st.m){
+        var mm = mult(st.open.length, st.m); st.on = false;
+        settleBet("mines", st.bet, mm); toast("Board cleared! +" + fmt(st.bet * mm - st.bet) + " F", "ok");
+      }
+      draw();
+    }
+  };
+  draw();
+}
+
+function gameDice(){
+  var over = false, target = 50;
+  openSheet("Dice",
+    '<div class="card"><div class="big-num" id="dRoll">50.00</div><div class="big-sub" id="dRes">Set target and roll</div>' +
+      '<div class="dice-track"><div class="dice-winz" id="dWinz"></div><div class="dice-mk" id="dMk" style="left:50%"></div></div>' +
+      '<input type="range" id="dSlider" min="2" max="98" value="50">' +
+      '<div class="two keep2" style="margin-top:12px"><div><span class="lbl">Multiplier</span><b class="mono" id="dMult">1.96x</b></div>' +
+      '<div style="text-align:right"><span class="lbl">Win chance</span><b class="mono" id="dChance">50.00%</b></div></div></div>' +
+    '<div class="card"><div class="seg" id="dSide" style="margin-bottom:12px">' +
+      '<button type="button" data-o="0" class="active">Roll Under</button><button type="button" data-o="1">Roll Over</button></div>' +
+      betControls(50) + '<button type="button" class="btn" style="margin-top:14px" id="dGo">Roll Dice</button></div>'
+  );
+  wireBetBtns($("#shBody"));
+  function calc(){
+    var ch = over ? (100 - target) : target;
+    var mu = (DB.settings.rtp || 98) / ch;
+    $("#dChance").textContent = ch.toFixed(2) + "%";
+    $("#dMult").textContent = mu.toFixed(2) + "x";
+    $("#dWinz").style.left = (over ? target : 0) + "%";
+    $("#dWinz").style.width = ch + "%";
+    return mu;
+  }
+  $("#dSlider").oninput = function(){ target = Number(this.value); calc(); };
+  $("#dSide").onclick = function(e){
+    var b = e.target.closest("[data-o]"); if (!b) return;
+    over = b.dataset.o === "1";
+    $$("#dSide button").forEach(function(x){ x.classList.toggle("active", x === b); });
+    calc();
+  };
+  $("#dGo").onclick = function(){
+    var mu = calc(), bet = placeBet("dice", $("#gBet").value); if (!bet) return;
+    var force = consumeForce(), r = Math.floor(Math.random() * 10000) / 100;
+    if (force === "win") r = over ? Math.min(99.99, target + 0.5 + Math.random() * (99 - target)) : Math.max(0.01, Math.random() * (target - 0.5));
+    if (force === "loss") r = over ? Math.max(0.01, Math.random() * target) : Math.min(99.99, target + Math.random() * (99.5 - target));
+    var won = over ? (r > target) : (r < target);
+    $("#dMk").style.left = r + "%";
+    $("#dRoll").textContent = r.toFixed(2);
+    $("#dRes").textContent = won ? "Won +" + fmt(bet * mu - bet) + " F" : "Lost -" + fmt(bet) + " F";
+    $("#dRes").className = "big-sub " + (won ? "pos" : "neg");
+    settleBet("dice", bet, won ? mu : 0);
+  };
+  calc();
+}
+
+function gameLimbo(){
+  var busy = false;
+  openSheet("Limbo",
+    '<div class="card"><div class="big-num" id="lmVal">1.00x</div><div class="big-sub" id="lmRes">Choose target multiplier &amp; launch</div></div>' +
+    '<div class="card">' + betControls(50) +
+      '<div class="field" style="margin-top:12px"><label for="lmTgt">Target multiplier (1.01x – 1000x)</label><input id="lmTgt" type="number" step="0.01" min="1.01" max="1000" value="2.00"></div>' +
+      '<div class="two keep2"><div><span class="lbl">Win chance</span><b class="mono" id="lmCh">49.00%</b></div>' +
+      '<div style="text-align:right"><span class="lbl">Profit on win</span><b class="mono pos" id="lmProf">50 F</b></div></div>' +
+      '<button type="button" class="btn" style="margin-top:14px" id="lmGo">Launch</button></div>'
+  );
+  wireBetBtns($("#shBody"));
+  function info(){
+    var t = Math.max(1.01, Math.min(1000, Number($("#lmTgt").value) || 2));
+    var b = Number($("#gBet").value) || 0;
+    $("#lmCh").textContent = Math.min(99, (DB.settings.rtp || 98) / t).toFixed(2) + "%";
+    $("#lmProf").textContent = fmt(b * t - b) + " F";
+    return t;
+  }
+  $("#lmTgt").oninput = info; $("#gBet").oninput = info;
+  $("#lmGo").onclick = function(){
+    if (busy) return;
+    var t = info(), bet = placeBet("limbo", $("#gBet").value); if (!bet) return;
+    busy = true; $("#lmGo").disabled = true;
+    var force = consumeForce(), u = Math.random() || 0.0001;
+    var r = Math.max(1.00, Math.floor(((DB.settings.rtp || 98) / (u * 100)) * 100) / 100);
+    if (force === "win") r = Math.round((t + 0.15 + Math.random() * 2.5) * 100) / 100;
+    if (force === "loss") r = Math.max(1.00, Math.round((Math.random() * (t - 0.02)) * 100) / 100);
+    var dispTarget = Math.min(r, 999.99), t0 = Date.now(), dur = 580;
+    function step(){
+      var el = $("#lmVal"); if (!el){ busy = false; return; }
+      var p = Math.min(1, (Date.now() - t0) / dur);
+      el.textContent = (1 + (dispTarget - 1) * (1 - Math.pow(1 - p, 3))).toFixed(2) + "x";
+      if (p < 1) requestAnimationFrame(step);
+      else {
+        busy = false;
+        var go = $("#lmGo"); if (go) go.disabled = false;
+        var won = r >= t;
+        el.textContent = r.toFixed(2) + "x";
+        el.style.color = won ? "var(--green)" : "var(--red)";
+        var rs = $("#lmRes");
+        if (rs){ rs.textContent = won ? "Hit " + t.toFixed(2) + "x! Won +" + fmt(bet * t - bet) + " F" : "Crashed at " + r.toFixed(2) + "x (-" + fmt(bet) + " F)"; rs.className = "big-sub " + (won ? "pos" : "neg"); }
+        settleBet("limbo", bet, won ? t : 0);
+      }
+    }
+    $("#lmVal").style.color = "#fff";
+    requestAnimationFrame(step);
+  };
+  info();
+}
+
+function gameCoinFlip(){
+  var pick = "H", busy = false;
+  var mult = Math.round(((DB.settings.rtp || 98) / 100) * 200) / 100;
+  openSheet("Coin Flip",
+    '<div class="card"><div class="coin3d-wrap"><div class="coin3d" id="cfCoin">F</div></div><div class="big-sub" id="cfRes">Pick Heads or Tails</div></div>' +
+    '<div class="card"><div class="seg" id="cfSide" style="margin-bottom:12px">' +
+      '<button type="button" data-s="H" class="active">Heads (Gold)</button><button type="button" data-s="T">Tails (Blue)</button></div>' +
+      betControls(50) + '<div class="two keep2" style="margin-top:12px"><div><span class="lbl">Payout</span><b class="mono">' + mult.toFixed(2) + 'x</b></div>' +
+      '<div style="text-align:right"><span class="lbl">Win chance</span><b class="mono">50%</b></div></div>' +
+      '<button type="button" class="btn" style="margin-top:14px" id="cfGo">Flip Coin</button></div>'
+  );
+  wireBetBtns($("#shBody"));
+  $("#cfSide").onclick = function(e){
+    var b = e.target.closest("[data-s]"); if (!b) return;
+    pick = b.dataset.s;
+    $$("#cfSide button").forEach(function(x){ x.classList.toggle("active", x === b); });
+  };
+  $("#cfGo").onclick = function(){
+    if (busy) return;
+    var bet = placeBet("coinflip", $("#gBet").value); if (!bet) return;
+    busy = true; $("#cfGo").disabled = true;
+    var force = consumeForce(), res = Math.random() < 0.5 ? "H" : "T";
+    if (force === "win") res = pick;
+    if (force === "loss") res = pick === "H" ? "T" : "H";
+    var c = $("#cfCoin"); c.classList.remove("spin"); void c.offsetWidth; c.classList.add("spin");
+    setTimeout(function(){
+      busy = false;
+      var cc = $("#cfCoin"); if (!cc) return;
+      cc.className = "coin3d" + (res === "T" ? " tails" : ""); cc.textContent = res;
+      var won = res === pick;
+      var go = $("#cfGo"); if (go) go.disabled = false;
+      var rs = $("#cfRes");
+      if (rs){ rs.textContent = "It's " + (res === "H" ? "Heads" : "Tails") + " — " + (won ? "Won +" + fmt(bet * mult - bet) + " F" : "Lost -" + fmt(bet) + " F"); rs.className = "big-sub " + (won ? "pos" : "neg"); }
+      settleBet("coinflip", bet, won ? mult : 0);
+    }, 800);
+  };
+}
+
+function gamePlinko(){
+  var PLINKO_MULTS = {
+    8: { low:[5.6,2.1,1.1,1,0.5,1,1.1,2.1,5.6], medium:[13,3,1.3,0.7,0.4,0.7,1.3,3,13], high:[29,4,1.5,0.3,0.2,0.3,1.5,4,29] },
+    12:{ low:[10,3,1.6,1.4,1.1,1,0.5,1,1.1,1.4,1.6,3,10], medium:[33,11,4,2,1.1,0.6,0.3,0.6,1.1,2,4,11,33], high:[170,24,8.1,2,0.7,0.2,0.2,0.2,0.7,2,8.1,24,170] }
+  };
+  var rows = 8, risk = "medium", balls = [], raf = null;
+  openSheet("Plinko",
+    '<div class="card"><div class="plinko-wrap"><canvas id="plinkoCv" width="420" height="330"></canvas></div>' +
+      '<div class="big-sub" id="pkRes" style="margin-top:8px">Drop a ball to win up to 170x</div></div>' +
+    '<div class="card"><div class="two keep2" style="margin-bottom:12px">' +
+      '<div><span class="lbl">Risk</span><div class="seg" id="pkRisk"><button type="button" data-r="low">Low</button><button type="button" data-r="medium" class="active">Med</button><button type="button" data-r="high">High</button></div></div>' +
+      '<div><span class="lbl">Rows</span><div class="seg" id="pkRows"><button type="button" data-rw="8" class="active">8</button><button type="button" data-rw="12">12</button></div></div></div>' +
+      betControls(25) + '<button type="button" class="btn" style="margin-top:14px" id="pkGo">Drop Ball</button></div>',
+    { onClose:function(){ if (raf) cancelAnimationFrame(raf); } }
+  );
+  wireBetBtns($("#shBody"));
+  var cv = $("#plinkoCv"), ctx = cv.getContext("2d");
+  function geom(){
+    var W = cv.width, H = cv.height, topY = 28, botY = H - 46;
+    return { W:W, H:H, topY:topY, botY:botY, stepY:(botY - topY) / rows, stepX:Math.min(40, (W - 44) / (rows + 1)) };
+  }
+  function drawFrame(){
+    if (!$("#plinkoCv")){ raf = null; return; }
+    var g = geom(); ctx.clearRect(0, 0, g.W, g.H);
+    for (var r = 0; r < rows; r++){
+      var cnt = r + 3, x0 = (g.W - (cnt - 1) * g.stepX) / 2, y = g.topY + r * g.stepY;
+      for (var c = 0; c < cnt; c++){
+        ctx.beginPath(); ctx.arc(x0 + c * g.stepX, y, rows === 8 ? 4 : 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#e2e8f0"; ctx.fill();
+      }
+    }
+    var mults = PLINKO_MULTS[rows][risk], bw = g.stepX - 4, sx = (g.W - mults.length * g.stepX) / 2 + 2;
+    ctx.font = "bold " + (rows === 8 ? "10" : "9") + "px system-ui,sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (var i = 0; i < mults.length; i++){
+      var m = mults[i], bx = sx + i * g.stepX, by = g.botY + 10;
+      ctx.fillStyle = m >= 10 ? "#ff4d5e" : m >= 2 ? "#f58220" : m >= 1 ? "#f5c518" : "#3a5568";
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(bx, by, bw, 26, 5); else ctx.rect(bx, by, bw, 26);
+      ctx.fill();
+      ctx.fillStyle = m >= 1 ? "#111827" : "#ffffff";
+      ctx.fillText(m + "x", bx + bw / 2, by + 13);
+    }
+    var now = Date.now(), keep = [];
+    for (var j = 0; j < balls.length; j++){
+      var bl = balls[j], el = (now - bl.t0) / bl.stepDur;
+      if (el >= rows){
+        settleBet("plinko", bl.bet, bl.mult);
+        var pr = $("#pkRes");
+        if (pr){ var prof = bl.bet * bl.mult - bl.bet; pr.textContent = "Landed in " + bl.mult + "x (" + (prof >= 0 ? "+" : "") + fmt(prof) + " F)"; pr.className = "big-sub " + (prof >= 0 ? "pos" : "neg"); }
+        continue;
+      }
+      var seg = Math.floor(el), f = el - seg, p0 = bl.pts[seg], p1 = bl.pts[seg + 1];
+      ctx.beginPath();
+      ctx.arc(p0.x + (p1.x - p0.x) * f, p0.y + (p1.y - p0.y) * f - Math.sin(f * Math.PI) * 9, rows === 8 ? 6.5 : 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#00e701"; ctx.fill();
+      keep.push(bl);
+    }
+    balls = keep;
+    raf = requestAnimationFrame(drawFrame);
+  }
+  function pickBucket(mults){
+    var force = consumeForce();
+    if (force === "win") return Math.random() < 0.5 ? 0 : mults.length - 1;
+    if (force === "loss") return Math.floor(mults.length / 2);
+    var idx = 0; for (var r = 0; r < rows; r++) if (Math.random() < 0.5) idx++;
+    return idx;
+  }
+  $("#pkRisk").onclick = function(e){
+    if (balls.length) return toast("Wait for the ball to land first");
+    var b = e.target.closest("[data-r]"); if (!b) return;
+    risk = b.dataset.r; $$("#pkRisk button").forEach(function(x){ x.classList.toggle("active", x === b); });
+  };
+  $("#pkRows").onclick = function(e){
+    if (balls.length) return toast("Wait for the ball to land first");
+    var b = e.target.closest("[data-rw]"); if (!b) return;
+    rows = Number(b.dataset.rw); $$("#pkRows button").forEach(function(x){ x.classList.toggle("active", x === b); });
+  };
+  $("#pkGo").onclick = function(){
+    var bet = placeBet("plinko", $("#gBet").value); if (!bet) return;
+    var mults = PLINKO_MULTS[rows][risk], bucket = pickBucket(mults), dirs = [];
+    for (var i = 0; i < rows; i++) dirs.push(i < bucket ? 1 : -1);
+    dirs = shuffle(dirs);
+    var g = geom(), pts = [{ x:g.W / 2, y:g.topY - 12 }], cx = g.W / 2;
+    for (var s = 0; s < rows; s++){ cx += dirs[s] * (g.stepX / 2); pts.push({ x:cx, y:g.topY + (s + 1) * g.stepY }); }
+    balls.push({ pts:pts, bet:bet, mult:mults[bucket], t0:Date.now(), stepDur:rows === 8 ? 110 : 82 });
+  };
+  drawFrame();
+}
+
+function gameTower(){
+  var diff = "medium", LEVELS = 8, st = { on:false, bet:0, lv:0, bombs:[], picks:[] };
+  function cfg(){ return diff === "easy" ? { cols:4, safe:3 } : diff === "hard" ? { cols:2, safe:1 } : { cols:3, safe:2 }; }
+  function mult(lv){ var c = cfg(); return ((DB.settings.rtp || 98) / 100) * Math.pow(c.cols / c.safe, lv); }
+  openSheet("Tower",
+    '<div class="card"><div class="seg" id="twDiff" style="margin-bottom:12px">' +
+      '<button type="button" data-d="easy">Easy</button><button type="button" data-d="medium" class="active">Medium</button><button type="button" data-d="hard">Hard</button></div>' +
+      betControls(50) + '<button type="button" class="btn" style="margin-top:14px" id="twGo">Start Climb</button></div>' +
+    '<div class="card"><div class="two keep2"><div><span class="lbl">Level</span><b class="mono" id="twLv">0 / 8</b></div>' +
+      '<div style="text-align:right"><span class="lbl">Cashout</span><b class="mono pos" id="twCash">-</b></div></div>' +
+      '<div class="tower-board" id="twBoard"></div></div>',
+    { onClose:function(){ if (st.on){ settleBet("tower", st.bet, 0); st.on = false; toast("Tower closed — bet forfeited"); } } }
+  );
+  wireBetBtns($("#shBody"));
+  function draw(){
+    var c = cfg(), over = !st.on && st.bombs.length > 0, h = "";
+    for (var lv = 0; lv < LEVELS; lv++){
+      h += '<div class="tw-row" style="grid-template-columns:repeat(' + c.cols + ',1fr)">';
+      for (var col = 0; col < c.cols; col++){
+        var active = st.on && lv === st.lv, picked = st.picks[lv] === col, isBomb = st.bombs[lv] === col, cls = "tw-cell", txt = "";
+        if (picked && !isBomb){ cls += " safe"; txt = "\uD83D\uDC8E"; }
+        else if (over && isBomb){ cls += " boom"; txt = "\uD83D\uDCA3"; }
+        else if (active){ cls += " cur"; txt = mult(lv + 1).toFixed(2) + "x"; }
+        else if (lv < st.lv || over) cls += " dim";
+        h += '<button type="button" class="' + cls + '" data-lv="' + lv + '" data-col="' + col + '" ' + (active ? "" : "disabled") + '>' + txt + '</button>';
+      }
+      h += '</div>';
+    }
+    $("#twBoard").innerHTML = h;
+    $("#twLv").textContent = st.lv + " / " + LEVELS;
+    $("#twCash").textContent = (st.on && st.lv > 0) ? fmt(st.bet * mult(st.lv)) + " F" : "-";
+    var go = $("#twGo");
+    go.textContent = st.on ? (st.lv > 0 ? "Cashout " + fmt(st.bet * mult(st.lv)) + " F" : "Pick level 1") : "Start Climb";
+    go.className = "btn" + (st.on ? " gold" : "");
+    go.disabled = st.on && st.lv === 0;
+    $("#gBet").disabled = st.on;
+  }
+  $("#twDiff").onclick = function(e){
+    if (st.on) return;
+    var b = e.target.closest("[data-d]"); if (!b) return;
+    diff = b.dataset.d; st.bombs = []; st.picks = [];
+    $$("#twDiff button").forEach(function(x){ x.classList.toggle("active", x === b); });
+    draw();
+  };
+  $("#twGo").onclick = function(){
+    if (!st.on){
+      var b = placeBet("tower", $("#gBet").value); if (!b) return;
+      var c = cfg(); st.bet = b; st.on = true; st.lv = 0; st.picks = []; st.bombs = [];
+      for (var i = 0; i < LEVELS; i++) st.bombs.push(rnd(c.cols));
+      draw();
+    } else if (st.lv > 0){
+      var mm = mult(st.lv); st.on = false;
+      settleBet("tower", st.bet, mm); toast("Cashed out +" + fmt(st.bet * mm - st.bet) + " F!", "ok"); draw();
+    }
+  };
+  $("#twBoard").onclick = function(e){
+    var cell = e.target.closest("[data-col]"); if (!cell || !st.on) return;
+    var lv = Number(cell.dataset.lv), col = Number(cell.dataset.col); if (lv !== st.lv) return;
+    var c = cfg();
+    if (lv === 0){
+      var force = consumeForce();
+      if (force === "win" && st.bombs[0] === col) st.bombs[0] = (col + 1) % c.cols;
+      else if (force === "loss") st.bombs[0] = col;
+    }
+    st.picks[lv] = col;
+    if (st.bombs[lv] === col){
+      st.on = false; settleBet("tower", st.bet, 0); toast("Hit a trap! -" + fmt(st.bet) + " F", "err"); draw();
+    } else {
+      st.lv++;
+      if (st.lv >= LEVELS){ var mm = mult(LEVELS); st.on = false; settleBet("tower", st.bet, mm); toast("Top reached! +" + fmt(st.bet * mm - st.bet) + " F!", "ok"); }
+      draw();
+    }
+  };
+  draw();
+}
+
+function gameHiLo(){
+  var RANKS = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+  var SUITS = [{s:"\u2660",red:false},{s:"\u2663",red:false},{s:"\u2665",red:true},{s:"\u2666",red:true}];
+  function drawCard(){ return { val: rnd(13) + 1, suit: SUITS[rnd(4)] }; }
+  function cardHTML(c){
+    var rk = RANKS[c.val - 1];
+    return '<div class="play-card' + (c.suit.red ? " red" : "") + '"><div class="rk">' + rk + '</div><div class="st">' + c.suit.s + '</div><div class="rk-b">' + rk + '</div></div>';
+  }
+  var st = { on:false, bet:0, card:drawCard(), mult:1, steps:0, skipsLeft:3 };
+  function odds(val){
+    var rtp = (DB.settings.rtp || 98) / 100;
+    return {
+      hi: Math.max(1.04, Math.round((rtp * 13 / Math.max(1, 14 - val)) * 100) / 100),
+      lo: Math.max(1.04, Math.round((rtp * 13 / Math.max(1, val)) * 100) / 100)
+    };
+  }
+  openSheet("Hi-Lo",
+    '<div class="card"><div class="hilo-stage" id="hlStage"></div><div class="big-sub" id="hlRes">Start round &amp; guess Higher or Lower</div>' +
+      '<div class="two keep2" style="margin-top:8px"><div><span class="lbl">Multiplier</span><b class="mono" id="hlMult">1.00x</b></div>' +
+      '<div style="text-align:right"><span class="lbl">Cashout</span><b class="mono pos" id="hlCash">-</b></div></div></div>' +
+    '<div class="card">' + betControls(50) +
+      '<div class="two keep2" style="margin-top:12px"><button type="button" class="btn blue" id="hlHi" disabled>Higher / Same</button><button type="button" class="btn red" id="hlLo" disabled>Lower / Same</button></div>' +
+      '<div class="two keep2" style="margin-top:8px"><button type="button" class="btn sec" id="hlSkip" disabled>Skip (3 left)</button><button type="button" class="btn" id="hlGo">Start Game</button></div></div>',
+    { onClose:function(){
+        if (st.on){
+          if (st.steps > 0) settleBet("hilo", st.bet, st.mult);
+          else refundUnplayedBet(st.bet);
+          st.on = false;
+        }
+      }
+    }
+  );
+  wireBetBtns($("#shBody"));
+  function draw(){
+    $("#hlStage").innerHTML = cardHTML(st.card);
+    $("#hlMult").textContent = st.mult.toFixed(2) + "x";
+    $("#hlCash").textContent = (st.on && st.steps > 0) ? fmt(st.bet * st.mult) + " F" : "-";
+    var o = odds(st.card.val);
+    $("#hlHi").textContent = "Higher / Same (" + o.hi.toFixed(2) + "x)";
+    $("#hlLo").textContent = "Lower / Same (" + o.lo.toFixed(2) + "x)";
+    $("#hlHi").disabled = !st.on; $("#hlLo").disabled = !st.on;
+    $("#hlSkip").textContent = "Skip (" + st.skipsLeft + " left)";
+    $("#hlSkip").disabled = !st.on || st.skipsLeft <= 0;
+    var go = $("#hlGo");
+    go.textContent = st.on ? (st.steps > 0 ? "Cashout " + fmt(st.bet * st.mult) + " F" : "Cancel Bet") : "Start Game";
+    go.className = "btn" + (st.on ? " gold" : "");
+    $("#gBet").disabled = st.on;
+  }
+  function guess(dir){
+    if (!st.on) return;
+    var cur = st.card.val, o = odds(cur), next = drawCard(), force = consumeForce();
+    if (force === "win") next.val = dir === "hi" ? Math.min(13, cur + rnd(14 - cur)) : Math.max(1, 1 + rnd(cur));
+    if (force === "loss"){
+      if (dir === "hi" && cur > 1) next.val = 1 + rnd(cur - 1);
+      else if (dir === "lo" && cur < 13) next.val = cur + 1 + rnd(13 - cur);
+    }
+    var won = dir === "hi" ? (next.val >= cur) : (next.val <= cur);
+    st.card = next;
+    if (won){
+      st.steps++; st.mult = Math.round(st.mult * (dir === "hi" ? o.hi : o.lo) * 100) / 100;
+      $("#hlRes").textContent = "Nice! Multiplier now " + st.mult.toFixed(2) + "x"; $("#hlRes").className = "big-sub pos";
+    } else {
+      st.on = false;
+      $("#hlRes").textContent = "Wrong guess! Drew " + RANKS[next.val - 1] + " (-" + fmt(st.bet) + " F)"; $("#hlRes").className = "big-sub neg";
+      settleBet("hilo", st.bet, 0);
+    }
+    draw();
+  }
+  $("#hlHi").onclick = function(){ guess("hi"); };
+  $("#hlLo").onclick = function(){ guess("lo"); };
+  $("#hlSkip").onclick = function(){
+    if (!st.on || st.skipsLeft <= 0) return;
+    st.skipsLeft--; st.card = drawCard(); draw();
+  };
+  $("#hlGo").onclick = function(){
+    if (!st.on){
+      var b = placeBet("hilo", $("#gBet").value); if (!b) return;
+      st.bet = b; st.on = true; st.mult = 1; st.steps = 0; st.skipsLeft = 3; st.card = drawCard();
+      $("#hlRes").textContent = "Pick Higher or Lower!"; $("#hlRes").className = "big-sub"; draw();
+    } else if (st.steps === 0){
+      /* Refund cleanly without fake loss or free XP */
+      st.on = false; refundUnplayedBet(st.bet);
+      $("#hlRes").textContent = "Round cancelled — bet refunded"; $("#hlRes").className = "big-sub";
+      toast("Bet refunded"); draw();
+    } else {
+      var mm = st.mult; st.on = false;
+      settleBet("hilo", st.bet, mm); toast("Cashed out +" + fmt(st.bet * mm - st.bet) + " F!", "ok"); draw();
+    }
+  };
+  draw();
+}
+
+var QUIZ_QS = [
+  ["Which country won the 2011 ICC Cricket World Cup?", ["Sri Lanka","India","Australia","Pakistan"], 1],
+  ["How many players from one team are on the field at a time?", ["9","10","11","12"], 2],
+  ["Who was the first batter to score 100 international centuries?", ["Virat Kohli","Ricky Ponting","Sachin Tendulkar","Brian Lara"], 2],
+  ["In which year was the first IPL season played?", ["2005","2008","2010","2012"], 1],
+  ["Who captained India to the 2007 T20 World Cup title?", ["MS Dhoni","Rahul Dravid","Sourav Ganguly","Anil Kumble"], 0],
+  ["Which stadium in Ahmedabad is the largest cricket stadium by capacity?", ["Wankhede","Eden Gardens","Narendra Modi Stadium","Chinnaswamy"], 2],
+  ["Who won the 2024 ICC Men's T20 World Cup?", ["South Africa","England","India","Australia"], 2],
+  ["What is the length of a standard cricket pitch between the stumps?", ["18 yards","20 yards","22 yards","24 yards"], 2],
+  ["Which Indian bowler took 10 wickets in a single Test innings against Pakistan in 1999?", ["Zaheer Khan","Harbhajan Singh","Anil Kumble","Ravichandran Ashwin"], 2],
+  ["Who hit six sixes in an over in the 2007 T20 World Cup?", ["Yuvraj Singh","Rohit Sharma","Virender Sehwag","MS Dhoni"], 0]
+];
+function gameQuiz(){
+  var qs = shuffle(QUIZ_QS), i = 0, score = 0, locked = false;
+  openSheet("Cricket Quiz", '<div id="qzBody"></div>');
+  function show(){
+    if (i >= qs.length){
+      var u = curUser(), rewardReady = u && (Date.now() - (u.quizAt || 0) >= QUIZ_COOLDOWN_MS);
+      var earn = rewardReady ? score * 50 : 0;
+      if (u && rewardReady && earn > 0){
+        u.coins += earn; u.xp += score * 25; u.quizAt = Date.now();
+        addTx(u.id, "bonus", "Cricket Quiz (" + score + "/" + qs.length + ")", earn);
+        saveDB(); renderTop();
+      }
+      var nextHrs = u && !rewardReady ? Math.ceil((QUIZ_COOLDOWN_MS - (Date.now() - (u.quizAt || 0))) / 3600000) : 0;
+      $("#qzBody").innerHTML =
+        '<div class="card"><div class="big-num">' + score + '/' + qs.length + '</div>' +
+        '<div class="big-sub ' + (earn > 0 ? "pos" : "") + '">' +
+          (earn > 0 ? "Earned +" + fmt(earn) + " free Flip Coins!" : rewardReady ? "No coins earned this run." : "Practice mode — next coin reward in ~" + nextHrs + "h") +
+        '</div><button type="button" class="btn gold" id="qzAgain">Play Again</button></div>';
+      $("#qzAgain").onclick = function(){ qs = shuffle(QUIZ_QS); i = 0; score = 0; show(); };
+      return;
+    }
+    var q = qs[i];
+    $("#qzBody").innerHTML =
+      '<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span class="lbl">Question ' + (i+1) + ' of ' + qs.length + '</span><span class="lbl pos">Score: ' + score + '</span></div>' +
+      '<div class="bar" style="margin-bottom:14px"><i style="width:' + ((i / qs.length) * 100) + '%"></i></div>' +
+      '<h3 style="margin:0 0 10px;font-size:18px;line-height:1.3">' + esc(q[0]) + '</h3>' +
+      q[1].map(function(o, k){ return '<button type="button" class="quiz-opt" data-k="' + k + '">' + esc(o) + '</button>'; }).join("") + '</div>';
+    locked = false;
+  }
+  $("#qzBody").onclick = function(e){
+    var b = e.target.closest(".quiz-opt"); if (!b || locked) return;
+    locked = true;
+    var k = Number(b.dataset.k), ans = qs[i][2];
+    b.classList.add(k === ans ? "ok" : "bad");
+    if (k !== ans) $$(".quiz-opt", $("#qzBody"))[ans].classList.add("ok"); else score++;
+    setTimeout(function(){ i++; show(); }, 700);
+  };
+  show();
+}
+
+/* ---------- WALLET / VAULT / VIP ---------- */
+function sheetWallet(tabInit){
+  var tab = tabInit || "wallet";
+  function draw(){
+    var u = curUser(); if (!u) return;
+    var ready = Date.now() - (u.bonusAt || 0) >= 86400000;
+    var waitHrs = ready ? 0 : Math.ceil((86400000 - (Date.now() - u.bonusAt)) / 3600000);
+    var totalBal = (u.coins || 0) + (u.vault || 0);
+    var t = getTier(u.xp);
+    var html = '<div class="tabs" id="wTabs">' +
+      '<button type="button" data-wt="wallet" class="' + (tab==="wallet"?"active":"") + '">Wallet</button>' +
+      '<button type="button" data-wt="vault" class="' + (tab==="vault"?"active":"") + '">Vault</button>' +
+      '<button type="button" data-wt="vip" class="' + (tab==="vip"?"active":"") + '">VIP Rewards</button></div>';
+    if (tab === "wallet"){
+      html += '<div class="card"><span class="lbl">Available Flip Coins</span>' +
+        '<div class="big-num" style="text-align:left;padding:6px 0">' + fmt(u.coins) + ' <span style="font-size:20px;color:var(--gold)">F</span></div>' +
+        '<p class="note" style="margin:0">Free virtual currency for entertainment only. Cannot be bought or withdrawn.</p></div>' +
+        '<div class="card"><span class="lbl">Free Coin Bonuses</span>' +
+        '<button type="button" class="btn gold" id="claimDaily" ' + (ready ? "" : "disabled") + '>' + (ready ? "Claim 500 Daily Flip Coins" : "Daily Bonus Ready in ~" + waitHrs + "h") + '</button>' +
+        (totalBal < 100 ? '<button type="button" class="btn sec" id="refillBtn" style="margin-top:10px">Free Refill to 1,000 Coins</button>' : '<p class="note">Refill unlocks only when Wallet + Vault total is below 100 F.</p>') +
+        '</div>';
+    } else if (tab === "vault"){
+      html += '<div class="card"><div class="two keep2"><div><span class="lbl">Wallet</span><b class="mono" style="font-size:22px">' + fmt(u.coins) + ' F</b></div>' +
+        '<div style="text-align:right"><span class="lbl">Vault (Saved)</span><b class="mono pos" style="font-size:22px">' + fmt(u.vault) + ' F</b></div></div></div>' +
+        '<div class="card"><span class="lbl">Transfer coins</span><div class="inp-row"><input id="vAmt" type="number" inputmode="numeric" min="1" value="100">' +
+        '<button type="button" id="vDep">Deposit</button><button type="button" id="vWd">Withdraw</button></div>' +
+        '<p class="note">Store extra Flip Coins safely so you do not accidentally bet them.</p></div>';
+    } else {
+      html += '<div class="card"><span class="lbl">Current VIP Rank</span><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">' +
+        '<b style="font-size:26px;color:var(--gold)">' + t.name + '</b><span class="mono" style="color:var(--muted)">' + fmt(u.xp) + ' XP</span></div>' +
+        '<div class="bar"><i style="width:' + t.pct + '%"></i></div>' +
+        '<p class="note">' + (t.need ? fmt(t.need) + " XP needed for " + t.next : "Maximum VIP tier reached!") + ' (1 coin bet = 1 XP)</p></div>' +
+        '<div class="card"><span class="lbl">Tier Rewards</span>' +
+        TIERS.map(function(tr){
+          var unlocked = u.xp >= tr.xp, claimed = (u.claimedTiers || []).indexOf(tr.name) > -1;
+          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)">' +
+            '<div><b>' + tr.name + '</b><div style="font-size:12px;color:var(--muted)">' + fmt(tr.xp) + ' XP</div></div>' +
+            (tr.reward === 0 ? '<span class="tag gray">Starter</span>' : claimed ? '<span class="tag green">Claimed</span>' :
+             unlocked ? '<button type="button" class="btn gold sm" data-claim="' + tr.name + '">Claim +' + fmt(tr.reward) + '</button>' : '<span class="tag gray">Locked</span>') + '</div>';
+        }).join("") + '</div>';
+    }
+    openSheet("Wallet &amp; Rewards", html);
+    $("#wTabs").onclick = function(e){ var b = e.target.closest("[data-wt]"); if (b){ tab = b.dataset.wt; draw(); } };
+    var cd = $("#claimDaily");
+    if (cd) cd.onclick = function(){
+      u.coins += 500; u.bonusAt = Date.now(); addTx(u.id, "bonus", "Daily Flip Coins", 500);
+      saveDB(); renderTop(); toast("+500 Daily Coins claimed!", "ok"); draw();
+    };
+    var rf = $("#refillBtn");
+    if (rf) rf.onclick = function(){
+      if ((u.coins + u.vault) >= 100) return toast("Total balance must be below 100 F", "err");
+      var add = Math.round((1000 - u.coins) * 100) / 100; u.coins = 1000;
+      addTx(u.id, "bonus", "Low-balance refill", add);
+      saveDB(); renderTop(); toast("Refilled to 1,000 Coins!", "ok"); draw();
+    };
+    var vd = $("#vDep");
+    if (vd) vd.onclick = function(){
+      var a = Math.floor(Number($("#vAmt").value));
+      if (!(a >= 1) || a > u.coins) return toast("Not enough coins in Wallet", "err");
+      u.coins -= a; u.vault += a; addTx(u.id, "vault", "Moved to Vault", -a);
+      saveDB(); renderTop(); toast("Deposited to Vault", "ok"); draw();
+    };
+    var vw = $("#vWd");
+    if (vw) vw.onclick = function(){
+      var a = Math.floor(Number($("#vAmt").value));
+      if (!(a >= 1) || a > u.vault) return toast("Not enough coins in Vault", "err");
+      u.vault -= a; u.coins += a; addTx(u.id, "vault", "Withdrew from Vault", a);
+      saveDB(); renderTop(); toast("Moved to Wallet", "ok"); draw();
+    };
+    $$("[data-claim]", $("#shBody")).forEach(function(btn){
+      btn.onclick = function(){
+        var tr = TIERS.filter(function(x){ return x.name === btn.dataset.claim; })[0];
+        if (!tr || u.xp < tr.xp) return;
+        if (!u.claimedTiers) u.claimedTiers = [];
+        if (u.claimedTiers.indexOf(tr.name) > -1) return;
+        u.claimedTiers.push(tr.name); u.coins += tr.reward;
+        addTx(u.id, "bonus", tr.name + " VIP reward", tr.reward);
+        saveDB(); renderTop(); toast("+" + fmt(tr.reward) + " VIP bonus claimed!", "ok"); draw();
+      };
+    });
+  }
+  draw();
+}
+
+/* ---------- PROFILE ---------- */
+function sheetProfile(tabInit){
+  var tab = tabInit || "overview", resetArm = false;
+  function draw(){
+    var u = curUser(); if (!u) return;
+    var n = u.wins + u.losses, t = getTier(u.xp);
+    var head =
+      '<div class="prof-hero"><div class="prof-av">' + avatarHTML(u) + '</div>' +
+      '<div class="prof-info"><h3>' + esc(u.name) + (u.role === "admin" ? ' <span class="tag gold">Admin</span>' : '') + ' <span class="tag blue">' + t.name + '</span></h3>' +
+      '<div class="handle">@' + esc(u.username) + ' &bull; ' + esc(u.email) + '</div>' +
+      '<div class="bio">' + esc(u.bio || "No bio yet.") + '</div>' +
+      '<div style="font-size:11px;color:var(--dim);margin-top:4px">Joined ' + fmtDay(u.joinedAt) + '</div></div>' +
+      '<button type="button" class="btn red sm" id="profLogout">Sign Out</button></div>' +
+      '<div class="tabs" id="pTabs">' +
+        '<button type="button" data-pt="overview" class="' + (tab==="overview"?"active":"") + '">Stats</button>' +
+        '<button type="button" data-pt="edit" class="' + (tab==="edit"?"active":"") + '">Edit</button>' +
+        '<button type="button" data-pt="history" class="' + (tab==="history"?"active":"") + '">History</button>' +
+        '<button type="button" data-pt="security" class="' + (tab==="security"?"active":"") + '">Security</button></div>';
+    var body = "";
+    if (tab === "overview"){
+      body = '<div class="kpi-grid">' +
+        '<div class="kpi"><span class="lbl">Wallet</span><b style="color:var(--gold)">' + fmt(u.coins) + ' F</b></div>' +
+        '<div class="kpi"><span class="lbl">Vault</span><b>' + fmt(u.vault) + ' F</b></div>' +
+        '<div class="kpi"><span class="lbl">Total Plays</span><b>' + fmt(n) + '</b></div>' +
+        '<div class="kpi"><span class="lbl">Win Rate</span><b>' + (n ? (u.wins / n * 100).toFixed(1) : "0.0") + '%</b></div>' +
+        '<div class="kpi"><span class="lbl">Wins / Losses</span><b><span class="pos">' + u.wins + '</span> / <span class="neg">' + u.losses + '</span></b></div>' +
+        '<div class="kpi"><span class="lbl">Net Profit</span><b class="' + (u.profit>=0?"pos":"neg") + '">' + (u.profit>=0?"+":"") + fmt(u.profit) + ' F</b></div>' +
+        '<div class="kpi"><span class="lbl">Total Wagered</span><b>' + fmt(u.wagered) + ' F</b></div>' +
+        '<div class="kpi"><span class="lbl">Biggest Win</span><b class="pos">' + fmt(u.best) + ' F</b></div></div>' +
+        '<div class="card" style="margin-top:12px"><span class="lbl">Invite Friends</span>' +
+        '<div class="inp-row"><input id="refInp" readonly value="' + esc(window.location.origin + window.location.pathname + "?ref=" + (u.refCode || u.username)) + '"><button type="button" id="copyRef">Copy</button></div></div>';
+    } else if (tab === "edit"){
+      body = '<div class="card">' +
+        '<div class="field"><label>Profile photo (optional)</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+          '<label class="btn sec sm" style="cursor:pointer">Upload Photo<input type="file" id="photoFile" accept="image/*" hidden></label>' +
+          (u.photo ? '<button type="button" class="btn outline sm" id="rmPhoto">Remove Photo</button>' : '') + '</div></div>' +
+        '<div class="field"><label>Or pick emoji avatar</label><div class="av-grid" id="editAvGrid">' +
+          AVATARS.map(function(a){ return '<button type="button" class="av-pick' + (!u.photo && u.avatar === a ? " active" : "") + '" data-eav="' + esc(a) + '">' + a + '</button>'; }).join("") + '</div></div>' +
+        '<div class="field"><label for="eName">Display name</label><input id="eName" maxlength="24" value="' + esc(u.name) + '"></div>' +
+        '<div class="field"><label for="eUser">Username</label><input id="eUser" maxlength="16" value="' + esc(u.username) + '"></div>' +
+        '<div class="field"><label for="eBio">Bio</label><textarea id="eBio" maxlength="140">' + esc(u.bio || "") + '</textarea></div>' +
+        '<button type="button" class="btn" id="saveProf">Save Changes</button></div>';
+    } else if (tab === "history"){
+      var myTxs = DB.txs.filter(function(x){ return x.userId === u.id; }).slice(0, 50);
+      body = '<div class="card" style="padding:6px 12px">' + (myTxs.length ?
+        '<div class="table-wrap"><table class="tbl"><thead><tr><th>Activity</th><th>Date</th><th style="text-align:right">Amount</th></tr></thead><tbody>' +
+        myTxs.map(function(tx){
+          return '<tr><td><b>' + esc(tx.label) + '</b><div style="font-size:11px;color:var(--dim)">' + esc(tx.type) + '</div></td>' +
+            '<td style="color:var(--muted);white-space:nowrap">' + fmtDate(tx.ts) + '</td>' +
+            '<td style="text-align:right" class="mono ' + (tx.amt>=0?"pos":"neg") + '">' + (tx.amt>=0?"+":"") + fmt(tx.amt) + ' F</td></tr>';
+        }).join("") + '</tbody></table></div>' : '<div class="empty">No transactions yet.</div>') + '</div>';
+    } else {
+      body =
+        '<div class="card"><span class="lbl">Change Password</span>' +
+          '<div class="field"><label for="curPw">Current password</label><input id="curPw" type="password"></div>' +
+          '<div class="field"><label for="newPw">New password (min 6 chars)</label><input id="newPw" type="password"></div>' +
+          '<button type="button" class="btn blue" id="chgPwBtn">Update Password</button></div>' +
+        '<div class="card"><span class="lbl">Regenerate Recovery Code</span>' +
+          '<p class="note" style="margin:0 0 10px">Generate a new code if you lost your old Recovery Code (replaces previous code).</p>' +
+          '<button type="button" class="btn gold sm" id="regenRc">Generate New Code</button>' +
+          '<div id="newRcOut"></div></div>' +
+        '<div class="card"><span class="lbl">Danger Zone</span>' +
+          '<p class="note" style="margin:0 0 10px">Reset your personal stats (coins reset to 1,000 F).</p>' +
+          '<button type="button" class="btn ' + (resetArm ? "red" : "outline") + '" id="resetStatsBtn">' + (resetArm ? "Tap Again to Confirm Reset" : "Reset My Stats") + '</button></div>';
+    }
+    openSheet("My Profile", head + body);
+
+    $("#profLogout").onclick = function(){
+      playSFX("click");
+      if (CLOUD && fbAuth){ clearCloudListeners(); fbAuth.signOut().catch(function(){}); }
+      DB.session = null; try{ lsSet(STORE_KEY, JSON.stringify(DB)); }catch(e){}
+      lastAvatarSig = ""; closeSheet(); showAuth(""); toast("Signed out");
+    };
+    $("#pTabs").onclick = function(e){ var b = e.target.closest("[data-pt]"); if (b){ tab = b.dataset.pt; resetArm = false; draw(); } };
+    var cr = $("#copyRef");
+    if (cr) cr.onclick = function(){
+      var val = $("#refInp").value;
+      try{ navigator.clipboard.writeText(val).then(function(){ toast("Referral link copied!", "ok"); }, function(){ $("#refInp").select(); toast("Press Copy to save link"); }); }
+      catch(e){ $("#refInp").select(); toast("Press Copy to save link"); }
+    };
+    if ($("#editAvGrid")) $("#editAvGrid").onclick = function(e){
+      var b = e.target.closest("[data-eav]"); if (!b) return;
+      u.avatar = b.dataset.eav; u.photo = ""; saveDB(); renderTop(); draw();
+    };
+    var pf = $("#photoFile");
+    if (pf) pf.onchange = function(){
+      var file = this.files && this.files[0]; if (!file) return;
+      if (file.size > 4 * 1024 * 1024) return toast("Image too large (max 4 MB)", "err");
+      var rd = new FileReader();
+      rd.onload = function(){
+        var img = new Image();
+        img.onload = function(){
+          var cv = document.createElement("canvas"); cv.width = 128; cv.height = 128;
+          var cx = cv.getContext("2d"), sz = Math.min(img.width, img.height);
+          cx.drawImage(img, (img.width - sz)/2, (img.height - sz)/2, sz, sz, 0, 0, 128, 128);
+          u.photo = cv.toDataURL("image/jpeg", 0.78);
+          saveDB(); renderTop(); toast("Profile photo updated!", "ok"); draw();
+        };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(file);
+    };
+    var rm = $("#rmPhoto"); if (rm) rm.onclick = function(){ u.photo = ""; saveDB(); renderTop(); draw(); };
+    var sp = $("#saveProf");
+    if (sp) sp.onclick = function(){
+      var nm = $("#eName").value.trim(), un = $("#eUser").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, ""), bio = $("#eBio").value.trim();
+      if (nm.length < 2) return toast("Name too short", "err");
+      if (un.length < 3) return toast("Username min 3 chars", "err");
+      if (u.role !== "admin" && (un === "admin" || un === "flip_owner" || un === "administrator")) return toast("This username is reserved", "err");
+      for (var i = 0; i < DB.users.length; i++){
+        if (DB.users[i].id !== u.id && DB.users[i].username.toLowerCase() === un) return toast("Username already taken", "err");
+      }
+      u.name = nm; u.username = un; u.bio = bio; saveDB(); renderTop(); toast("Profile saved!", "ok"); draw();
+    };
+    var cpw = $("#chgPwBtn");
+    if (cpw) cpw.onclick = function(){
+      var curp = $("#curPw").value, np = $("#newPw").value;
+      if (np.length < 6) return toast("New password min 6 chars", "err");
+      if (CLOUD && fbAuth && fbAuth.currentUser){
+        var cred = firebase.auth.EmailAuthProvider.credential(fbAuth.currentUser.email, curp);
+        fbAuth.currentUser.reauthenticateWithCredential(cred).then(function(){
+          return fbAuth.currentUser.updatePassword(np);
+        }).then(function(){
+          toast("Password updated in Firebase!", "ok"); $("#curPw").value = ""; $("#newPw").value = "";
+        }).catch(function(err){ toast(err.message || "Current password is wrong", "err"); });
+        return;
+      }
+      if (u.pass !== hashSecret(curp)) return toast("Current password is wrong", "err");
+      u.pass = hashSecret(np); saveDB(); toast("Password updated!", "ok");
+      $("#curPw").value = ""; $("#newPw").value = "";
+    };
+    var rg = $("#regenRc");
+    if (rg) rg.onclick = function(){
+      var code = genCode("RC-", 8);
+      u.recHash = hashSecret(code.toUpperCase()); saveDB();
+      $("#newRcOut").innerHTML = '<div class="rc-box"><span class="lbl">Save This New Code</span><b>' + esc(code) + '</b></div>';
+      toast("New Recovery Code generated!", "ok");
+    };
+    var rs = $("#resetStatsBtn");
+    if (rs) rs.onclick = function(){
+      if (!resetArm){ resetArm = true; draw(); return; }
+      u.coins = 1000; u.vault = 0; u.xp = 0; u.wins = 0; u.losses = 0;
+      u.wagered = 0; u.profit = 0; u.best = 0; u.streak = 0; u.claimedTiers = ["Bronze"];
+      addTx(u.id, "bonus", "Stats reset to starter balance", 1000);
+      resetArm = false; saveDB(); renderTop(); toast("Stats reset!", "ok"); draw();
+    };
+  }
+  draw();
+}
+
+/* ---------- NOTIFICATIONS ---------- */
+function sheetBell(){
+  var u = curUser();
+  if (u && DB.announcements[0]){ u.readAnn = DB.announcements[0].id; saveDB(); renderTop(); }
+  openSheet("Notifications", '<div class="card" style="padding:2px 14px">' +
+    (DB.announcements.length ? DB.announcements.map(function(a){
+      return '<div class="notif-item"><b>' + esc(a.title) + ' <span class="tag ' + (a.type==="warning"?"red":a.type==="promo"?"gold":"blue") + '">' + esc(a.type) + '</span></b><p>' + esc(a.msg) + '</p><small>' + fmtDate(a.ts) + '</small></div>';
+    }).join("") : '<div class="empty">No notifications right now.</div>') + '</div>');
+}
+
+/* ---------- ADMIN PANEL ---------- */
+function sheetAdmin(tabInit){
+  function isAdmNow(){ var c = curUser(); return c && c.role === "admin" && !c.banned; }
+  if (!isAdmNow()){ toast("Admin access required", "err"); return; }
+  var tab = tabInit || "overview", uQuery = "", bFilter = "all", bQuery = "", delArmed = null;
+
+  function exportCSV(){
+    var cols = ["id","username","gameName","bet","mult","payout","profit","status","date"];
+    var lines = [cols.join(",")];
+    DB.bets.forEach(function(b){
+      var row = [b.id, b.username, b.gameName, b.bet, b.mult, b.payout, b.profit, b.status, fmtDate(b.ts)];
+      lines.push(row.map(function(x){ return '"' + String(x == null ? "" : x).replace(/"/g,'""') + '"'; }).join(","));
+    });
+    var blob = new Blob([lines.join("\n")], { type:"text/csv;charset=utf-8;" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "flip-bets-export.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    toast("CSV downloaded!", "ok");
+  }
+
+  function filterBetRows(){
+    var q = (bQuery || "").trim().toLowerCase();
+    $$("table.tbl tbody tr", $("#shBody")).forEach(function(tr){
+      tr.hidden = q ? (tr.textContent || "").toLowerCase().indexOf(q) < 0 : false;
+    });
+  }
+
+  function reverseBetEffect(betObj, newStatus){
+    var u = findUser(betObj.userId);
+    if (betObj.status !== "won" && betObj.status !== "lost") return;
+    if (u){
+      /* Reverse exact net profit:
+         - Lost bet (profit = -bet): subtracting profit ADDS bet back!
+         - Won bet (profit = payout - bet): subtracting profit REMOVES profit and leaves original stake! */
+      u.coins = Math.max(0, Math.round((u.coins - betObj.profit) * 100) / 100);
+      u.profit = Math.round((u.profit - betObj.profit) * 100) / 100;
+      u.wagered = Math.max(0, u.wagered - betObj.bet);
+      if (betObj.status === "won") u.wins = Math.max(0, u.wins - 1);
+      else u.losses = Math.max(0, u.losses - 1);
+      addTx(u.id, newStatus === "refunded" ? "refund" : "admin",
+        "Admin " + newStatus + " " + betObj.gameName + " bet", -betObj.profit);
+    }
+    betObj.status = newStatus;
+  }
+
+  function draw(){
+    if (!isAdmNow()){ closeSheet(); return; }
+    var me = curUser(), totalCoins = 0, bannedCnt = 0, housePL = 0, refundCnt = 0;
+    DB.users.forEach(function(x){ totalCoins += (x.coins || 0) + (x.vault || 0); if (x.banned) bannedCnt++; });
+    DB.bets.forEach(function(b){ if (b.status === "won" || b.status === "lost") housePL -= b.profit; if (b.status === "refunded") refundCnt++; });
+
+    var onlineList = [];
+    if (CLOUD){
+      Object.keys(fbPresenceMap).forEach(function(k){ if (fbPresenceMap[k]) onlineList.push(fbPresenceMap[k]); });
+      onlineList.sort(function(a,b){ return (b.lastSeen||0) - (a.lastSeen||0); });
+    } else if (me){
+      onlineList.push({ uid:me.id, name:me.name, username:me.username, avatar:me.avatar, currentGame:fbCurGame, device:deviceLabel(), lastSeen:Date.now() });
+    }
+    var nav = '<div class="tabs scroll" id="admTabs">' +
+      '<button type="button" data-atab="overview" class="' + (tab==="overview"?"active":"") + '">Overview</button>' +
+      '<button type="button" data-atab="live" class="' + (tab==="live"?"active":"") + '">Live Users (' + onlineList.length + ')</button>' +
+      '<button type="button" data-atab="users" class="' + (tab==="users"?"active":"") + '">Users &amp; Money</button>' +
+      '<button type="button" data-atab="bets" class="' + (tab==="bets"?"active":"") + '">Bets</button>' +
+      '<button type="button" data-atab="rules" class="' + (tab==="rules"?"active":"") + '">Game Rules</button>' +
+      '<button type="button" data-atab="ann" class="' + (tab==="ann"?"active":"") + '">Broadcast</button></div>';
+    var body = "";
+    if (tab === "overview"){
+      body = '<div class="kpi-grid">' +
+        '<div class="kpi"><span class="lbl">Online Now</span><b class="pos">' + onlineList.length + '</b></div>' +
+        '<div class="kpi"><span class="lbl">Total Users</span><b>' + DB.users.length + '</b></div>' +
+        '<div class="kpi"><span class="lbl">Suspended</span><b class="neg">' + bannedCnt + '</b></div>' +
+        '<div class="kpi"><span class="lbl">Coins in Play</span><b style="color:var(--gold)">' + fmt(totalCoins) + ' F</b></div>' +
+        '<div class="kpi"><span class="lbl">Total Bets</span><b>' + DB.bets.length + '</b></div>' +
+        '<div class="kpi"><span class="lbl">House Net P&amp;L</span><b class="' + (housePL>=0?"pos":"neg") + '">' + (housePL>=0?"+":"") + fmt(housePL) + ' F</b></div>' +
+        '<div class="kpi"><span class="lbl">Refunded Bets</span><b>' + refundCnt + '</b></div></div>' +
+        '<div class="card" style="margin-top:12px"><span class="lbl">Quick Admin Controls</span><div style="display:flex;flex-wrap:wrap;gap:8px">' +
+          '<button type="button" class="btn gold sm" id="qBonusAll">+500 Coins to All Users</button>' +
+          '<button type="button" class="btn blue sm" id="qExportCsv">Export Bets CSV</button>' +
+          '<span class="tag blue" style="padding:8px 12px">RTP: ' + DB.settings.rtp + '% &bull; Next: ' + esc(DB.settings.forceNext) + '</span></div></div>';
+    } else if (tab === "live"){
+      body = '<div class="card" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">' +
+        '<div><b style="font-size:16px"><span class="live-dot" style="display:inline-block;margin-right:7px"></span>' + onlineList.length + ' Active Players Right Now</b>' +
+        '<div style="font-size:12px;color:var(--muted);margin-top:2px">' + (CLOUD ? "Synced live from Firebase Realtime Database." : "Local Demo Mode — paste firebaseConfig in index.html to see live users from all phones!") + '</div></div>' +
+        '<span class="mode-pill ' + (CLOUD?"cloud":"demo") + '">' + (CLOUD?"Live Cloud":"Local Demo") + '</span></div>' +
+        '<div class="card" id="admLiveBody">' +
+        (onlineList.length ? onlineList.map(function(p){
+          return '<div class="live-row">' +
+            '<div class="uav">' + esc(p.avatar || "\uD83D\uDE0E") + '</div>' +
+            '<div style="flex:1;min-width:130px"><b>' + esc(p.name || "Player") + '</b> <span style="color:var(--dim);font-size:12px">@' + esc(p.username || "user") + '</span>' +
+            '<div style="font-size:11px;color:var(--dim)">' + esc(p.device || "Web") + ' &bull; ' + timeAgo(p.lastSeen) + '</div></div>' +
+            '<span class="live-game-pill"><span class="live-dot"></span>' + esc(p.currentGame || "Lobby") + '</span>' +
+            (p.uid !== me.id ? '<button type="button" class="btn outline sm" data-lban="' + esc(p.uid) + '">Ban</button>' : '<span class="tag gold">You</span>') +
+          '</div>';
+        }).join("") : '<div class="empty">No active players right now.</div>') + '</div>';
+    } else if (tab === "users"){
+      body = '<div class="card"><span class="lbl">Create New User</span><div class="three">' +
+        '<input id="cuName" placeholder="Name" style="background:var(--bg-deep);border:1px solid var(--line);border-radius:8px;padding:9px">' +
+        '<input id="cuEmail" placeholder="email@example.com" style="background:var(--bg-deep);border:1px solid var(--line);border-radius:8px;padding:9px">' +
+        '<input id="cuPass" placeholder="Password (6+)" style="background:var(--bg-deep);border:1px solid var(--line);border-radius:8px;padding:9px"></div>' +
+        '<div class="two keep2" style="margin-top:8px"><input id="cuBal" type="number" value="1000" min="0" placeholder="Starting coins" style="background:var(--bg-deep);border:1px solid var(--line);border-radius:8px;padding:9px">' +
+        '<button type="button" class="btn sm" style="width:100%" id="cuAddBtn">+ Create User</button></div></div>' +
+        '<div class="card"><div class="field" style="margin-bottom:12px"><input id="uSearch" placeholder="Search users..." value="' + esc(uQuery) + '"></div>' +
+        DB.users.map(function(u){
+          var isMe = u.id === me.id, armed = delArmed === u.id;
+          return '<div class="adm-user" data-uid="' + u.id + '">' +
+            '<div class="adm-user-top"><div class="uav">' + avatarHTML(u) + '</div>' +
+            '<div style="flex:1;min-width:130px"><b>' + esc(u.name) + '</b> <span style="color:var(--dim);font-size:12px">@' + esc(u.username) + '</span><div style="font-size:12px;color:var(--muted)">' + esc(u.email) + '</div></div>' +
+            '<div style="text-align:right"><b class="mono" style="color:var(--gold)">' + fmt(u.coins) + ' F</b><div style="font-size:11px;color:var(--dim)">Vault: ' + fmt(u.vault) + ' &bull; XP: ' + fmt(u.xp) + '</div></div>' +
+            '<span class="tag ' + (u.banned?"red":u.role==="admin"?"gold":"green") + '">' + (u.banned?"Banned":u.role==="admin"?"Admin":"Active") + '</span></div>' +
+            '<div class="adm-money"><input type="number" class="m-inp" value="1000" min="0" placeholder="Amount">' +
+              '<button type="button" class="btn sm" data-act="add">+ Add</button>' +
+              '<button type="button" class="btn red sm" data-act="sub">- Deduct</button>' +
+              '<button type="button" class="btn blue sm" data-act="set">Set</button>' +
+              '<button type="button" class="btn gold sm" data-act="xp">+5k XP</button></div>' +
+            '<div class="adm-actions">' +
+              (isMe ? '<span class="note" style="margin:0">Active admin account</span>' :
+                '<button type="button" class="btn outline sm" data-act="ban">' + (u.banned?"Unban":"Ban") + '</button>' +
+                '<button type="button" class="btn outline sm" data-act="role">' + (u.role==="admin"?"Remove Admin":"Make Admin") + '</button>' +
+                '<button type="button" class="btn outline sm" data-act="pw">Reset Pass</button>' +
+                '<button type="button" class="btn red sm" data-act="del">' + (armed?"Confirm Delete":"Delete") + '</button>') +
+            '</div></div>';
+        }).join("") + '</div>';
+    } else if (tab === "bets"){
+      var bList = DB.bets.filter(function(b){ return bFilter === "all" || b.status === bFilter; });
+      body = '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
+        '<input id="bSearch" placeholder="Filter by user or game..." value="' + esc(bQuery) + '" style="flex:1;min-width:150px;background:var(--bg-deep);border:1px solid var(--line);border-radius:8px;padding:9px">' +
+        '<select id="bStatus" style="background:var(--bg-deep);border:1px solid var(--line);border-radius:8px;padding:9px">' +
+          ["all","won","lost","refunded","voided"].map(function(s){ return '<option value="' + s + '"' + (bFilter===s?" selected":"") + '>' + s.toUpperCase() + '</option>'; }).join("") + '</select>' +
+        '<button type="button" class="btn blue sm" id="bExport">Export CSV</button></div>' +
+        (bList.length ? '<div class="table-wrap"><table class="tbl"><thead><tr><th>Player</th><th>Game</th><th>Bet</th><th>P&amp;L</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+          bList.slice(0, 80).map(function(b){
+            var tc = b.status==="won"?"green":b.status==="lost"?"red":b.status==="refunded"?"gold":"gray";
+            var canAct = b.status === "won" || b.status === "lost";
+            return '<tr><td><b>@' + esc(b.username) + '</b><div style="font-size:10px;color:var(--dim)">' + fmtDate(b.ts) + '</div></td>' +
+              '<td>' + esc(b.gameName) + ' <span style="color:var(--dim);font-size:11px">' + b.mult.toFixed(2) + 'x</span></td>' +
+              '<td class="mono">' + fmt(b.bet) + '</td><td class="mono ' + (b.profit>=0?"pos":"neg") + '">' + (b.profit>=0?"+":"") + fmt(b.profit) + '</td>' +
+              '<td><span class="tag ' + tc + '">' + esc(b.status) + '</span></td>' +
+              '<td style="white-space:nowrap">' + (canAct ?
+                '<button type="button" class="btn gold sm" data-bref="' + b.id + '" style="margin-right:4px">Refund</button>' +
+                '<button type="button" class="btn outline sm" data-bvoid="' + b.id + '">Void</button>' : '-') + '</td></tr>';
+          }).join("") + '</tbody></table></div>' : '<div class="empty">No matching bets found yet.</div>') + '</div>';
+    } else if (tab === "rules"){
+      body = '<div class="card"><span class="lbl">Global Betting &amp; Odds Controls</span>' +
+        '<div class="two"><div class="field"><label for="rMin">Min Bet (Coins)</label><input id="rMin" type="number" min="1" value="' + DB.settings.minBet + '"></div>' +
+        '<div class="field"><label for="rMax">Max Bet (Coins)</label><input id="rMax" type="number" min="10" value="' + DB.settings.maxBet + '"></div></div>' +
+        '<div class="field"><label for="rRtp">House RTP % (<b id="rtpLbl">' + DB.settings.rtp + '%</b>)</label><input id="rRtp" type="range" min="85" max="99" value="' + DB.settings.rtp + '"></div>' +
+        '<div class="field"><label for="rForce">Next Round Outcome Override (once, then resets to Fair)</label><select id="rForce">' +
+          '<option value="fair"' + (DB.settings.forceNext==="fair"?" selected":"") + '>Fair Random (Default)</option>' +
+          '<option value="win"' + (DB.settings.forceNext==="win"?" selected":"") + '>Force Next Round Win</option>' +
+          '<option value="loss"' + (DB.settings.forceNext==="loss"?" selected":"") + '>Force Next Round Loss</option></select></div>' +
+        '<button type="button" class="btn" id="saveRules">Save Game Rules</button></div>' +
+        '<div class="card"><span class="lbl">Enable / Maintenance Switch per Game</span>' +
+        GAMES.map(function(g){
+          var en = !!DB.settings.enabledGames[g.id];
+          return '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)">' +
+            '<div><b>' + esc(g.name) + '</b><div style="font-size:12px;color:var(--muted)">' + esc(g.desc) + '</div></div>' +
+            '<label class="tgl"><input type="checkbox" data-tg="' + g.id + '"' + (en?" checked":"") + '><span></span></label></div>';
+        }).join("") + '</div>';
+    } else {
+      body = '<div class="card"><span class="lbl">Send Live Announcement to All Users</span>' +
+        '<div class="field"><label for="anTitle">Title</label><input id="anTitle" maxlength="80" placeholder="e.g. Weekend Bonus!"></div>' +
+        '<div class="field"><label for="anMsg">Message</label><textarea id="anMsg" maxlength="240" placeholder="Write announcement text..."></textarea></div>' +
+        '<div class="field"><label for="anType">Style</label><select id="anType"><option value="info">Info (Blue)</option><option value="promo">Promo (Gold)</option><option value="warning">Warning (Red)</option></select></div>' +
+        '<div class="two keep2"><button type="button" class="btn" id="sendAnn">Publish Banner</button><button type="button" class="btn outline" id="clrAnn">Clear All</button></div></div>';
+    }
+
+    openSheet("\uD83D\uDC51 Admin Panel", nav + body, { wide:true });
+    renderLiveRefresh = function(){ if (tab === "live" && !$("#sheet").hidden) draw(); };
+    $$("[data-lban]", $("#shBody")).forEach(function(b){
+      b.onclick = function(){
+        if (!isAdmNow()) return;
+        var tgt = findUser(b.dataset.lban); if (!tgt) return;
+        tgt.banned = true; cloudPushUser(tgt); saveDB(); toast("User banned!", "ok"); draw();
+      };
+    });
+    $("#admTabs").onclick = function(e){ var b = e.target.closest("[data-atab]"); if (b){ tab = b.dataset.atab; delArmed = null; draw(); } };
+    if ($("#qBonusAll")) $("#qBonusAll").onclick = function(){
+      if (!isAdmNow()) return;
+      DB.users.forEach(function(u){ u.coins += 500; addTx(u.id, "admin", "Admin global bonus", 500); cloudPushUser(u); });
+      saveDB(); renderTop(); toast("+500 Coins sent to all users!", "ok"); draw();
+    };
+    if ($("#qExportCsv")) $("#qExportCsv").onclick = exportCSV;
+    if ($("#bExport")) $("#bExport").onclick = exportCSV;
+    if ($("#cuAddBtn")) $("#cuAddBtn").onclick = function(){
+      if (!isAdmNow()) return;
+      var nm = $("#cuName").value.trim(), em = $("#cuEmail").value.trim().toLowerCase(), pw = $("#cuPass").value;
+      var bal = Math.max(0, Math.floor(Number($("#cuBal").value) || 0));
+      if (nm.length < 2 || !validEmail(em) || pw.length < 6) return toast("Enter valid name, email & 6+ password", "err");
+      if (CLOUD && typeof firebase !== "undefined"){
+        if (!fbSecApp) fbSecApp = firebase.initializeApp(FIREBASE_CONFIG, "flipSec_" + Date.now());
+        fbSecApp.auth().createUserWithEmailAndPassword(em, pw).then(function(res){
+          var nuid = res.user.uid;
+          var un2 = em.split("@")[0].replace(/[^a-z0-9_]/g, "") + (10 + rnd(89));
+          var nu2 = { id:nuid, name:nm, username:un2, email:em, role:"user", banned:false, avatar:AVATARS[rnd(AVATARS.length)], photo:"", bio:"Player on Flip", coins:bal, vault:0, xp:0, wins:0, losses:0, wagered:0, profit:0, best:0, streak:0, bonusAt:0, quizAt:0, claimedTiers:["Bronze"], joinedAt:Date.now(), readAnn:null, refCode:"FLIP-"+(1000+rnd(9000)) };
+          cloudPushUser(nu2);
+          fbSecApp.auth().signOut().catch(function(){});
+          toast("Cloud user created!", "ok"); draw();
+        }).catch(function(err){ toast(err.message || "Create failed", "err"); });
+        return;
+      }
+      if (DB.users.some(function(x){ return x.email.toLowerCase() === em; })) return toast("Email already exists", "err");
+      var un = em.split("@")[0].replace(/[^a-z0-9_]/g, "") + (10 + rnd(89));
+      var rc = genCode("RC-", 8);
+      var nu = {
+        id:uid("u"), name:nm, username:un, email:em, pass:hashSecret(pw), recHash:hashSecret(rc.toUpperCase()),
+        role:"user", banned:false, avatar:AVATARS[rnd(AVATARS.length)], photo:"", bio:"Player on Flip",
+        coins:bal, vault:0, xp:0, wins:0, losses:0, wagered:0, profit:0, best:0, streak:0,
+        bonusAt:0, quizAt:0, claimedTiers:["Bronze"], joinedAt:Date.now(), readAnn:null, refCode:"FLIP-" + (1000 + rnd(9000))
+      };
+      DB.users.push(nu); addTx(nu.id, "admin", "Admin initial balance", bal);
+      saveDB(); toast("User created! Recovery: " + rc, "ok"); draw();
+    };
+    if ($("#uSearch")){
+      var applyU = function(){
+        var q = uQuery.trim().toLowerCase();
+        $$(".adm-user", $("#shBody")).forEach(function(c){ c.hidden = q ? (c.textContent || "").toLowerCase().indexOf(q) < 0 : false; });
+      };
+      applyU();
+      $("#uSearch").oninput = function(){ uQuery = this.value; applyU(); };
+    }
+    $$("[data-uid]", $("#shBody")).forEach(function(card){
+      card.onclick = function(e){
+        if (!isAdmNow()) return;
+        var btn = e.target.closest("[data-act]"); if (!btn) return;
+        var act = btn.dataset.act, target = findUser(card.dataset.uid); if (!target) return;
+        var rawAmt = Number($(".m-inp", card).value);
+        var amt = isFinite(rawAmt) && rawAmt >= 0 ? Math.floor(rawAmt) : 0;
+        if (act === "add"){
+          target.coins = Math.round((target.coins + amt) * 100) / 100; addTx(target.id, "admin", "Admin added coins", amt); toast("+" + fmt(amt) + " F added", "ok");
+        } else if (act === "sub"){
+          var d = Math.min(target.coins, amt);
+          target.coins = Math.round((target.coins - d) * 100) / 100; addTx(target.id, "admin", "Admin deducted coins", -d); toast("-" + fmt(d) + " F deducted", "ok");
+        } else if (act === "set"){
+          var diff = Math.round((amt - target.coins) * 100) / 100;
+          target.coins = amt; addTx(target.id, "admin", "Admin set balance", diff); toast("Balance set to " + fmt(amt) + " F", "ok");
+        } else if (act === "xp"){
+          target.xp += 5000; toast("+5,000 VIP XP added", "ok");
+        } else if (act === "ban"){
+          target.banned = !target.banned; toast(target.banned ? "User suspended" : "User unbanned", "ok");
+        } else if (act === "role"){
+          target.role = target.role === "admin" ? "user" : "admin"; toast("Role updated to " + target.role, "ok");
+        } else if (act === "pw"){
+          if (CLOUD && fbAuth){
+            fbAuth.sendPasswordResetEmail(target.email).then(function(){ toast("Reset email sent to " + target.email, "ok"); }).catch(function(err){ toast(err.message || "Reset failed", "err"); });
+            return;
+          }
+          var tmpPw = genTempPass();
+          target.pass = hashSecret(tmpPw); toast("Temp password: " + tmpPw, "ok");
+        } else if (act === "del"){
+          if (delArmed !== target.id){ delArmed = target.id; draw(); return; }
+          DB.users = DB.users.filter(function(x){ return x.id !== target.id; });
+          DB.bets = DB.bets.filter(function(x){ return x.userId !== target.id; });
+          DB.txs = DB.txs.filter(function(x){ return x.userId !== target.id; });
+          delArmed = null; toast("User deleted", "ok");
+        }
+        if (act !== "del"){ delArmed = null; cloudPushUser(target); }
+        else if (CLOUD && fbDB && !delArmed){
+          fbDB.ref("users/" + target.id).remove().catch(function(){});
+          fbDB.ref("presence/" + target.id).remove().catch(function(){});
+        }
+        if (act === "role" && CLOUD && fbDB){
+          if (target.role === "admin") fbDB.ref("admins/" + target.id).set(true).catch(function(){});
+          else fbDB.ref("admins/" + target.id).remove().catch(function(){});
+        }
+        saveDB(); renderTop(); draw();
+      };
+    });
+    if ($("#bSearch")){ filterBetRows(); $("#bSearch").oninput = function(){ bQuery = this.value; filterBetRows(); }; }
+    if ($("#bStatus")) $("#bStatus").onchange = function(){ bFilter = this.value; draw(); };
+    $$("[data-bref]", $("#shBody")).forEach(function(btn){
+      btn.onclick = function(){
+        if (!isAdmNow()) return;
+        var betObj = DB.bets.filter(function(x){ return x.id === btn.dataset.bref; })[0]; if (!betObj) return;
+        reverseBetEffect(betObj, "refunded"); cloudPushBet(betObj); var ru=findUser(betObj.userId); if(ru) cloudPushUser(ru); saveDB(); renderTop(); toast("Bet refunded & stats adjusted!", "ok"); draw();
+      };
+    });
+    $$("[data-bvoid]", $("#shBody")).forEach(function(btn){
+      btn.onclick = function(){
+        if (!isAdmNow()) return;
+        var betObj = DB.bets.filter(function(x){ return x.id === btn.dataset.bvoid; })[0]; if (!betObj) return;
+        reverseBetEffect(betObj, "voided"); cloudPushBet(betObj); var vu=findUser(betObj.userId); if(vu) cloudPushUser(vu); saveDB(); renderTop(); toast("Bet voided & stats adjusted!", "ok"); draw();
+      };
+    });
+    if ($("#rRtp")) $("#rRtp").oninput = function(){ $("#rtpLbl").textContent = this.value + "%"; };
+    if ($("#saveRules")) $("#saveRules").onclick = function(){
+      if (!isAdmNow()) return;
+      var mn = Math.max(1, Math.floor(Number($("#rMin").value) || 1));
+      var mx = Math.max(mn, Math.floor(Number($("#rMax").value) || 10000));
+      var rtp = Math.max(85, Math.min(99, Number($("#rRtp").value) || 98));
+      DB.settings.minBet = mn; DB.settings.maxBet = mx; DB.settings.rtp = rtp; DB.settings.forceNext = $("#rForce").value;
+      cloudUpdateSettings(); saveDB(); toast("Game rules saved!", "ok"); draw();
+    };
+    $$("[data-tg]", $("#shBody")).forEach(function(chk){
+      chk.onchange = function(){
+        if (!isAdmNow()) return;
+        DB.settings.enabledGames[chk.dataset.tg] = chk.checked; cloudUpdateSettings(); saveDB(); renderGames();
+        toast((findGame(chk.dataset.tg).name) + (chk.checked ? " enabled" : " set to maintenance"), "ok");
+      };
+    });
+    if ($("#sendAnn")) $("#sendAnn").onclick = function(){
+      if (!isAdmNow()) return;
+      var t = $("#anTitle").value.trim(), m = $("#anMsg").value.trim(), tp = $("#anType").value;
+      if (!t || !m) return toast("Enter title and message", "err");
+      var annObj = { id:uid("ann"), title:t, msg:m, type:tp, ts:Date.now() };
+      DB.announcements.unshift(annObj);
+      if (CLOUD && fbDB) fbDB.ref("announcements/" + annObj.id).set(annObj).catch(function(){});
+      dismissedAnn = null; saveDB(); renderAnnouncement(); renderTop(); toast("Broadcast published!", "ok");
+      $("#anTitle").value = ""; $("#anMsg").value = "";
+    };
+    if ($("#clrAnn")) $("#clrAnn").onclick = function(){
+      if (!isAdmNow()) return;
+      DB.announcements = []; if (CLOUD && fbDB) fbDB.ref("announcements").remove().catch(function(){}); saveDB(); renderAnnouncement(); renderTop(); toast("Announcements cleared", "ok");
+    };
+  }
+  draw();
+}
+
+/* ---------- global events ---------- */
+$("#brandHome").onclick = function(){ window.scrollTo({ top:0, behavior:"smooth" }); };
+$("#openWalletTop").onclick = function(){ sheetWallet("wallet"); };
+$("#vipStripBtn").onclick = function(){ sheetWallet("vip"); };
+$("#openProfileTop").onclick = function(){ sheetProfile("overview"); };
+$("#openBellTop").onclick = sheetBell;
+$("#openAdminTop").onclick = function(){ sheetAdmin("overview"); };
+$("#searchInput").oninput = renderGames;
+$("#catPills").onclick = function(e){
+  var b = e.target.closest("[data-cat]"); if (!b) return;
+  activeCat = b.dataset.cat;
+  $$("#catPills .pill-btn").forEach(function(x){ x.classList.toggle("active", x === b); });
+  renderGames();
+};
+$("#feedTabs").onclick = function(e){
+  var b = e.target.closest("[data-ft]"); if (!b) return;
+  feedTab = b.dataset.ft; renderFeed();
+};
+document.addEventListener("click", function(e){
+  var p = e.target.closest("[data-play]"); if (p){ launchGame(p.dataset.play); return; }
+  var bn = e.target.closest("[data-bn]");
+  if (bn){
+    var k = bn.dataset.bn;
+    $$(".bnav button").forEach(function(x){ x.classList.toggle("active", x === bn); });
+    if (k === "home") window.scrollTo({ top:0, behavior:"smooth" });
+    else if (k === "games") $("#gamesGrid").scrollIntoView({ behavior:"smooth", block:"start" });
+    else if (k === "wallet") sheetWallet("wallet");
+    else if (k === "profile") sheetProfile("overview");
+    else if (k === "admin") sheetAdmin("overview");
+  }
+});
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
+
+/* ---------- sidebar, drawer, sound & fair events ---------- */
+function closeDrawer(){ $("#sidebar").classList.remove("open"); $("#sbBackdrop").classList.remove("open"); }
+if ($("#openDrawerBtn")) $("#openDrawerBtn").onclick = function(){ $("#sidebar").classList.add("open"); $("#sbBackdrop").classList.add("open"); };
+if ($("#sbBackdrop")) $("#sbBackdrop").onclick = closeDrawer;
+if ($("#sbCollapseBtn")) $("#sbCollapseBtn").onclick = function(){
+  if (window.innerWidth < 960) closeDrawer();
+  else $("#sidebar").classList.toggle("collapsed");
+};
+if ($("#footerFairBtn")) $("#footerFairBtn").onclick = sheetFair;
+function updateSoundIcon(){
+  var ic = $("#soundIc"); if (!ic) return;
+  ic.innerHTML = sfxOn
+    ? '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/>'
+    : '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/>';
+}
+updateSoundIcon();
+if ($("#soundToggleBtn")) $("#soundToggleBtn").onclick = function(){
+  sfxOn = !sfxOn;
+  try{ window.localStorage.setItem("flip_sfx_v4", sfxOn ? "1" : "0"); }catch(e){}
+  updateSoundIcon(); if (sfxOn) playSFX("click");
+  toast(sfxOn ? "Sound SFX ON" : "Sound SFX OFF");
+};
+document.addEventListener("click", function(e){
+  var sb = e.target.closest("[data-sb]");
+  if (!sb) return;
+  var act = sb.dataset.sb;
+  $$(".sb-item").forEach(function(x){ x.classList.toggle("active", x === sb); });
+  closeDrawer(); playSFX("click");
+  if (act === "home"){ window.scrollTo({ top:0, behavior:"smooth" }); }
+  else if (act.indexOf("cat:") === 0){
+    var cat = act.split(":")[1]; activeCat = cat;
+    $$("#catPills .pill-btn").forEach(function(x){ x.classList.toggle("active", x.dataset.cat === cat); });
+    renderGames(); $("#gamesGrid").scrollIntoView({ behavior:"smooth", block:"start" });
+  } else if (act.indexOf("play:") === 0){
+    launchGame(act.split(":")[1]);
+  } else if (act === "wallet") sheetWallet("wallet");
+  else if (act === "profile") sheetProfile("overview");
+  else if (act === "fair") sheetFair();
+  else if (act === "admin") sheetAdmin("live");
+});
+
+/* ---------- boot (Cloud Firebase OR instant Local Demo) ---------- */
+function loadScript(url){
+  return new Promise(function(res, rej){
+    var s = document.createElement("script"); s.src = url; s.async = true;
+    s.onload = res; s.onerror = rej; document.head.appendChild(s);
+  });
+}
+loadDB();
+syncModeBadges();
+if (isCloudConfigured()){
+  showAuth("Connecting to Firebase...");
+  loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js")
+    .then(function(){ return loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"); })
+    .then(function(){ return loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"); })
+    .then(function(){
+      fbApp = firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = firebase.auth();
+      fbDB = firebase.database();
+      CLOUD = true;
+      syncModeBadges();
+      $("#authMsg").innerHTML = "";
+      fbAuth.onAuthStateChanged(function(user){
+        if (user) startCloudSession(user);
+        else { clearCloudListeners(); DB.session = null; showAuth(""); }
+      });
+    })
+    .catch(function(){
+      CLOUD = false;
+      syncModeBadges();
+      showAuth("Could not load Firebase SDK (check internet). Switched to Local Demo.");
+    });
+} else {
+  var u0 = curUser();
+  if (u0 && !u0.banned) enterApp();
+  else showAuth("");
+}
+})();
+</script>
+</body>
+</html>
