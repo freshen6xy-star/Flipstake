@@ -370,9 +370,29 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .slot-splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 16px;text-align:center;border-radius:14px;background:rgba(8,14,22,.82);border:1px solid rgba(255,255,255,.14);margin-bottom:10px}
 .slot-splash img{width:130px;height:172px;object-fit:cover;border-radius:12px;border:2px solid var(--gold)}
 
+#bootSplash{display:none}
+body.booting #authScreen,body.booting #appShell{display:none!important}
+body.booting #bootSplash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 50% 0%,#1a3d57 0%,var(--bg) 56%,var(--bg-deep) 100%)}
+.bs-logo img{border-radius:16px;animation:bsPulse 1.2s ease-in-out infinite}
+.bs-bar{width:120px;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.bs-bar i{display:block;height:100%;width:40%;background:var(--green);border-radius:4px;animation:bsRun 1s ease-in-out infinite}
+@keyframes bsPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes bsRun{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+.wal-btn{gap:6px}.wal-btn .wt-ic{display:none}
+@media(max-width:959px){
+  .topbar-in{gap:8px}
+  .brand{margin-right:0}
+  .brand svg,.brand strong,#deskHeaderSpacer,#openAdminTop,#soundToggleBtn{display:none!important}
+  .wal-pill{flex:1 1 auto;max-width:none;margin:0 auto;width:auto;min-width:150px;height:38px;border-radius:12px}
+  .wal-bal{flex:1 1 auto;justify-content:center;padding:0 10px;font-size:14px;font-variant-numeric:tabular-nums}
+  .wal-btn{padding:0 13px}
+  .wal-btn .wt{display:none}.wal-btn .wt-ic{display:block}
+}
+
 </style>
 </head>
-<body>
+<body class="booting">
+<div id="bootSplash"><div class="bs-logo"><img src="images/logo.png" alt="" width="64" height="64"></div><div class="bs-bar"><i></i></div></div>
 <div id="authScreen">
   <div class="auth-box">
     <div class="auth-brand"><img src="images/logo.png" alt="Flip" width="40" height="40"><h1>Flip<span>.</span></h1></div>
@@ -445,7 +465,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
           <div style="margin-right:auto;display:flex;align-items:center;gap:6px" id="deskHeaderSpacer"><span id="topModeBadge" class="mode-pill demo">Demo</span></div>
           <div class="wal-pill">
             <div class="wal-bal mono"><span class="coin-ic">F</span><span id="topBal">0</span></div>
-            <button type="button" class="wal-btn" id="openWalletTop">Wallet</button>
+            <button type="button" class="wal-btn" id="openWalletTop" aria-label="Wallet"><svg class="wt-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14" r="1.2"/></svg><span class="wt">Wallet</span></button>
           </div>
           <button type="button" class="icon-btn" id="soundToggleBtn" aria-label="Sound"><svg id="soundIc" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/></svg></button>
           <button type="button" class="icon-btn crown" id="openAdminTop" hidden aria-label="Admin"><svg viewBox="0 0 24 24"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4zM4 21h16"/></svg></button>
@@ -1386,6 +1406,8 @@ function syncModeBadges(){
   var fn = $("#feedNote"); if (fn) fn.textContent = CLOUD ? "Live plays sync across online players via Firebase. All coins are free virtual Flip Coins — zero real money." : "Local Demo: other entries are simulated for preview. Connect Firebase for live multi-phone bets & users.";
 }
 function showAuth(errMsg){
+  if (errMsg === "Connecting to Firebase...") return;
+  document.body.classList.remove("booting");
   $("#authScreen").hidden = false;
   $("#appShell").hidden = true;
   syncModeBadges();
@@ -1394,6 +1416,7 @@ function showAuth(errMsg){
 }
 var appBooted = false;
 function enterApp(){
+  document.body.classList.remove("booting");
   var u = curUser();
   if (!u || u.banned){ showAuth(u && u.banned ? "Account suspended." : ""); return; }
   $("#authScreen").hidden = true;
@@ -3389,6 +3412,7 @@ function loadScript(url){
 }
 loadDB();
 syncModeBadges();
+setTimeout(function(){ document.body.classList.remove("booting"); }, 7000);
 if (isCloudConfigured()){
   showAuth("Connecting to Firebase...");
   loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js")
@@ -3553,10 +3577,9 @@ launchGame = function(id){
   _origLaunchGame(id);
 };
 
-})();
-
 
 (function(){
+  var $ = function(q){ return document.querySelector(q); };
   var menu = $("#profMenu"), avBtn = $("#openProfileTop");
   if (!menu || !avBtn) return;
   function closeMenu(){ menu.hidden = true; }
@@ -3755,15 +3778,17 @@ launchGame = function(id){
       m.appendChild(t); setTimeout(function(){ t.remove(); }, 1150);
     }
   }
-  [["gameSlot10",0],["gameThemedSlots",0]].forEach(function(p){
-    var orig = window[p[0]]; if (!orig) return;
-    window[p[0]] = function(id){ curSlot = id; var r = orig.apply(this, arguments); setTimeout(function(){ mountFx(id); }, 30); setTimeout(function(){ mountFx(id); }, 400); return r; };
-  });
+  function wrapSlot(orig){
+    return function(id){ curSlot = id; var r = orig.apply(this, arguments); setTimeout(function(){ mountFx(id); }, 30); setTimeout(function(){ mountFx(id); }, 400); return r; };
+  }
+  gameSlot10 = wrapSlot(gameSlot10);
+  gameThemedSlots = wrapSlot(gameThemedSlots);
   document.addEventListener("click", function(e){
     if (e.target.closest("#s10FunPlay,#s10Spin,#tsSpin")) setTimeout(function(){ mountFx(curSlot); }, 60);
   }, true);
 })();
 
+})();
 </script>
 </body>
 </html>
