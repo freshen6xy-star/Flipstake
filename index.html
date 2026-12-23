@@ -471,7 +471,6 @@ body.booting #bootSplash{position:fixed;inset:0;z-index:200;display:flex;flex-di
     </form>
     <div class="auth-div" id="authDiv">OR</div>
     <button type="button" class="btn sec" id="guestBtn">Play Instantly as Guest</button>
-    <button type="button" class="btn demo-admin-btn" id="demoAdminBtn" style="margin-top:8px;border:1px dashed rgba(245,166,35,.55);color:var(--gold)">Demo Mode: Open Admin Preview</button>
     <p class="auth-foot" id="authFoot">Free-to-play entertainment only. Flip Coins have zero real-money value.</p>
   </div>
 </div>
@@ -494,6 +493,8 @@ body.booting #bootSplash{position:fixed;inset:0;z-index:200;display:flex;flex-di
       <button type="button" class="sb-item" data-sb="cat:arcade"><span class="sb-lbl">Arcade</span></button>
       <button type="button" class="sb-item" data-sb="cat:casino"><span class="sb-lbl">Live Casino</span><span class="sb-badge hot">NEW</span></button>
       <button type="button" class="sb-item" data-sb="cat:quiz"><span class="sb-lbl">Cricket Quiz</span></button>
+      <div class="sb-sec">Arena</div>
+      <div id="rpgSide"></div>
       <div class="sb-sec">Account</div>
       <button type="button" class="sb-item" data-sb="wallet"><span class="sb-lbl">Wallet &amp; VIP</span></button>
       <button type="button" class="sb-item" data-sb="profile"><span class="sb-lbl">My Profile</span></button>
@@ -587,6 +588,7 @@ body.booting #bootSplash{position:fixed;inset:0;z-index:200;display:flex;flex-di
     <div class="bnav-in">
       <button type="button" data-bn="home" class="active"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/></svg>Home</button>
       <button type="button" data-bn="games"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/></svg>Games</button>
+      <button type="button" data-rpg="hub"><svg viewBox="0 0 24 24"><path d="M5 4l10 10M19 4L9 14M5 20l4-4M19 20l-4-4"/></svg>Arena</button>
       <button type="button" data-bn="wallet"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/></svg>Wallet</button>
       <button type="button" data-bn="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Profile</button>
       <button type="button" data-bn="admin" class="adm" id="bnAdmin" hidden><svg viewBox="0 0 24 24"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4z"/></svg>Admin</button>
@@ -4081,8 +4083,23 @@ function drawStats(){
   }).observe(document.body, { subtree:true, childList:true, characterData:true });
   document.head.appendChild(el("style", "", "#rlNum.pop,#bjHand.pop,#bcRes.pop{animation:gemPop .4s}"));
 })();
+
+/* Bridge used by the rpg-*.js modules */
+window.FLIP = { curUser:curUser, saveDB:saveDB, renderTop:renderTop, openSheet:openSheet, toast:toast, fmt:fmt, esc:esc, addTx:addTx, lsGet:lsGet, lsSet:lsSet,
+  closeDrawer:closeDrawer, setPresenceGame:setPresenceGame, playSFX:playSFX, handleBanned:handleBanned,
+  cloud:function(){ return CLOUD && fbDB && fbAuth && fbAuth.currentUser ? { db:fbDB, uid:fbAuth.currentUser.uid } : null; } };
 })();
 </script>
+<script src="rpg-data.js"></script>
+<script src="rpg-core.js"></script>
+<script src="rpg-heroes.js"></script>
+<script src="rpg-gear.js"></script>
+<script src="rpg-boss.js"></script>
+<script src="rpg-duel.js"></script>
+<script src="rpg-market.js"></script>
+<script src="rpg-crypto.js"></script>
+<script src="rpg-flex.js"></script>
+<script src="rpg-board.js"></script>
 <style>.h-row .game-card{flex:0 0 116px!important}.bnav{left:0!important;right:0!important;bottom:0!important}.bnav-in{max-width:none!important;border-radius:16px 16px 0 0!important}</style>
 </body>
 </html>
